@@ -265,7 +265,7 @@ footer a{display:inline-block;padding:12px 8px;color:var(--texto-escuro)}
 (function(){
   /* ENVIO: endereço que recebe a inscrição (webhook do CRM, planilha ou automação).
      Vazio = modo prévia: confere os campos e não envia nada. */
-  var ENVIO = '';
+  var ENVIO = 'https://unnichat.com.br/a/start/QMrzOKcDtSIw7niVz84n'; /* gatilho da automação no Unnichat */
   var OBRIGADO = 'https://sndflw.com/i/75HvOyVwXy1Puw056inI'; /* link do grupo: para onde a pessoa vai depois de se inscrever */
 
   var form=document.getElementById('form-inscricao'),nome=document.getElementById('nome'),email=document.getElementById('email'),tel=document.getElementById('telefone'),aviso=document.getElementById('aviso'),botao=form.querySelector('button'),ultimo='';
@@ -308,13 +308,21 @@ footer a{display:inline-block;padding:12px 8px;color:var(--texto-escuro)}
     if(primeiro){aviso.hidden=true;primeiro.focus();return}
     if(!ENVIO){if(OBRIGADO){irProGrupo()}else{mostrar('Prévia para aprovação: os dados foram conferidos, mas nada foi enviado. A inscrição real entra quando a integração for ligada.')}return}
     botao.setAttribute('aria-busy','true');botao.textContent='Enviando...';
-    var dados={nome:nome.value.trim(),email:email.value.trim(),telefone:'+55'+tel.value.replace(/\D/g,''),origem:document.title,pagina:location.href};
-    fetch(ENVIO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
-      .then(function(r){if(!r.ok)throw 0;
-        if(OBRIGADO){irProGrupo();return}
-        form.reset();mostrar('Pronto, sua vaga na aula está garantida! Fique de olho no seu WhatsApp e no seu e-mail.');})
-      .catch(function(){mostrar('Não conseguimos registrar agora. Confira sua conexão e tente de novo.')})
-      .then(function(){botao.removeAttribute('aria-busy');botao.textContent='Quero garantir meu lugar na aula'});
+    var q=new URLSearchParams(location.search);
+    var dados={email:email.value.trim(),nome:nome.value.trim(),telefone:'+55'+tel.value.replace(/\D/g,''),
+      utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',utm_medium:q.get('utm_medium')||'',utm_source:q.get('utm_source')||'',utm_term:q.get('utm_term')||''};
+    var feito=false;
+    function concluir(ok){
+      if(feito)return;feito=true;
+      botao.removeAttribute('aria-busy');botao.textContent='Quero garantir meu lugar na aula';
+      if(OBRIGADO){irProGrupo();return}
+      if(ok){form.reset();mostrar('Pronto, sua vaga na aula está garantida! Fique de olho no seu WhatsApp e no seu e-mail.')}
+      else{mostrar('Não conseguimos registrar agora. Confira sua conexão e tente de novo.')}
+    }
+    setTimeout(function(){concluir(false)},6000); /* se a rede travar, a pessoa não fica presa: segue pro grupo */
+    fetch(ENVIO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados),keepalive:true})
+      .then(function(r){concluir(r.ok)})
+      .catch(function(){concluir(false)});
   });
 })();
 </script>
