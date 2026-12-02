@@ -309,10 +309,10 @@ fbq('track','PageView');
   function irProGrupo(){
     aviso.innerHTML='Inscrição feita! Se o grupo não abrir sozinho, <a href="'+OBRIGADO+'" target="_top" rel="noopener" style="color:inherit;font-weight:700">toque aqui para entrar no grupo</a>.';aviso.hidden=false;
     /* Pixel: evento Lead no cadastro; o redirecionamento espera um instante para o evento sair do navegador */
-    try{if(window.fbq)fbq('track','Lead')}catch(e){}
+    try{if(window.fbq){var fone='55'+tel.value.replace(/\D/g,''),partes=nome.value.trim().toLowerCase().split(/\s+/),am={em:email.value.trim().toLowerCase(),ph:fone,fn:partes[0]};if(partes.length>1)am.ln=partes[partes.length-1];fbq('init','700233463028396',am);fbq('track','Lead',{content_name:'aulao-seedf'},{eventID:'lead-'+fone+'-'+Date.now()});}}catch(e){}
     setTimeout(function(){
       try{window.top.location.href=OBRIGADO}catch(e){try{location.href=OBRIGADO}catch(e2){}}
-    },500);
+    },1500);
   }
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
