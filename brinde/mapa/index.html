@@ -4,74 +4,110 @@
 <meta charset="UTF-8">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W5TCMGSW');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Libere seu acesso — Mapa das Questões + Baú de Provas + Calculadora de Salários</title>
-<meta name="description" content="Preencha seus dados e digite a palavra-chave para receber o acesso ao Mapa das Questões + Baú de Provas + Calculadora de Salários.">
+<title>Libere seu Mapa das Questões — Dissecando Questões</title>
+<meta name="description" content="Digite a palavra-chave e libere grátis o Mapa das Questões na plataforma nova da Dissecando Questões: veja onde a banca dos IFs mais cobra.">
 <link rel="canonical" href="https://site.dissecandoquestoes.com/brinde/mapa/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Libere seu acesso — Mapa das Questões + Baú de Provas + Calculadora de Salários">
-<meta property="og:description" content="Preencha seus dados e digite a palavra-chave para receber o acesso.">
+<meta property="og:title" content="Libere seu Mapa das Questões">
+<meta property="og:description" content="Digite a palavra-chave e libere grátis o Mapa das Questões na plataforma nova: veja onde a banca dos IFs mais cobra.">
+<meta property="og:url" content="https://site.dissecandoquestoes.com/brinde/mapa/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--laranja-vivo:#FF751F;--laranja:#FC7F48;--creme:#F1F3E6;--carvao:#131F2C;--navy:#0C3D64;--petrol:#16495C;--verde:#6EA27C;--danger:#fa5d5d}
+  /* Cores e fontes das telas da plataforma nova (temaDaPreparacao.css do DQ Questões). */
+  :root{--bg:#edf2f5;--surface:#fff;--sunk:#e3ebf0;--ink:#131f2c;--muted:#566371;--line:rgba(19,31,44,.13);--accent:#ff751f;--accent-2:#fc7f48;--night:#131f2c;--night-2:#1b2b3c;--on-night:#f1f3e6;--on-night-muted:rgba(241,243,230,.62);--authority:#0c3d64;--petrol:#16495c;--err:#a82f22;
+    --display:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;background:radial-gradient(ellipse at top,var(--petrol) 0%,var(--navy) 40%,var(--carvao) 100%);-webkit-font-smoothing:antialiased}
-  section{display:flex;flex-direction:column;align-items:center}
-  .hero{min-height:100vh;justify-content:center;padding:32px 20px 48px;text-align:center}
-  .logo{font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;color:var(--creme);margin-bottom:40px}
-  .hero h1{font-family:'Plus Jakarta Sans';font-size:36px;font-weight:800;color:var(--creme);line-height:1.15;margin-bottom:16px;max-width:560px}
-  .hero h1 span{color:var(--laranja-vivo)}
-  .hero p{font-size:17px;color:rgba(241,243,230,.78);line-height:1.5;margin-bottom:40px;max-width:560px}
-  .btn{width:100%;max-width:320px;height:56px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--laranja-vivo) 0%,var(--laranja) 100%);color:#fff;font-family:'Plus Jakarta Sans';font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 30px -10px rgba(255,117,31,.6)}
-  .btn:disabled{background:rgba(252,127,72,.4);cursor:not-allowed;box-shadow:none}
-  .form-sec{padding:48px 20px 64px}
-  .wrap{width:100%;max-width:480px}
-  .oferta{text-align:center;margin:8px 0 28px}
-  .oferta .de{font-size:16px;color:rgba(241,243,230,.6);text-decoration:line-through;margin-bottom:6px}
-  .oferta .por{font-size:40px;font-weight:800;color:var(--laranja-vivo);font-family:'Plus Jakarta Sans';line-height:1.1}
-  form{background:rgba(19,31,44,.6);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;backdrop-filter:blur(8px)}
-  label{display:block;font-size:13px;font-weight:600;color:rgba(241,243,230,.85);margin-bottom:6px}
-  .field{margin-bottom:16px}
-  input{width:100%;height:52px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:0 16px;color:var(--creme);font-size:16px;outline:none;font-family:inherit}
-  input:focus{border-color:var(--laranja-vivo)}
-  input.err{border-color:var(--danger)}
-  .keyerr{color:var(--danger);font-size:13px;margin-top:8px;display:none}
+  body{font-family:var(--body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+  .topo{background:var(--night);color:var(--on-night);padding:14px 16px}
+  .topo .in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .marca{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.01em}
+  .selo{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--on-night-muted)}
+  @media(max-width:420px){.selo{display:none}}
+  main{max-width:1040px;margin:0 auto;padding:40px 16px 64px;display:grid;gap:32px;grid-template-columns:1fr}
+  @media(min-width:880px){main{grid-template-columns:1.1fr .9fr;align-items:start;padding-top:64px}}
+  .rotulo{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--petrol);margin-bottom:14px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin-bottom:18px}
+  .lead{font-size:18px;line-height:1.55;color:var(--muted);max-width:520px;margin-bottom:28px}
+  .lista{list-style:none;display:grid;gap:10px;margin-bottom:28px;max-width:520px}
+  .lista li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}
+  .lista b{font-weight:600}
+  .ponto{flex:none;width:10px;height:10px;border-radius:3px;background:var(--accent);margin-top:6px}
+  .caixa{background:var(--night);color:var(--on-night);border-radius:16px;padding:20px;max-width:520px}
+  .caixa .t{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--on-night-muted);margin-bottom:12px}
+  .itens{display:grid;gap:8px}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--night-2);border-radius:10px;padding:12px 14px;font-size:14px}
+  .item.on{box-shadow:inset 3px 0 0 var(--accent);font-weight:600}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+  .item.on .tag{background:var(--accent);color:var(--ink)}
+  .item.off{color:var(--on-night-muted)}
+  .item.off .tag{border:1px solid rgba(241,243,230,.25)}
+  .painel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 20px 40px -28px rgba(19,31,44,.45)}
+  .painel h2{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
+  .painel .sub{color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:20px}
+  .gratis{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;background:var(--sunk);color:var(--authority);padding:6px 10px;border-radius:999px;margin-bottom:14px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .field{margin-bottom:14px}
+  input{width:100%;height:50px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 14px;color:var(--ink);font-size:16px;outline:none;font-family:inherit}
+  input:focus{border-color:var(--authority);box-shadow:0 0 0 3px rgba(12,61,100,.12)}
+  input.err{border-color:var(--err)}
+  #palavra{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+  .keyerr{color:var(--err);font-size:13px;margin-top:8px;display:none}
+  .btn{width:100%;height:54px;border-radius:10px;border:none;cursor:pointer;background:var(--accent);color:var(--ink);font-family:var(--body);font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;transition:background .15s}
+  .btn:hover:not(:disabled){background:var(--accent-2)}
+  .btn:disabled{background:var(--sunk);color:var(--muted);cursor:not-allowed}
+  .nota{font-size:13px;color:var(--muted);line-height:1.5;margin-top:14px}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 32px}
 </style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<section class="hero">
-  <div class="logo">Dissecando Questões</div>
-  <div class="wrap" style="max-width:560px">
-    <h1>Libere seu acesso ao <span>Mapa das Questões + Baú de Provas + Calculadora de Salários</span></h1>
-    <p>Preencha seus dados e digite a palavra-chave para receber o acesso.</p>
-    <div style="max-width:320px;margin:0 auto">
-      <button type="button" class="btn" onclick="document.getElementById('formulario').scrollIntoView({behavior:'smooth'})">Baixe agora</button>
+<header class="topo"><div class="in"><span class="marca">Dissecando Questões</span><span class="selo">Brinde · Plataforma nova</span></div></header>
+<main>
+  <section>
+    <p class="rotulo">Mapa das Questões</p>
+    <h1>Veja onde a banca dos IFs mais cobra</h1>
+    <p class="lead">Digite a palavra-chave e libere grátis o Mapa das Questões, já na plataforma nova da Dissecando Questões.</p>
+    <ul class="lista">
+      <li><span class="ponto"></span><span><b>O que mais cai</b>, por disciplina e tópico, nas provas dos Institutos Federais.</span></li>
+      <li><span class="ponto"></span><span><b>Para Professor EBTT e TAE</b> dos Institutos Federais.</span></li>
+      <li><span class="ponto"></span><span><b>12 meses de acesso</b>, sem pagar nada.</span></li>
+    </ul>
+    <div class="caixa" aria-label="O que você recebe na plataforma nova">
+      <p class="t">Sua Caixa de Ferramentas</p>
+      <div class="itens">
+        <div class="item on"><span>Mapa das Questões</span><span class="tag">Liberado</span></div>
+        <div class="item off"><span>Demais ferramentas</span><span class="tag">Trancadas</span></div>
+      </div>
     </div>
-  </div>
-</section>
-<section class="form-sec" id="formulario">
-  <div class="wrap">
-    <div class="oferta"><div class="de">De R$ 97,00</div><div class="por">por R$ 0,00</div></div>
+  </section>
+  <section class="painel" id="formulario">
+    <span class="gratis">Acesso gratuito</span>
+    <h2>Libere seu acesso</h2>
+    <p class="sub">Use o e-mail com que você vai entrar na plataforma.</p>
     <form id="leadForm">
-      <div class="field"><label>Nome</label><input type="text" id="nome" placeholder="Seu nome completo" autocomplete="name" required></div>
-      <div class="field"><label>Email</label><input type="email" id="email" placeholder="Seu melhor email" autocomplete="email" required></div>
-      <div class="field"><label>Telefone (WhatsApp)</label><input type="tel" id="telefone" placeholder="(00) 00000-0000" inputmode="numeric" autocomplete="tel" required></div>
-      <div class="field"><label>Palavra-chave</label><input type="text" id="palavra" placeholder="Digite a palavra-chave" required><p class="keyerr" id="keyerr">Palavra-chave incorreta. Verifique e tente novamente.</p></div>
-      <button type="submit" class="btn" id="submitBtn" disabled>Garantir meu acesso gratuito</button>
+      <div class="field"><label for="nome">Nome</label><input type="text" id="nome" placeholder="Seu nome completo" autocomplete="name" required></div>
+      <div class="field"><label for="email">E-mail</label><input type="email" id="email" placeholder="Seu melhor e-mail" autocomplete="email" required></div>
+      <div class="field"><label for="telefone">WhatsApp</label><input type="tel" id="telefone" placeholder="(00) 00000-0000" inputmode="numeric" autocomplete="tel" required></div>
+      <div class="field"><label for="palavra">Palavra-chave</label><input type="text" id="palavra" placeholder="Digite a palavra-chave" autocapitalize="characters" autocorrect="off" spellcheck="false" required><p class="keyerr" id="keyerr">Palavra-chave incorreta. Verifique e tente novamente.</p></div>
+      <button type="submit" class="btn" id="submitBtn" disabled>Liberar meu Mapa</button>
     </form>
-  </div>
-</section>
+    <p class="nota">Depois de liberar, entre na plataforma com este e-mail: o Mapa fica na Caixa de Ferramentas.</p>
+  </section>
+</main>
+<footer>Dissecando Questões</footer>
 <script>
   var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdndtbWlndW9xZnVzZWFibXR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1Mjc2MTAsImV4cCI6MjA4OTEwMzYxMH0.61Qh2PKIHXJDtWHXiG-l5-u3NSKYUu9q25om2ABzG2o';
   var API='https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-liberar-acesso';
+  var ROTULO='Liberar meu Mapa';
   var nome=document.getElementById('nome'),email=document.getElementById('email'),tel=document.getElementById('telefone'),palavra=document.getElementById('palavra'),btn=document.getElementById('submitBtn'),keyerr=document.getElementById('keyerr'),form=document.getElementById('leadForm');
   function maskPhone(v){var d=v.replace(/\D/g,'').slice(0,11);if(d.length<=2)return d.length?'('+d:'';if(d.length<=7)return '('+d.slice(0,2)+') '+d.slice(2);return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);}
   tel.addEventListener('input',function(){this.value=maskPhone(this.value);validate();});
   function telDigits(){return tel.value.replace(/\D/g,'');}
   function isValid(){return nome.value.trim().length>1 && /\S+@\S+\.\S+/.test(email.value) && telDigits().length>=10 && palavra.value.trim().length>0;}
   function validate(){btn.disabled=!isValid();}
+  function erro(msg){keyerr.textContent=msg;keyerr.style.display='block';}
   [nome,email,palavra].forEach(function(el){el.addEventListener('input',function(){if(el===palavra){keyerr.style.display='none';palavra.classList.remove('err');}validate();});});
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -85,11 +121,11 @@
       .then(function(data){
         if(to)clearTimeout(to);
         if(data&&data.success){ window.location.href='../../obrigado/acesso/'; return; }
-        btn.disabled=false;btn.textContent='Garantir meu acesso gratuito';
-        if(data&&data.error==='palavra_chave_invalida'){ keyerr.style.display='block';palavra.classList.add('err'); }
-        else { keyerr.textContent='Ocorreu um erro. Tente novamente.';keyerr.style.display='block'; }
+        btn.disabled=false;btn.textContent=ROTULO;
+        if(data&&data.error==='palavra_chave_invalida'){ erro('Palavra-chave incorreta. Verifique e tente novamente.');palavra.classList.add('err'); }
+        else { erro('Ocorreu um erro. Tente novamente.'); }
       })
-      .catch(function(){ if(to)clearTimeout(to); btn.disabled=false;btn.textContent='Garantir meu acesso gratuito';keyerr.textContent='Ocorreu um erro. Tente novamente.';keyerr.style.display='block'; });
+      .catch(function(){ if(to)clearTimeout(to); btn.disabled=false;btn.textContent=ROTULO;erro('Ocorreu um erro. Tente novamente.'); });
   });
   try{fetch('https://kqvwmmiguoqfuseabmtt.supabase.co/rest/v1/rpc/fn_registrar_visita',{method:'POST',headers:{'Content-Type':'application/json','apikey':ANON,'Authorization':'Bearer '+ANON},body:JSON.stringify({p_pagina:'brinde/mapa'})}).catch(function(){});}catch(e){}
 </script>
