@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><!-- NÃO REMOVER -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- NÃO REMOVER -->
+<title>Plano vitalício DQ para alunos: acesso a tudo, sem cobrança adicional</title>
+<meta name="description" content="Acesso vitalício a tudo o que a plataforma do Dissecando Questões tem hoje e ao que ainda for produzido nela, sem nenhuma cobrança adicional. Veja o que mudou e o plano vitalício para alunos ativos.">
+<link rel="canonical" href="https://site.dissecandoquestoes.com/lps/vitalicio-licia/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://site.dissecandoquestoes.com/lps/vitalicio-licia/">
+<meta property="og:title" content="Plano vitalício DQ para alunos: acesso a tudo, sem cobrança adicional">
+<meta property="og:description" content="Acesso vitalício a tudo o que a plataforma do Dissecando Questões tem hoje e ao que ainda for produzido nela, sem nenhuma cobrança adicional. Veja o que mudou e o plano vitalício para alunos ativos.">
+<meta property="og:image" content="https://site.dissecandoquestoes.com/lps/vitalicio-licia/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131f2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: curto e direto, a voz do Prof. Manoel falando com quem já estuda no DQ.
+   IDEA: a tela é a prova. O que mudou aparece em celulares reais; a oferta fica à vista do começo ao fim.
+   COLOUR and TYPE: noite #131f2c dominante; laranja #ff751f só como preenchimento (botão, selo, faixa), nunca como cor de texto, e sempre com texto azul-noite;
+   cinza azulado #edf2f5 e branco nas faixas claras; azul autoridade #0c3d64 de apoio; linhas rgba(19,31,44,.13); apoio #566371.
+   Bricolage Grotesque (títulos e preço) + Hanken Grotesk (corpo) + Geist Mono (selo), as fontes das telas.
+   LAYOUT: faixa do acesso vitalício, abertura escura com telas, índice do que mudou, verticais, três grupos de telas, oferta com preço fixo à vista. */
+:root{--night:#131f2c;--deep:#0b141d;--blue:#0c3d64;--slate:#566371;--mist:#edf2f5;--white:#fff;--or:#ff751f;--line:rgba(19,31,44,.13);--soft-on-night:rgba(237,242,245,.78)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--mist);color:var(--night);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 .9em}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,100% - 2*clamp(18px,5vw,48px));margin-inline:auto}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:14px 28px;border-radius:12px;font:700 17px/1.2 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn.pri{background:var(--or);color:var(--night)}
+.btn.pri:hover{background:#ff8a40}
+.btn.pri:active{transform:translateY(1px)}
+.btn.sec{border:2px solid rgba(237,242,245,.45);color:var(--mist)}
+.btn.sec:hover{background:rgba(237,242,245,.1)}
+.btn.sec.dk{border-color:var(--night);color:var(--night)}
+.btn.sec.dk:hover{background:rgba(19,31,44,.07)}
+.btn.off{background:#3a4856;color:rgba(237,242,245,.7);cursor:not-allowed;pointer-events:none;user-select:none}
+
+/* faixa do acesso vitalício */
+.band{background:var(--or);color:var(--night)}
+.band .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:12px 0;text-align:center}
+.band .lt{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;background:var(--night);color:var(--mist);border-radius:999px;padding:4px 12px}
+.band p{margin:0;font-weight:600;font-size:clamp(15px,1.9vw,18px);line-height:1.35}
+
+/* abertura */
+.hero{background:var(--night);color:var(--mist);padding-top:clamp(36px,6vw,84px);overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:32px}}
+.hero-txt{padding-bottom:clamp(8px,4vw,64px);align-self:center}
+.who{display:inline-block;font-weight:600;font-size:15px;background:rgba(237,242,245,.1);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,6.4vw,78px);font-weight:700;color:#fff}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--soft-on-night);max-width:44ch;margin:20px 0 30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{margin:18px 0 0;font-size:15px;color:rgba(237,242,245,.72)}
+.hero-meta b{color:#fff;font-weight:700}
+.fan{position:relative;height:clamp(330px,52vw,600px)}
+.fan img{position:absolute;bottom:-9%;left:50%;width:clamp(138px,19vw,230px);height:auto;border-radius:26px;border:6px solid var(--deep);background:var(--deep);box-shadow:0 24px 50px -18px rgba(0,0,0,.75)}
+.fan img:nth-child(1){transform:translateX(-128%) rotate(-7deg);transform-origin:bottom center}
+.fan img:nth-child(2){transform:translateX(-50%) translateY(-6%);z-index:2}
+.fan img:nth-child(3){transform:translateX(28%) rotate(7deg);transform-origin:bottom center}
+@media(max-width:899px){.hero-txt{padding-bottom:0}.fan{margin-top:8px}}
+
+/* índice */
+.index{padding:clamp(40px,6vw,76px) 0}
+.index>.wrap>h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:26px}
+.index-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ix{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px}
+.ix h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.ix .dot{width:14px;height:14px;border-radius:5px;flex:none;background:var(--slate)}
+.ix.g-n .dot{background:var(--or)}.ix.g-m .dot{background:var(--blue)}
+.ix p{font-size:15px;color:var(--slate);margin:6px 0 14px}
+.ix ul{list-style:none;margin:0;padding:0}
+.ix li+li{border-top:1px solid var(--line)}
+.ix a{display:block;padding:9px 0;font-weight:600;font-size:16px;text-decoration:none}
+.ix a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* verticais */
+.verticais{background:var(--white);padding:clamp(44px,6.5vw,88px) 0;border-block:1px solid var(--line)}
+.verticais .wrap.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.verticais .wrap.two{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:56px}}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.chip.n{background:var(--or);color:var(--night)}.chip.m{background:var(--blue);color:#fff}.chip.c{background:#dde5ec;color:var(--night)}
+.verticais h2{font-size:clamp(28px,3.8vw,46px);margin-bottom:16px}
+.verticais p{color:var(--slate);max-width:46ch}
+.vchip{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:700;font-size:.92em;background:var(--vcl);color:var(--vc)}
+.v-if{--vc:#346b50;--vcl:#e3f0e9}.v-sec{--vc:#345f87;--vcl:#e4edf6}.v-uni{--vc:#944843;--vcl:#f6e6e4}
+.wide{margin:0}
+.wide img{display:block;width:100%;height:auto;border-radius:20px;border:6px solid var(--night);box-shadow:0 22px 40px -22px rgba(19,31,44,.6)}
+.wide figcaption{font-size:14px;color:var(--slate);margin-top:10px}
+.vphones{margin-top:clamp(28px,4vw,48px)}
+.vfig img{border-color:var(--vc)!important}
+.vfig figcaption{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:var(--vcl);color:var(--vc);font-weight:700;font-size:13.5px;line-height:1.35}
+
+.note{padding:clamp(26px,4vw,44px) 0 4px}
+.note p{max-width:68ch;margin:0;padding-left:16px;border-left:4px solid var(--or);font-weight:600}
+
+/* grupos e itens */
+.ghead{background:var(--night);color:#fff;padding:clamp(26px,4vw,40px) 0;border-top:6px solid var(--slate);margin-top:clamp(36px,5vw,60px)}
+.ghead.g-n{border-top-color:var(--or)}.ghead.g-m{border-top-color:#7fb0e0}
+.ghead h2{font-size:clamp(30px,4.2vw,50px)}
+.ghead p{margin:8px 0 0;color:var(--soft-on-night);font-size:18px}
+.item{padding:clamp(32px,5vw,64px) 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.item.alt{background:var(--white)}
+.item .wrap{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:960px){.item .wrap{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px}}
+.item h3{font-size:clamp(26px,3.2vw,36px);margin:2px 0 12px}
+.item-txt p{color:var(--slate);max-width:40ch;margin:0}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 16px;scrollbar-width:thin;scrollbar-color:rgba(19,31,44,.35) transparent}
+.strip figure{flex:none;width:clamp(150px,60vw,196px);margin:0;scroll-snap-align:start}
+@media(min-width:960px){.strip figure{width:clamp(160px,15vw,196px)}}
+.strip img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid var(--night);background:var(--night);box-shadow:0 18px 30px -18px rgba(19,31,44,.6)}
+.strip figcaption{font-size:13.5px;color:var(--slate);margin-top:10px;line-height:1.35}
+.strip.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+.didat{flex:none;width:clamp(250px,74vw,320px);scroll-snap-align:start;background:var(--night);color:var(--mist);border-radius:22px;padding:22px;border:6px solid var(--night);align-self:flex-start}
+.didat .tg{font-size:12.5px;color:rgba(237,242,245,.7)}
+.didat .mt{font-weight:700;color:#fff;font-size:15px;margin:14px 0 6px}
+.didat ol{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.5;color:var(--soft-on-night)}
+
+/* oferta */
+.offer{background:var(--night);color:var(--mist);padding:clamp(52px,7vw,104px) 0 clamp(40px,5vw,72px);margin-top:clamp(36px,5vw,60px)}
+.offer-grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:960px){.offer-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px}.offer-main{position:sticky;top:24px}}
+.offer h2{font-size:clamp(30px,4.4vw,54px);color:#fff;margin-bottom:18px}
+.offer-main>p{color:var(--soft-on-night);max-width:44ch}
+.price{background:var(--mist);color:var(--night);border-radius:24px;padding:clamp(22px,3vw,32px);margin-top:26px;max-width:480px}
+.pv-tag{display:inline-block;background:var(--or);color:var(--night);font-weight:700;font-size:13.5px;border-radius:999px;padding:4px 14px}
+.pv-main{display:flex;align-items:baseline;gap:10px;font-family:"Bricolage Grotesque",sans-serif;margin-top:14px;line-height:1}
+.pv-x{font-size:22px;font-weight:500}
+.pv-big{font-size:clamp(60px,10vw,88px);font-weight:700;letter-spacing:-.03em}
+.pv-alt{font-size:18px;margin:8px 0 14px}
+.pv-deadline{display:inline-block;background:var(--night);color:#fff;border-radius:10px;padding:7px 14px;font-size:15px;margin-bottom:20px}
+.price .btn{width:100%}
+.price .btn+.btn{margin-top:10px}
+.price.off{opacity:.7}
+.vcards{display:grid;gap:12px}
+.vc{background:rgba(237,242,245,.06);border:1px solid rgba(237,242,245,.14);border-left:6px solid var(--vc);border-radius:18px;padding:18px 22px}
+.vc h3{font-size:20px;color:#fff}
+.vc p{font-size:15.5px;color:var(--soft-on-night);margin:8px 0 0}
+.vc p b{color:#fff}
+.vc .soon{font-size:14px;color:rgba(237,242,245,.62)}
+.common{margin-top:20px;background:rgba(237,242,245,.06);border:1px solid rgba(237,242,245,.14);border-radius:18px;padding:22px}
+.common h3{font-size:20px;color:#fff;margin-bottom:14px}
+.common ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.common ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+.common li{position:relative;padding-left:30px;color:var(--soft-on-night);font-size:16px;line-height:1.4}
+.common li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23131f2c' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.close{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(20px,2.6vw,30px);line-height:1.3;max-width:34ch;margin:clamp(40px,6vw,72px) 0 0;padding-top:28px;border-top:1px solid rgba(237,242,245,.18);color:#fff;font-weight:500}
+
+/* barra fixa no celular */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:14px;background:var(--night);color:#fff;padding:10px clamp(14px,4vw,24px) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px rgba(0,0,0,.35);transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .sp{flex:1;line-height:1.2;font-size:14px;color:var(--soft-on-night)}
+.sticky .sp b{display:block;font-size:19px;color:#fff;font-family:"Bricolage Grotesque",sans-serif}
+.sticky .btn{min-height:46px;padding:10px 20px;font-size:16px;white-space:nowrap}
+@media(min-width:900px){.sticky{display:none}}
+@media(max-width:899px){body{padding-bottom:78px}}
+.oferta-encerrada .sticky{display:none}
+</style>
+</head>
+<body>
+
+<div class="band" role="note"><div class="wrap"><span class="lt">Acesso vitalício</span><p>A tudo o que a plataforma tem hoje e a tudo o que ainda será produzido nela, sem nenhuma cobrança adicional.</p></div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-txt">
+    <span class="who">Para quem já é aluno</span>
+    <h1>Você conhece o DQ. Olha o que ele virou.</h1>
+    <p class="lead">Novas verticais, recursos que não existiam e o que você já usava com cara nova.</p>
+    <div class="cta-row">
+      <a class="btn pri" id="cta-hero" data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/guardia-licia-dossie-if" target="_blank" rel="noopener">Quero o plano vitalício</a>
+      <a class="btn sec" href="https://wa.link/dq-guardiao" target="_blank" rel="noopener">Falar com o consultor</a>
+    </div>
+    <p class="hero-meta">12x de <b>R$ 75</b> ou <b>R$ 750</b> à vista · só para alunos ativos · <span class="js-prazo">até <b>13/12, às 23h59</b></span></p>
+  </div>
+  <div class="fan" aria-label="Três telas da plataforma nova: Seus recursos, escolha da vertical e resultado de simulado">
+    <img src="img/w03-if-recursos-real.webp" alt="Seus recursos: a Preparação Dissecada e os recursos da vertical IF" width="375" height="812">
+    <img src="img/w04-tres-verticais-mobile.webp" alt="Escolha da vertical: IF, Universidades e Secretarias de Educação" width="375" height="812">
+    <img src="img/s08-resultado.webp" alt="Resultado de simulado" width="375" height="812">
+  </div>
+</div></header>
+
+<section class="index" id="mudou"><div class="wrap">
+  <h2>O que mudou na plataforma</h2>
+  <div class="index-grid">
+      <div class="ix g-n">
+        <h3><i class="dot"></i>Novidades</h3>
+        <p>O que não existia na plataforma.</p>
+        <ul><li><a href="#agente-tutor">Agente Tutor</a></li><li><a href="#flashcards-na-revisao-tatica">Flashcards na Revisão Tática</a></li><li><a href="#simulados-infinitos">Simulados Infinitos</a></li><li><a href="#mapa-das-questoes-por-edital">Mapa das Questões por edital</a></li><li><a href="#modulo-completo-de-dissertativa">Módulo completo de Dissertativa</a></li><li><a href="#mentoria-dissecando-a-didatica">Mentoria Dissecando a Didática</a></li></ul>
+      </div>
+      <div class="ix g-m">
+        <h3><i class="dot"></i>Melhorias</h3>
+        <p>O que você já usava, agora mais completo.</p>
+        <ul><li><a href="#nova-configuracao-das-telas">Nova configuração das telas</a></li><li><a href="#a-tarefa-de-agora-na-primeira-tela">A tarefa de agora na primeira tela</a></li><li><a href="#cronograma-por-dia-e-por-mes">Cronograma por dia e por mês</a></li><li><a href="#questoes-com-nova-tela">Questões com nova tela</a></li><li><a href="#questoes-corrigidas-todos-os-dias">Questões corrigidas todos os dias</a></li></ul>
+      </div>
+      <div class="ix g-c">
+        <h3><i class="dot"></i>De cara nova</h3>
+        <p>O que já existia, agora na nova configuração.</p>
+        <ul><li><a href="#dashboard-e-relatorios">Dashboard e Relatórios</a></li><li><a href="#caixa-de-ferramentas">Caixa de Ferramentas</a></li></ul>
+      </div>
+  </div>
+</div></section>
+
+<section class="verticais" id="verticais">
+  <div class="wrap two">
+    <div>
+      <span class="chip n">Novidade</span>
+      <h2>Novas verticais e, no vitalício, todas as áreas</h2>
+      <p>Além do IF, a plataforma agora tem as verticais <span class="vchip v-sec">Secretarias de Educação</span> e <span class="vchip v-uni">Universidades</span>. Você escolhe a vertical logo na primeira tela.</p>
+      <p>No plano vitalício, você estuda nas três: <span class="vchip v-if">IF</span>, <span class="vchip v-sec">Professor Estadual e Municipal</span> e <span class="vchip v-uni">Universidades</span>, com todas as áreas liberadas.</p>
+    </div>
+    <figure class="wide"><img src="img/w00-escolha-tres-verticais-real.webp" alt="Tela Escolha sua Grande Área com os cards IF, Universidades e Secretarias de Educação" width="753" height="663"><figcaption>A primeira tela: cada vertical com a sua cor.</figcaption></figure>
+  </div>
+  <div class="wrap vphones">
+    <div class="strip" tabindex="0" role="group" aria-label="Os recursos de cada vertical">
+      <figure class="vfig v-if"><img src="img/w03-if-recursos-real.webp" alt="Recursos da vertical IF" width="375" height="812" loading="lazy"><figcaption>Vertical IF</figcaption></figure>
+      <figure class="vfig v-sec"><img src="img/w01-secretarias-recursos-real.webp" alt="Recursos da vertical Secretarias de Educação" width="375" height="812" loading="lazy"><figcaption>Vertical Secretarias de Educação (Professor Estadual e Municipal)</figcaption></figure>
+      <figure class="vfig v-uni"><img src="img/w02-universidades-recursos-real.webp" alt="Recursos da vertical Universidades" width="375" height="812" loading="lazy"><figcaption>Vertical Universidades</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="note"><div class="wrap"><p>Em cada recurso, as duas primeiras telas mostram as duas entradas: o card em Seus recursos e o item no menu lateral, em destaque laranja.</p></div></div>
+
+<main id="novidades">
+
+<div class="ghead g-n"><div class="wrap"><h2>Novidades</h2><p>O que não existia na plataforma.</p></div></div>
+<section class="item" id="agente-tutor"><div class="wrap">
+  <div class="item-txt"><span class="chip n">Novidade</span><h3>Agente Tutor</h3><p>O novo Tutor: escolha o edital, a disciplina e o tópico e tire a dúvida na hora.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Agente Tutor"><figure><img src="img/r09-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m09-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/30-tutor.webp" alt="Tela Conversa por tópico" loading="lazy" width="375" height="812"><figcaption>Conversa por tópico</figcaption></figure></div>
+</div></section>
+<section class="item alt" id="flashcards-na-revisao-tatica"><div class="wrap">
+  <div class="item-txt"><span class="chip n">Novidade</span><h3>Flashcards na Revisão Tática</h3><p>Um cartão por vez. Você diz como foi lembrar, e ele volta na data certa.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Flashcards na Revisão Tática"><figure><img src="img/r04-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m04-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/14-revisao-tatica.webp" alt="Tela Minha revisão" loading="lazy" width="375" height="812"><figcaption>Minha revisão</figcaption></figure><figure><img src="img/15-revisao-cartao.webp" alt="Tela Cartão" loading="lazy" width="375" height="812"><figcaption>Cartão</figcaption></figure><figure><img src="img/16-revisao-resposta.webp" alt="Tela Como foi lembrar?" loading="lazy" width="375" height="812"><figcaption>Como foi lembrar?</figcaption></figure></div>
+</div></section>
+<section class="item" id="simulados-infinitos"><div class="wrap">
+  <div class="item-txt"><span class="chip n">Novidade</span><h3>Simulados Infinitos</h3><p>Monte a prova, faça com cronômetro e veja o resultado por tópico.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Simulados Infinitos"><figure><img src="img/r05-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m05-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/s01-montar.webp" alt="Tela Montar" loading="lazy" width="375" height="812"><figcaption>Montar</figcaption></figure><figure><img src="img/s02-tempo-e-nome.webp" alt="Tela Tempo e nome" loading="lazy" width="375" height="812"><figcaption>Tempo e nome</figcaption></figure><figure><img src="img/s05-prova-com-cronometro.webp" alt="Tela Prova" loading="lazy" width="375" height="812"><figcaption>Prova</figcaption></figure><figure><img src="img/s07-mapa-da-prova.webp" alt="Tela Mapa da prova" loading="lazy" width="375" height="812"><figcaption>Mapa da prova</figcaption></figure><figure><img src="img/s08-resultado.webp" alt="Tela Resultado" loading="lazy" width="375" height="812"><figcaption>Resultado</figcaption></figure><figure><img src="img/s09-por-topico.webp" alt="Tela Por tópico" loading="lazy" width="375" height="812"><figcaption>Por tópico</figcaption></figure><figure><img src="img/s10-rever-o-erro.webp" alt="Tela Rever o erro" loading="lazy" width="375" height="812"><figcaption>Rever o erro</figcaption></figure></div>
+</div></section>
+<section class="item alt" id="mapa-das-questoes-por-edital"><div class="wrap">
+  <div class="item-txt"><span class="chip n">Novidade</span><h3>Mapa das Questões por edital</h3><p>Escolha o edital e veja onde a banca mais cobra, tópico a tópico.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Mapa das Questões por edital"><figure><img src="img/r08-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m08-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/26-mapa-disciplinas.webp" alt="Tela Disciplinas" loading="lazy" width="375" height="812"><figcaption>Disciplinas</figcaption></figure><figure><img src="img/27-mapa-disciplina.webp" alt="Tela Filtro por edital" loading="lazy" width="375" height="812"><figcaption>Filtro por edital</figcaption></figure><figure><img src="img/28-mapa-cobertura.webp" alt="Tela Cobertura" loading="lazy" width="375" height="812"><figcaption>Cobertura</figcaption></figure><figure><img src="img/29-mapa-top-topicos.webp" alt="Tela Tópicos em ordem" loading="lazy" width="375" height="812"><figcaption>Tópicos em ordem</figcaption></figure><figure><img src="img/m30-mapa-distribuicao.webp" alt="Tela Distribuição por tópico" loading="lazy" width="375" height="812"><figcaption>Distribuição por tópico</figcaption></figure></div>
+</div></section>
+<section class="item" id="modulo-completo-de-dissertativa"><div class="wrap">
+  <div class="item-txt"><span class="chip n">Novidade</span><h3>Módulo completo de Dissertativa</h3><p>Temas por edital, gabarito comentado, resposta-modelo e correção critério por critério.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Módulo completo de Dissertativa"><figure><img src="img/r06-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m06-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/19-dissertativa-ifmg.webp" alt="Tela Edital IFMG" loading="lazy" width="375" height="812"><figcaption>Edital IFMG</figcaption></figure><figure><img src="img/21-dissertativa-enunciado.webp" alt="Tela Enunciado" loading="lazy" width="375" height="812"><figcaption>Enunciado</figcaption></figure><figure><img src="img/22-dissertativa-gabarito.webp" alt="Tela Gabarito comentado" loading="lazy" width="375" height="812"><figcaption>Gabarito comentado</figcaption></figure><figure><img src="img/23-dissertativa-resposta.webp" alt="Tela Sua resposta" loading="lazy" width="375" height="812"><figcaption>Sua resposta</figcaption></figure><figure><img src="img/24-dissertativa-correcao.webp" alt="Tela Correção por critério" loading="lazy" width="375" height="812"><figcaption>Correção por critério</figcaption></figure></div>
+</div></section>
+<section class="item alt" id="mentoria-dissecando-a-didatica"><div class="wrap">
+  <div class="item-txt"><span class="chip n">Novidade</span><h3>Mentoria Dissecando a Didática</h3><p>O curso Dissecando a Didática dentro da área do aluno: dois módulos e seis blocos para a prova de desempenho didático do IF.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Mentoria Dissecando a Didática"><figure><img src="img/r13-card.webp" alt="Tela Entrada: pelo card, em Também na sua área" loading="lazy" width="375" height="812"><figcaption>Entrada: pelo card, em Também na sua área</figcaption></figure><div class="didat" aria-label="Conteúdo do curso Dissecando a Didática"><span class="tg">Curso Dissecando a Didática</span>
+<p class="mt">Módulo 1 · Entendendo a prova didática e suas regras</p><ol><li>Panorama da prova didática: estruturas e regras</li><li>Expectativa da banca × erros fatais</li><li>Análise de edital real</li></ol>
+<p class="mt">Módulo 2 · Como ter um esqueleto de aula sempre pronto</p><ol start="4"><li>Estrutura de plano de aula: o que a banca exige (vídeo + PDF)</li><li>Esqueleto de aula de 40 a 50 min</li><li>Aulas guarda-chuva</li></ol><span class="tg">Blocos em vídeo, na ordem do curso.</span></div></div>
+</div></section>
+
+<div class="ghead g-m"><div class="wrap"><h2>Melhorias</h2><p>O que você já usava, agora mais completo.</p></div></div>
+<section class="item" id="nova-configuracao-das-telas"><div class="wrap">
+  <div class="item-txt"><span class="chip m">Melhoria</span><h3>Nova configuração das telas</h3><p>Tudo num lugar só: seus recursos em cards e o menu lateral em Estudar, Acompanhar e Apoio.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Nova configuração das telas"><figure><img src="img/w03-if-recursos-real.webp" alt="Tela Seus recursos" loading="lazy" width="375" height="812"><figcaption>Seus recursos</figcaption></figure><figure><img src="img/06-menu.webp" alt="Tela Menu lateral" loading="lazy" width="375" height="812"><figcaption>Menu lateral</figcaption></figure></div>
+</div></section>
+<section class="item alt" id="a-tarefa-de-agora-na-primeira-tela"><div class="wrap">
+  <div class="item-txt"><span class="chip m">Melhoria</span><h3>A tarefa de agora na primeira tela</h3><p>O Painel mostra o que estudar agora.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: A tarefa de agora na primeira tela"><figure><img src="img/r00-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m00-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/05-painel.webp" alt="Tela Painel" loading="lazy" width="375" height="812"><figcaption>Painel</figcaption></figure></div>
+</div></section>
+<section class="item" id="cronograma-por-dia-e-por-mes"><div class="wrap">
+  <div class="item-txt"><span class="chip m">Melhoria</span><h3>Cronograma por dia e por mês</h3><p>A semana inteira à vista e o mês com o que foi feito.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Cronograma por dia e por mês"><figure><img src="img/r01-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m01-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/07-cronograma-dia.webp" alt="Tela Dia de estudo" loading="lazy" width="375" height="812"><figcaption>Dia de estudo</figcaption></figure><figure><img src="img/09-cronograma-tarefas-do-dia.webp" alt="Tela Ler e resolver no mesmo dia" loading="lazy" width="375" height="812"><figcaption>Ler e resolver no mesmo dia</figcaption></figure><figure><img src="img/08-cronograma-mes.webp" alt="Tela Visão do mês" loading="lazy" width="375" height="812"><figcaption>Visão do mês</figcaption></figure></div>
+</div></section>
+<section class="item alt" id="questoes-com-nova-tela"><div class="wrap">
+  <div class="item-txt"><span class="chip m">Melhoria</span><h3>Questões com nova tela</h3><p>A Questão Dissecada em três partes, a tesoura, a anotação e o caderno.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Questões com nova tela"><figure><img src="img/r03-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m03-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/q00-filtros.webp" alt="Tela Filtros" loading="lazy" width="375" height="812"><figcaption>Filtros</figcaption></figure><figure><img src="img/36-questao-dissecada-resposta.webp" alt="Tela Comentário introdutório" loading="lazy" width="375" height="812"><figcaption>Comentário introdutório</figcaption></figure><figure><img src="img/37-questao-dissecada-alternativas.webp" alt="Tela Análise das alternativas" loading="lazy" width="375" height="812"><figcaption>Análise das alternativas</figcaption></figure><figure><img src="img/38-questao-dissecada-nao-posso-ficar-sem-saber.webp" alt="Tela O que eu não posso ficar sem saber" loading="lazy" width="375" height="812"><figcaption>O que eu não posso ficar sem saber</figcaption></figure><figure><img src="img/q01-riscar-alternativas.webp" alt="Tela Tesoura" loading="lazy" width="375" height="812"><figcaption>Tesoura</figcaption></figure><figure><img src="img/q02-anotar.webp" alt="Tela Anotar" loading="lazy" width="375" height="812"><figcaption>Anotar</figcaption></figure><figure><img src="img/q03-guardar-caderno.webp" alt="Tela Guardar no caderno" loading="lazy" width="375" height="812"><figcaption>Guardar no caderno</figcaption></figure><figure><img src="img/q04-guardada-no-caderno.webp" alt="Tela Guardada" loading="lazy" width="375" height="812"><figcaption>Guardada</figcaption></figure><figure><img src="img/q06-como-alunos-responderam.webp" alt="Tela Como os alunos responderam" loading="lazy" width="375" height="812"><figcaption>Como os alunos responderam</figcaption></figure><figure><img src="img/q07-comentar.webp" alt="Tela Comentários dos alunos" loading="lazy" width="375" height="812"><figcaption>Comentários dos alunos</figcaption></figure></div>
+</div></section>
+<section class="item" id="questoes-corrigidas-todos-os-dias"><div class="wrap">
+  <div class="item-txt"><span class="chip m">Melhoria</span><h3>Questões corrigidas todos os dias</h3><p>Achou um erro? Avise na própria questão. As questões são corrigidas diariamente e você recebe retorno na hora.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Questões corrigidas todos os dias"><figure><img src="img/q05-avisar-erro.webp" alt="Tela Avisar erro" loading="lazy" width="375" height="812"><figcaption>Avisar erro</figcaption></figure></div>
+</div></section>
+
+<div class="ghead g-c"><div class="wrap"><h2>De cara nova</h2><p>O que já existia, agora na nova configuração.</p></div></div>
+<section class="item alt" id="dashboard-e-relatorios"><div class="wrap">
+  <div class="item-txt"><span class="chip c">De cara nova</span><h3>Dashboard e Relatórios</h3><p>Questões e acerto por semana, por disciplina e por tópico, o progresso do cronograma e por onde recomeçar.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Dashboard e Relatórios"><figure><img src="img/r07-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m07-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/d02-dashboard-topo.webp" alt="Tela Como estou indo" loading="lazy" width="375" height="812"><figcaption>Como estou indo</figcaption></figure><figure><img src="img/d01-questoes-por-semana.webp" alt="Tela Questões por semana" loading="lazy" width="375" height="812"><figcaption>Questões por semana</figcaption></figure><figure><img src="img/d03-acerto-por-disciplina.webp" alt="Tela Acerto por disciplina" loading="lazy" width="375" height="812"><figcaption>Acerto por disciplina</figcaption></figure><figure><img src="img/d04-cores-e-por-onde-recomecar.webp" alt="Tela Por onde recomeçar" loading="lazy" width="375" height="812"><figcaption>Por onde recomeçar</figcaption></figure><figure><img src="img/d05-progresso-cronograma.webp" alt="Tela Progresso do cronograma" loading="lazy" width="375" height="812"><figcaption>Progresso do cronograma</figcaption></figure><figure><img src="img/d08-progresso-recentes.webp" alt="Tela Recentes" loading="lazy" width="375" height="812"><figcaption>Recentes</figcaption></figure></div>
+</div></section>
+<section class="item" id="caixa-de-ferramentas"><div class="wrap">
+  <div class="item-txt"><span class="chip c">De cara nova</span><h3>Caixa de Ferramentas</h3><p>Radar de Editais, Baú de Provas, Calculadora de Salários e IFs por Disciplina.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Telas: Caixa de Ferramentas"><figure><img src="img/r12-card.webp" alt="Tela Entrada 1: pelo card" loading="lazy" width="375" height="812"><figcaption>Entrada 1: pelo card</figcaption></figure><figure><img src="img/m12-menu.webp" alt="Tela Entrada 2: pelo menu lateral" loading="lazy" width="375" height="812"><figcaption>Entrada 2: pelo menu lateral</figcaption></figure><figure><img src="img/33-caixa-ferramentas.webp" alt="Tela Caixa de Ferramentas" loading="lazy" width="375" height="812"><figcaption>Caixa de Ferramentas</figcaption></figure></div>
+</div></section>
+</main>
+
+<section class="offer" id="vitalicio">
+  <div class="wrap offer-grid">
+    <div class="offer-main">
+      <h2>IF, Professor Estadual e Municipal e Universidades. Sem prazo para acabar.</h2>
+      <p>Um plano só, com as três verticais e todas as áreas liberadas, para você não precisar escolher entre o concurso do IF, o da sua rede e o da universidade.</p>
+      <div class="price" id="preco">
+        <span class="pv-tag">Só para alunos ativos</span>
+        <div class="pv-main"><span class="pv-x">12x de</span><span class="pv-big">R$ 75</span></div>
+        <div class="pv-alt">ou <b>R$ 750</b> à vista</div>
+        <div class="pv-deadline js-prazo">Até <b>13/12, às 23h59</b></div>
+        <a class="btn pri" data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/guardia-licia-dossie-if" target="_blank" rel="noopener">Quero o plano vitalício</a>
+        <a class="btn sec dk" href="https://wa.link/dq-guardiao" target="_blank" rel="noopener">Falar com o consultor</a>
+      </div>
+    </div>
+    <div class="offer-incl">
+      <div class="vcards">
+        <div class="vc v-if"><h3>Vertical IF</h3><p>Acesso a qualquer área da vertical IF.</p><p><b>Só no IF:</b> Encontros e Vídeos, Comunidade DQ e Caixa de Ferramentas.</p></div>
+        <div class="vc v-sec"><h3>Vertical Professor Estadual e Municipal</h3><p>Acesso a qualquer área da vertical Secretarias de Educação.</p><p class="soon">Na plataforma, esta preparação aparece hoje como "sendo montada".</p></div>
+        <div class="vc v-uni"><h3>Vertical Universidades</h3><p>Acesso a qualquer área da vertical Universidades.</p></div>
+      </div>
+      <div class="common">
+        <h3>Em todas as verticais</h3>
+        <ul><li>Cronograma Inteligente</li><li>Materiais Dissecados</li><li>Questões Ultrasselecionadas com Questão Dissecada</li><li>Revisão Tática</li><li>Simulados Infinitos</li><li>Dissecando a Dissertativa</li><li>Dashboard e Mapa das Questões</li><li>Agente Tutor</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><p class="close">O Dissecando Questões tem mais de 500 aprovados. O Prof. Manoel Machado tem mais de 6000 alunos na carreira. No dia da prova, você encontra formulações que já reconhece.</p></div>
+</section>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="sp"><b>12x de R$ 75</b>ou R$ 750 à vista</div>
+  <a class="btn pri" data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/guardia-licia-dossie-if" target="_blank" rel="noopener" tabindex="-1">Quero o plano vitalício</a>
+</div>
+
+<script>
+/* Rastreio padrão: só entra se o link veio sem UTM e sem clique de anúncio (utm_*, fbclid, gclid).
+   O checkout-links.js lê a URL da página, então esses UTMs seguem até o checkout. */
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&](utm_|fbclid|gclid)/i.test(q)) return;
+    history.replaceState(null, "", location.pathname + (q ? q + "&" : "?") + "utm_source=whatsapp&utm_medium=comercial&utm_campaign=dezembro-2026&utm_term=licia" + location.hash);
+  } catch (e) {}
+})();
+</script>
+
+<!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela
+     config do CRM (data-secao/data-slug) e anexa os UTMs do visitante.
+     Sem cadastro no CRM, o href colado no botão permanece (fail-open). -->
+<script src="../../assets/js/checkout-links.js" data-secao="lps" data-slug="vitalicio-licia"></script>
+
+<!-- NÃO REMOVER (contrato): InitiateCheckout no clique (padrão lps/dossie, lps/banco).
+     Sem GTM ativo, é um no-op inofensivo. -->
+<script>
+  (function () {
+    "use strict";
+    function euuid(){
+      try{ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+      return 'e' + Date.now() + Math.random().toString(36).slice(2);
+    }
+    window.dataLayer = window.dataLayer || [];
+    var botoes = document.querySelectorAll('[data-dq-checkout]');
+    for (var i = 0; i < botoes.length; i++) {
+      botoes[i].addEventListener('click', function () {
+        try {
+          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'vitalicio_alunos' });
+        } catch (e) {}
+      });
+    }
+  })();
+</script>
+
+<script>
+/* Fim da oferta: 14/12/2026 00h00 em Brasília (UTC-3), ou seja, logo depois das 23h59 de 13/12.
+   Depois desse horário o botão de pagar é desativado. */
+(function () {
+  "use strict";
+  var FIM = Date.UTC(2026, 11, 14, 3, 0, 0);
+  function encerrar() {
+    var bs = document.querySelectorAll('a[data-dq-checkout],a[href*="checkout.dissecandoquestoes.com.br"]');
+    for (var i = 0; i < bs.length; i++) {
+      var s = document.createElement("span");
+      s.className = bs[i].className + " off";
+      s.setAttribute("aria-disabled", "true");
+      s.textContent = "Oferta encerrada";
+      bs[i].parentNode.replaceChild(s, bs[i]);
+    }
+    var ds = document.querySelectorAll(".js-prazo");
+    for (var j = 0; j < ds.length; j++) ds[j].innerHTML = "Oferta encerrada em <b>13/12, às 23h59</b>";
+    var p = document.querySelector(".price");
+    if (p) p.classList.add("off");
+    document.documentElement.classList.add("oferta-encerrada");
+  }
+  function checar() { if (Date.now() >= FIM) { encerrar(); return true; } return false; }
+  if (!checar()) { var iv = setInterval(function () { if (checar()) clearInterval(iv); }, 30000); }
+})();
+</script>
+
+<script>
+/* Interface: barra fixa de compra no celular e esmaecido nas fileiras que ainda rolam. */
+(function () {
+  "use strict";
+  var barra = document.getElementById("sticky");
+  var hero = document.getElementById("cta-hero");
+  var preco = document.getElementById("preco");
+  if (barra && hero && preco && "IntersectionObserver" in window) {
+    var vistoHero = true, vistoPreco = false;
+    function atualizar() {
+      var mostrar = !vistoHero && !vistoPreco;
+      barra.classList.toggle("on", mostrar);
+      barra.setAttribute("aria-hidden", mostrar ? "false" : "true");
+      var l = barra.querySelector("a");
+      if (l) l.tabIndex = mostrar ? 0 : -1;
+    }
+    new IntersectionObserver(function (e) { vistoHero = e[0].isIntersecting; atualizar(); }).observe(hero);
+    new IntersectionObserver(function (e) { vistoPreco = e[0].isIntersecting; atualizar(); }).observe(preco);
+  }
+  function marcar(el) {
+    var resta = el.scrollWidth - el.clientWidth - el.scrollLeft;
+    el.classList.toggle("more", resta > 8);
+  }
+  var tiras = document.querySelectorAll(".strip");
+  for (var i = 0; i < tiras.length; i++) {
+    (function (t) {
+      marcar(t);
+      t.addEventListener("scroll", function () { marcar(t); }, { passive: true });
+    })(tiras[i]);
+  }
+  window.addEventListener("resize", function () { for (var k = 0; k < tiras.length; k++) marcar(tiras[k]); });
+  window.addEventListener("load", function () { for (var k = 0; k < tiras.length; k++) marcar(tiras[k]); });
+})();
+</script>
+</body>
+</html>

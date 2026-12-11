@@ -331,6 +331,18 @@ img{max-width:100%}
   <a class="btn pri" data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/comercial-alda-dossie-vitalicio" target="_blank" rel="noopener" tabindex="-1">Quero o plano vitalício</a>
 </div>
 
+<script>
+/* Rastreio padrão: só entra se o link veio sem UTM e sem clique de anúncio (utm_*, fbclid, gclid).
+   O checkout-links.js lê a URL da página, então esses UTMs seguem até o checkout. */
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&](utm_|fbclid|gclid)/i.test(q)) return;
+    history.replaceState(null, "", location.pathname + (q ? q + "&" : "?") + "utm_source=whatsapp&utm_medium=comercial&utm_campaign=dezembro-2026&utm_term=alda" + location.hash);
+  } catch (e) {}
+})();
+</script>
+
 <!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela
      config do CRM (data-secao/data-slug) e anexa os UTMs do visitante.
      Sem cadastro no CRM, o href colado no botão permanece (fail-open). -->
