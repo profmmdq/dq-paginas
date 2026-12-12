@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- LP de VENDA (Path A) — Dossiê IF, 1 ano, R$ 750. Nasce do molde _TEMPLATE-VENDA.
+     Contrato com o CRM: botões data-dq-checkout + checkout-links.js (data-secao="lps" data-slug="dossie-if-1-ano")
+     + push InitiateCheckout. href de fallback = contato oficial até o link Guru do Dossiê 1 ano ser colado. -->
+<head>
+<meta charset="UTF-8"><!-- NÃO REMOVER -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- NÃO REMOVER -->
+<title>Dossiê IF: sua preparação para o concurso do IF no tempo de quem dá aula</title>
+<meta name="description" content="Questões, materiais, cronograma, revisão e acompanhamento do Prof. Manoel Machado para o concurso de Professor EBTT. 1 ano de acesso por R$ 750 (12x de R$ 75) e 7 dias de garantia.">
+<link rel="canonical" href="https://site.dissecandoquestoes.com/lps/dossie-if-1-ano/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://site.dissecandoquestoes.com/lps/dossie-if-1-ano/">
+<meta property="og:title" content="Dossiê IF: sua preparação para o IF no tempo de quem dá aula">
+<meta property="og:description" content="Questões, materiais, cronograma, revisão e acompanhamento do Prof. Manoel Machado. 1 ano de acesso por R$ 750 (12x de R$ 75).">
+<meta property="og:image" content="https://site.dissecandoquestoes.com/lps/dossie-if-1-ano/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131f2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* Noite #131f2c dominante; laranja #ff751f só como preenchimento (botão, selo), sempre com texto azul-noite, nunca como texto.
+   Bricolage Grotesque (títulos e preço) + Hanken Grotesk (corpo) + Geist Mono (rótulos), as fontes das telas. */
+:root{--night:#131f2c;--deep:#0b141d;--blue:#0c3d64;--slate:#566371;--mist:#edf2f5;--white:#fff;--or:#ff751f;--line:rgba(19,31,44,.13);--soft:rgba(237,242,245,.78)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--mist);color:var(--night);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 .9em}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,100% - 2*clamp(18px,5vw,48px));margin-inline:auto}
+.eyebrow{font-family:"Geist Mono",ui-monospace,monospace;font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:14px 28px;border-radius:12px;font:700 17px/1.2 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn.pri{background:var(--or);color:var(--night)}
+.btn.pri:hover{background:#ff8a40}
+.btn.pri:active{transform:translateY(1px)}
+.btn.sec{border:2px solid rgba(237,242,245,.45);color:var(--mist)}
+.btn.sec:hover{background:rgba(237,242,245,.1)}
+
+/* topo */
+.top{background:var(--deep);color:var(--mist)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.top .brand{display:flex;align-items:center;gap:10px;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.top img{width:30px;height:30px}
+.top .btn{min-height:42px;padding:8px 18px;font-size:15px}
+
+/* abertura */
+.hero{background:var(--night);color:var(--mist);padding-top:clamp(36px,6vw,80px);overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px}}
+.hero-txt{padding-bottom:clamp(8px,4vw,64px);align-self:center}
+.hero .eyebrow{color:var(--soft)}
+.hero h1{font-size:clamp(38px,6vw,72px);font-weight:700;color:#fff}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:46ch;margin:20px 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{margin:18px 0 0;font-size:15px;color:rgba(237,242,245,.75)}
+.hero-meta b{color:#fff;font-weight:700}
+.fan{position:relative;height:clamp(330px,52vw,580px)}
+.fan img{position:absolute;bottom:-9%;left:50%;width:clamp(138px,19vw,226px);height:auto;border-radius:26px;border:6px solid var(--deep);background:var(--deep);box-shadow:0 24px 50px -18px rgba(0,0,0,.75)}
+.fan img:nth-child(1){transform:translateX(-128%) rotate(-7deg);transform-origin:bottom center}
+.fan img:nth-child(2){transform:translateX(-50%) translateY(-6%);z-index:2}
+.fan img:nth-child(3){transform:translateX(28%) rotate(7deg);transform-origin:bottom center}
+@media(max-width:899px){.hero-txt{padding-bottom:0}.fan{margin-top:8px}}
+
+/* blocos */
+.blk{padding:clamp(44px,6.5vw,88px) 0}
+.blk.white{background:var(--white);border-block:1px solid var(--line)}
+.blk h2{font-size:clamp(28px,3.8vw,46px);margin-bottom:14px}
+.blk .intro{color:var(--slate);max-width:56ch;font-size:18px;margin-bottom:28px}
+.cards{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.cards.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px}
+.white .card{background:var(--mist)}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{font-size:15.5px;color:var(--slate);margin:0}
+.card .n{display:inline-block;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;background:var(--or);color:var(--night);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+
+/* o que você recebe */
+.item{padding:clamp(30px,5vw,56px) 0;border-bottom:1px solid var(--line)}
+.item.alt{background:var(--white)}
+.item .wrap{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:960px){.item .wrap{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px}}
+.item h3{font-size:clamp(24px,3vw,34px);margin:0 0 10px}
+.item p{color:var(--slate);max-width:42ch;margin:0}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px}
+.strip figure{flex:none;width:clamp(150px,56vw,190px);margin:0;scroll-snap-align:start}
+.strip img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid var(--night);background:var(--night);box-shadow:0 18px 30px -18px rgba(19,31,44,.6)}
+.strip figcaption{font-size:13.5px;color:var(--slate);margin-top:9px;line-height:1.35}
+.txtcard{background:var(--night);color:var(--mist);border-radius:20px;padding:22px 24px;max-width:560px}
+.txtcard ul{margin:0;padding-left:20px;color:var(--soft);font-size:15.5px;line-height:1.6}
+.txtcard li+li{margin-top:4px}
+.heads{background:var(--night);color:#fff;padding:clamp(26px,4vw,40px) 0;margin-top:clamp(8px,2vw,24px);border-top:6px solid var(--or)}
+.heads h2{font-size:clamp(28px,4vw,46px);margin:0 0 8px}
+.heads p{margin:0;color:var(--soft);font-size:18px;max-width:56ch}
+
+/* Manoel */
+.manoel .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.manoel .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px}}
+.manoel img{display:block;width:100%;max-width:380px;height:auto;border-radius:22px;border:6px solid var(--night)}
+.manoel blockquote{margin:0 0 18px;padding-left:18px;border-left:4px solid var(--or);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;font-size:clamp(22px,2.8vw,30px);line-height:1.25;letter-spacing:-.01em}
+.manoel .who{font-weight:600;margin:0 0 14px}
+.manoel p.num{color:var(--slate);max-width:52ch}
+
+/* oferta */
+.offer{background:var(--night);color:var(--mist);padding:clamp(52px,7vw,100px) 0}
+.offer-grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.offer-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px}}
+.offer h2{font-size:clamp(30px,4.2vw,52px);color:#fff;margin-bottom:14px}
+.offer .intro{color:var(--soft);max-width:44ch;font-size:18px}
+.offer .eyebrow{color:var(--soft)}
+.ticket{background:var(--white);color:var(--night);border-radius:24px;padding:clamp(24px,4vw,36px);display:grid;gap:14px}
+.ticket .tag{font-family:"Geist Mono",ui-monospace,monospace;font-size:12.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.ticket .price{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em;font-size:clamp(46px,7vw,64px);font-variant-numeric:tabular-nums}
+.ticket .price small{display:block;font-size:17px;font-weight:600;color:var(--slate);letter-spacing:0;margin-top:8px}
+.ticket ul{list-style:none;margin:0;padding:0;font-size:15.5px}
+.ticket li{padding:8px 0;border-top:1px solid var(--line)}
+.ticket .btn{width:100%}
+.ticket .micro{font-size:14px;color:var(--slate);margin:0;text-align:center}
+
+/* perguntas */
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;font-size:18px;cursor:pointer;min-height:52px;display:flex;align-items:center;padding:8px 0}
+details p{color:var(--slate);max-width:62ch;margin:0 0 16px}
+
+.final{background:var(--night);color:var(--mist);text-align:center;padding:clamp(44px,6vw,80px) 0}
+.final h2{font-size:clamp(28px,4vw,46px);color:#fff;margin-bottom:12px}
+.final p{color:var(--soft);margin:0 auto 24px;max-width:46ch}
+footer{background:var(--deep);color:rgba(237,242,245,.7);padding:26px 0;font-size:14px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span class="brand"><img src="img/simbolo-if-laranja.svg" alt="Dissecando Questões">DQ IF</span>
+  <a class="btn pri" data-dq-checkout href="https://wa.link/dq-consultor" target="_blank" rel="noopener">Quero o Dossiê IF</a>
+</div></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hero-txt">
+    <p class="eyebrow">Mentoria Dossiê IF · Professor EBTT</p>
+    <h1>Sua preparação para o IF no tempo de quem dá aula</h1>
+    <p class="lead">Questões, materiais, cronograma, revisão e o acompanhamento do Prof. Manoel Machado, num lugar só.</p>
+    <div class="cta-row">
+      <a class="btn pri" data-dq-checkout href="https://wa.link/dq-consultor" target="_blank" rel="noopener">Quero o Dossiê IF</a>
+      <a class="btn sec" href="#recebe">Ver o que você recebe</a>
+    </div>
+    <p class="hero-meta"><b>12x de R$ 75</b> ou <b>R$ 750</b> à vista · 1 ano de acesso · 7 dias de garantia incondicional</p>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <img src="img/07-cronograma-dia.webp" alt="" width="375" height="812">
+    <img src="img/05-painel.webp" alt="" width="375" height="812">
+    <img src="img/36-questao-dissecada-resposta.webp" alt="" width="375" height="812">
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <p class="eyebrow">O problema</p>
+  <h2>O estudo tradicional não está errado. Ele não cabe no seu tempo.</h2>
+  <p class="intro">Você dá aula, corrige prova, tem família. O edital é gigante e ninguém te diz o que a banca realmente cobra.</p>
+  <div class="cards c3">
+    <div class="card"><h3>Não sei por onde começar</h3><p>Edital longo, sem ordem. Você estuda de tudo um pouco e fica sem saber se está indo bem.</p></div>
+    <div class="card"><h3>Perco um dia e perco a sequência</h3><p>Um plano rígido quebra na primeira semana apertada, e você recomeça do zero.</p></div>
+    <div class="card"><h3>Estudo sozinho, sem retorno</h3><p>Ninguém olha o seu plano. O erro se repete por meses sem você perceber.</p></div>
+  </div>
+</div></section>
+
+<section class="blk white"><div class="wrap">
+  <p class="eyebrow">O método DQ</p>
+  <h2>Quatro pilares, todos na vertical IF</h2>
+  <p class="intro">Tudo nasce das questões: o que a banca cobra define o material, o plano e a revisão.</p>
+  <div class="cards c4">
+    <div class="card"><span class="n">01</span><h3>Questões Ultrasselecionadas</h3><p>As questões da banca e da sua área, com o Mapa das Questões mostrando o que mais cai.</p></div>
+    <div class="card"><span class="n">02</span><h3>Materiais Dissecados</h3><p>Teoria recortada para o que o concurso cobra, ao lado das questões. Sem videoaula longa.</p></div>
+    <div class="card"><span class="n">03</span><h3>Planejamento Tático</h3><p>Cronograma Inteligente que parte do seu tempo e se reorganiza quando a semana aperta.</p></div>
+    <div class="card"><span class="n">04</span><h3>Acompanhamento</h3><p>Comunidade, encontros, mentoria e relatórios do seu progresso.</p></div>
+  </div>
+</div></section>
+
+<section id="recebe" class="heads">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--soft)">O que você recebe</p>
+    <h2>Tudo o que a plataforma tem para o IF</h2>
+    <p>Acesso à vertical IF, em qualquer área, por 1 ano.</p>
+  </div>
+</section>
+
+<section class="item"><div class="wrap">
+  <div><h3>Cronograma Inteligente</h3><p>A semana inteira à vista e o mês com o que foi feito. Atrasou? Reorganize com um clique. A tarefa de agora aparece na primeira tela.</p></div>
+  <div class="strip"><figure><img src="img/05-painel.webp" alt="Painel com a tarefa de agora" loading="lazy" width="375" height="812"><figcaption>Painel: o que estudar agora</figcaption></figure><figure><img src="img/07-cronograma-dia.webp" alt="Cronograma do dia de estudo" loading="lazy" width="375" height="812"><figcaption>Cronograma do dia</figcaption></figure></div>
+</div></section>
+
+<section class="item alt"><div class="wrap">
+  <div><h3>Questões Ultrasselecionadas com Questão Dissecada</h3><p>A questão explicada em três partes: comentário introdutório, análise das alternativas e o que você não pode ficar sem saber. Questões corrigidas todos os dias.</p></div>
+  <div class="strip"><figure><img src="img/36-questao-dissecada-resposta.webp" alt="Questão Dissecada com resposta" loading="lazy" width="375" height="812"><figcaption>Questão Dissecada</figcaption></figure><figure><img src="img/26-mapa-disciplinas.webp" alt="Mapa das Questões por disciplina" loading="lazy" width="375" height="812"><figcaption>Mapa das Questões por edital</figcaption></figure></div>
+</div></section>
+
+<section class="item"><div class="wrap">
+  <div><h3>Materiais Dissecados</h3><p>Teoria recortada a partir das questões, nunca o contrário. Você estuda o que o concurso cobra, na ordem em que cobra.</p></div>
+  <div class="txtcard"><ul><li>Material ao lado das questões do tópico</li><li>Recorte para o que a banca prioriza</li><li>Sem teoria inteira antes de começar a resolver</li></ul></div>
+</div></section>
+
+<section class="item alt"><div class="wrap">
+  <div><h3>Revisão Tática com Flashcards</h3><p>Um cartão por vez. Você diz como foi lembrar, e ele volta na data certa, antes de você esquecer.</p></div>
+  <div class="strip"><figure><img src="img/14-revisao-tatica.webp" alt="Minha revisão com flashcards" loading="lazy" width="375" height="812"><figcaption>Minha revisão</figcaption></figure></div>
+</div></section>
+
+<section class="item"><div class="wrap">
+  <div><h3>Simulados Infinitos</h3><p>Monte a prova, faça com cronômetro e veja o resultado por tópico. Depois, reveja o erro.</p></div>
+  <div class="strip"><figure><img src="img/s05-prova-com-cronometro.webp" alt="Prova com cronômetro" loading="lazy" width="375" height="812"><figcaption>Prova com cronômetro</figcaption></figure></div>
+</div></section>
+
+<section class="item alt"><div class="wrap">
+  <div><h3>Dissecando a Dissertativa</h3><p>Temas por edital, gabarito comentado, resposta-modelo e correção critério por critério.</p></div>
+  <div class="strip"><figure><img src="img/19-dissertativa-ifmg.webp" alt="Módulo de Dissertativa, edital IFMG" loading="lazy" width="375" height="812"><figcaption>Dissertativa por edital</figcaption></figure></div>
+</div></section>
+
+<section class="item"><div class="wrap">
+  <div><h3>Dashboard e Mapa das Questões</h3><p>Questões e acerto por semana, por disciplina e por tópico, o progresso do cronograma e por onde recomeçar.</p></div>
+  <div class="strip"><figure><img src="img/d02-dashboard-topo.webp" alt="Dashboard: como estou indo" loading="lazy" width="375" height="812"><figcaption>Como estou indo</figcaption></figure></div>
+</div></section>
+
+<section class="item alt"><div class="wrap">
+  <div><h3>Agente Tutor</h3><p>Escolha o edital, a disciplina e o tópico e tire a dúvida na hora.</p></div>
+  <div class="strip"><figure><img src="img/30-tutor.webp" alt="Agente Tutor" loading="lazy" width="375" height="812"><figcaption>Dúvida por tópico</figcaption></figure></div>
+</div></section>
+
+<section class="item"><div class="wrap">
+  <div><h3>Mentoria Dissecando a Didática</h3><p>O curso dentro da área do aluno, para a prova de desempenho didático do IF.</p></div>
+  <div class="txtcard"><ul><li>Módulo 1: entendendo a prova didática e suas regras</li><li>Módulo 2: como ter um esqueleto de aula sempre pronto</li><li>Seis blocos em vídeo, na ordem do curso</li></ul></div>
+</div></section>
+
+<section class="item alt"><div class="wrap">
+  <div><h3>Comunidade, encontros e Caixa de Ferramentas</h3><p>Acompanhamento de quem já passou pelo caminho e as ferramentas do concurso do IF.</p></div>
+  <div class="strip"><figure><img src="img/33-caixa-ferramentas.webp" alt="Caixa de Ferramentas" loading="lazy" width="375" height="812"><figcaption>Radar de Editais, Baú de Provas, Calculadora de Salários e IFs por Disciplina</figcaption></figure></div>
+</div></section>
+
+<section class="blk manoel"><div class="wrap">
+  <img src="img/manoel.webp" alt="Prof. Manoel Machado" loading="lazy" width="1000" height="1200">
+  <div>
+    <p class="eyebrow">Quem conduz</p>
+    <blockquote>"Gastei 1,5 ano da minha vida para aprender como fazer isso e mais 1 ano para ser aprovado em 5 concursos de áreas diferentes."</blockquote>
+    <p class="who">Prof. Manoel Machado</p>
+    <p class="num">O Dissecando Questões tem mais de 500 aprovados. O Prof. Manoel Machado tem mais de 6000 alunos na carreira. No dia da prova, você encontra formulações que já reconhece.</p>
+  </div>
+</div></section>
+
+<section id="investimento" class="offer"><div class="wrap offer-grid">
+  <div>
+    <p class="eyebrow">Investimento</p>
+    <h2>Mentoria Dossiê IF</h2>
+    <p class="intro">Para o professor que quer a Rede Federal e precisa de um caminho que caiba na rotina.</p>
+  </div>
+  <div class="ticket">
+    <span class="tag">1 ano de acesso · vertical IF</span>
+    <p class="price" style="margin:0">R$ 750<small>à vista, ou 12x de R$ 75</small></p>
+    <ul>
+      <li>Cronograma, Questões, Materiais, Revisão e Simulados</li>
+      <li>Dissertativa, Dashboard, Mapa das Questões e Agente Tutor</li>
+      <li>Mentoria Dissecando a Didática</li>
+      <li>Comunidade, encontros e Caixa de Ferramentas</li>
+      <li>Acesso liberado na plataforma logo após a compra</li>
+    </ul>
+    <a class="btn pri" data-dq-checkout href="https://wa.link/dq-consultor" target="_blank" rel="noopener">Quero o Dossiê IF</a>
+    <p class="micro">7 dias de garantia incondicional: se não for para você, devolvemos o valor.</p>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <p class="eyebrow">Perguntas</p>
+  <h2>Antes de decidir</h2>
+  <details><summary>Trabalho o dia todo. Vai caber na minha rotina?</summary><p>O método reduz o estudo ao que o concurso cobra, e o Cronograma Inteligente parte do tempo que você tem e se reorganiza com um clique quando você atrasa.</p></details>
+  <details><summary>Não sei se consigo me organizar sozinho.</summary><p>A organização faz parte do que entregamos: Cronograma Inteligente, Revisão Tática com Flashcards e o acompanhamento da mentoria.</p></details>
+  <details><summary>Os materiais são suficientes?</summary><p>Os Materiais Dissecados são recortados para o que o concurso cobra e ficam ao lado das questões. Você estuda a teoria que a questão pede.</p></details>
+  <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano, a partir da compra, na vertical IF. O acesso é liberado automaticamente na plataforma depois do pagamento.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Se não for para você, devolvemos o valor.</p></details>
+  <details><summary>Preciso falar com alguém antes?</summary><p>Fale com o nosso time pelo WhatsApp: <a href="https://wa.link/dq-consultor" target="_blank" rel="noopener">wa.link/dq-consultor</a>.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Comece pelo que a banca cobra</h2>
+  <p>1 ano de Dossiê IF por R$ 750, com 7 dias de garantia.</p>
+  <a class="btn pri" data-dq-checkout href="https://wa.link/dq-consultor" target="_blank" rel="noopener">Quero o Dossiê IF</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">Dissecando Questões · Contato: <a href="https://wa.link/dq-consultor" target="_blank" rel="noopener">wa.link/dq-consultor</a> · <a href="/politica-de-privacidade/">Política de privacidade</a> · <a href="/termos-de-uso/">Termos de uso</a></div></footer>
+
+<!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela config do CRM
+     (data-secao/data-slug) e anexa os UTMs. data-secao/data-slug DEVEM bater com o cadastro no CRM. -->
+<script src="../../assets/js/checkout-links.js" data-secao="lps" data-slug="dossie-if-1-ano"></script>
+
+<!-- NÃO REMOVER (contrato): InitiateCheckout no clique. -->
+<script>
+  (function () {
+    "use strict";
+    function euuid(){
+      try{ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+      return 'e' + Date.now() + Math.random().toString(36).slice(2);
+    }
+    window.dataLayer = window.dataLayer || [];
+    var botoes = document.querySelectorAll('[data-dq-checkout]');
+    for (var i = 0; i < botoes.length; i++) {
+      botoes[i].addEventListener('click', function () {
+        try {
+          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'dossie_if_1_ano' });
+        } catch (e) {}
+      });
+    }
+  })();
+</script>
+</body>
+</html>
