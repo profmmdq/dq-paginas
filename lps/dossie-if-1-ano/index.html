@@ -322,7 +322,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     }
   })();
 </script>
-<!-- Rastreio do clique de venda (fora do contrato): ViewContent ao abrir e dq_clique_checkout com todos os detalhes no clique.
+<!-- Rastreio do clique de venda (fora do contrato): ViewContent ao abrir; no clique, dq_clique_checkout no dataLayer e vendas_dossie_clicou no CRM (lead identificado), ambos com todos os detalhes.
      Os UTMs, fbclid e gclid vêm da URL do visitante; posição é o botão clicado. -->
 <script>
   (function () {
@@ -344,6 +344,15 @@ footer a{text-decoration:underline;text-underline-offset:3px}
           d.posicao = this.getAttribute("data-posicao") || "";
           d.destino = this.getAttribute("href") || "";
           window.dataLayer.push(d);
+          // registro interno no CRM (só para lead já identificado pelo cookie): evento de clique, com os detalhes.
+          var m = document.cookie.match(/(?:^|; )dq_lead_id=([^;]*)/);
+          if (m) {
+            var ex = {}; for (var k in d) { if (k !== "event" && d[k] !== "") ex[k] = d[k]; }
+            fetch("https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-track-evento", {
+              method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ lead_id: decodeURIComponent(m[1]), tipo: "vendas_dossie_clicou", dados_extra: ex })
+            }).catch(function () {});
+          }
         } catch (e) {}
       });
     }
