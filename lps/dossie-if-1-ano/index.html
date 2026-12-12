@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/campus-manoel.webp">
+<link rel="preload" as="image" href="img/manoel-polo-mesa.webp">
 <!-- GTM: ativa o funil Meta/GA (InitiateCheckout e dq_clique_checkout abaixo). -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W5TCMGSW');</script>
 <style>
@@ -102,9 +102,9 @@ section{position:relative}
 .selos li{display:flex;align-items:center;gap:8px}
 .selos li:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acao);flex:none}
 .hero-foto{position:relative;align-self:stretch;margin-inline:calc(-1*clamp(18px,5vw,48px));min-height:340px}
-.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:86% 22%}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 30%}
 .hero-foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--noite) 0%,transparent 28%,transparent 70%,rgba(19,31,44,.6) 100%)}
-@media(min-width:1000px){.hero-foto{margin:0 calc(-1*(100vw - min(1180px,100vw - 96px))/2) 0 0}.hero-foto:after{background:linear-gradient(90deg,var(--noite) 0%,rgba(19,31,44,.55) 22%,transparent 48%)}}
+@media(min-width:1000px){.hero{position:relative}.hero .wrap,.hero-grid{position:static}.hero-foto{position:absolute;top:0;bottom:auto;right:auto;left:calc(50% - 560px);width:max(115%,1460px);aspect-ratio:2400/806;margin:0;min-height:0;z-index:-2}.hero-foto:after{background:linear-gradient(90deg,var(--noite) 0%,rgba(19,31,44,.85) 24%,rgba(19,31,44,.25) 40%,transparent 52%),linear-gradient(0deg,var(--noite) 0%,transparent 30%)}.hero .hero-chip{left:min(1150px,50vw + 512px);right:auto;transform:translateX(-100%);bottom:auto;top:calc(100% + 24px)}}
 .hero-chip{position:absolute;z-index:2;left:clamp(18px,4vw,40px);bottom:clamp(18px,4vw,40px);background:rgba(11,20,29,.88);border:1px solid var(--linha-escuro);border-radius:16px;padding:14px 18px;max-width:300px}
 .hero-chip b{display:block;font-family:var(--t);font-size:28px;color:#fff;line-height:1.05}
 .hero-chip span{font-size:14px;color:var(--suave)}
@@ -306,7 +306,7 @@ details p{color:var(--texto-2);max-width:70ch;margin:0 0 18px}
 /* final */
 .final{color:#fff;text-align:center;overflow:clip;isolation:isolate}
 .final .bg{position:absolute;inset:0;z-index:-2}
-.final .bg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.final .bg img{width:100%;height:100%;object-fit:cover;object-position:54% 30%}
 .final:after{content:"";position:absolute;inset:0;background:rgba(19,31,44,.86);z-index:-1}
 .final h2{font-size:clamp(34px,5vw,62px);font-weight:700;margin-bottom:16px}
 .final p{color:var(--suave);max-width:50ch;margin:0 auto 28px;font-size:18px}
@@ -349,7 +349,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       </ul>
     </div>
     <div class="hero-foto">
-      <img src="img/campus-manoel.webp" alt="Prof. Manoel Machado em frente a um campus de Instituto Federal" width="1800" height="1012" fetchpriority="high">
+      <img src="img/manoel-polo-mesa.webp" alt="Prof. Manoel Machado sorrindo, sentado à mesa de estudo" width="2400" height="806" fetchpriority="high">
       <div class="hero-chip"><b>+500 aprovados</b><span>pelo método do Dissecando Questões</span></div>
     </div>
   </div>
@@ -648,7 +648,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </div></section>
 
 <!-- 15 · FINAL -->
-<section class="blk final"><div class="bg"><img src="img/campus-manoel.webp" alt="" loading="lazy" width="1800" height="1012"></div>
+<section class="blk final"><div class="bg"><img src="img/manoel-polo-mesa.webp" alt="" loading="lazy" width="2400" height="806"></div>
   <div class="wrap">
     <p class="rot" style="color:var(--suave)">Mentoria Dossiê IF</p>
     <h2>O próximo concurso do IF já começou. <span class="tarja l">E você?</span></h2>
