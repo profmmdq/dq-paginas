@@ -21,6 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- GTM: ativa o funil Meta/GA (InitiateCheckout e dq_clique_checkout abaixo). -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W5TCMGSW');</script>
 <style>
 /* Noite #131f2c dominante; laranja #ff751f só como preenchimento (botão, selo), sempre com texto azul-noite, nunca como texto.
    Bricolage Grotesque (títulos e preço) + Hanken Grotesk (corpo) + Geist Mono (rótulos), as fontes das telas. */
@@ -139,10 +141,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="top"><div class="wrap">
   <span class="brand"><img src="img/simbolo-if-laranja.svg" alt="Dissecando Questões">DQ IF</span>
-  <a class="btn pri" data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a>
+  <a class="btn pri" data-dq-checkout data-posicao="topo" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a>
 </div></div>
 
 <main>
@@ -152,7 +155,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <h1>Sua preparação para o IF no tempo de quem dá aula</h1>
     <p class="lead">Questões, materiais, cronograma, revisão e o acompanhamento do Prof. Manoel Machado, num lugar só.</p>
     <div class="cta-row">
-      <a class="btn pri" data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a>
+      <a class="btn pri" data-dq-checkout data-posicao="hero" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a>
       <a class="btn sec" href="#recebe">Ver o que você recebe</a>
     </div>
     <p class="hero-meta"><b>12x de R$ 75</b> ou <b>R$ 750</b> à vista · 1 ano de acesso · 7 dias de garantia incondicional</p>
@@ -271,7 +274,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <li>Comunidade, encontros e Caixa de Ferramentas</li>
       <li>Acesso liberado na plataforma logo após a compra</li>
     </ul>
-    <a class="btn pri" data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a>
+    <a class="btn pri" data-dq-checkout data-posicao="oferta" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a>
     <p class="micro">7 dias de garantia incondicional: se não for para você, devolvemos o valor.</p>
   </div>
 </div></section>
@@ -290,7 +293,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <section class="final"><div class="wrap">
   <h2>Comece pelo que a banca cobra</h2>
   <p>1 ano de Dossiê IF por R$ 750, com 7 dias de garantia.</p>
-  <a class="btn pri" data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a>
+  <a class="btn pri" data-dq-checkout data-posicao="final" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a>
 </div></section>
 </main>
 
@@ -314,6 +317,33 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       botoes[i].addEventListener('click', function () {
         try {
           window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'dossie_if_1_ano' });
+        } catch (e) {}
+      });
+    }
+  })();
+</script>
+<!-- Rastreio do clique de venda (fora do contrato): ViewContent ao abrir e dq_clique_checkout com todos os detalhes no clique.
+     Os UTMs, fbclid e gclid vêm da URL do visitante; posição é o botão clicado. -->
+<script>
+  (function () {
+    "use strict";
+    window.dataLayer = window.dataLayer || [];
+    var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+    function detalhes() {
+      var d = { secao: "lps", slug: "dossie-if-1-ano", produto: "dossie_if_1_ano", valor: 750, currency: "BRL", pagina_url: location.pathname };
+      try { var q = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q.get(k) || ""; }); } catch (e) {}
+      return d;
+    }
+    try { window.dataLayer.push({ event: "ViewContent", content_name: "dossie_if_1_ano" }); } catch (e) {}
+    var bs = document.querySelectorAll("[data-dq-checkout]");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener("click", function () {
+        try {
+          var d = detalhes();
+          d.event = "dq_clique_checkout";
+          d.posicao = this.getAttribute("data-posicao") || "";
+          d.destino = this.getAttribute("href") || "";
+          window.dataLayer.push(d);
         } catch (e) {}
       });
     }
