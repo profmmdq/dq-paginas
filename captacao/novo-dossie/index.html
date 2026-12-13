@@ -212,7 +212,9 @@ footer a{display:inline-block;padding:12px 8px;color:var(--off)}
 .topo-bar .logo img{width:40px;height:auto}
 .topo-bar .logo span{font-size:12px;font-weight:800;line-height:1.15;letter-spacing:.08em;text-transform:uppercase}
 .bar-btn{flex:none;background:var(--laranja);color:#0b1524;font-weight:800;font-size:15px;padding:12px 18px;border-radius:12px;text-decoration:none;white-space:nowrap}
-.lp-hero{background:radial-gradient(70% 55% at 85% 15%,rgba(12,61,100,.75),transparent 70%),#131f2c}
+.lp-hero{position:relative;isolation:isolate;overflow:hidden;background:#131f2c}
+.lp-hero::before{content:"";position:absolute;inset:-24px;z-index:-2;background:url(assets/fundo-campus.webp) 70% 40%/cover no-repeat;filter:blur(5px);opacity:.45}
+.lp-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 85% 15%,rgba(12,61,100,.55),transparent 70%),linear-gradient(180deg,rgba(19,31,44,.6) 0%,rgba(19,31,44,.82) 55%,rgba(19,31,44,.5) 100%)}
 .lp-in{max-width:1200px;margin:0 auto;padding:32px 20px 0;display:grid}
 .eyebrow{margin:0 0 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8a97a8}
 .lp-hero h1{margin:0 0 18px;font-size:clamp(34px,9.4vw,58px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff;text-wrap:balance}
@@ -230,7 +232,9 @@ footer a{display:inline-block;padding:12px 8px;color:var(--off)}
 .lp-itens li::before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:var(--laranja)}
 .lp-itens b{color:#fff}
 .lp-foto{position:relative;margin:28px -20px 0;display:flex;justify-content:center}
-.lp-foto img{width:min(100%,520px);height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
+.lp-foto img{width:min(100%,520px);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45));
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,#000 68%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,#000 68%,transparent 100%);mask-composite:intersect}
 .lp-selo{position:absolute;left:20px;right:20px;bottom:28px;max-width:320px;margin:0 auto;padding:14px 18px;border-radius:14px;background:rgba(13,23,36,.92);border:1px solid rgba(255,255,255,.18);color:#fff}
 .lp-selo b{display:block;font-size:24px;font-weight:800;line-height:1.1}
 .lp-selo span{display:block;margin-top:4px;font-size:14px;color:#cfd6df}
@@ -240,6 +244,7 @@ footer a{display:inline-block;padding:12px 8px;color:var(--off)}
   .lp-txt{align-self:center;padding-bottom:56px}
   .lp-foto{margin:0;align-self:end;justify-content:flex-end}
   .lp-foto img{width:min(100%,600px)}
+  .lp-hero::after{background:radial-gradient(60% 60% at 80% 20%,rgba(12,61,100,.5),transparent 70%),linear-gradient(90deg,rgba(19,31,44,.95) 0%,rgba(19,31,44,.85) 42%,rgba(19,31,44,.35) 100%)}
   .lp-selo{left:auto;right:4%;bottom:64px;margin:0}
 }
 /* ÍCONES DA LISTA */
@@ -384,8 +389,18 @@ footer a{display:inline-block;padding:12px 8px;color:var(--off)}
   var OBRIGADO='https://site.dissecandoquestoes.com/captacao/novo-dossie/obrigado';
   var WEBHOOK='https://unnichat.com.br/a/start/eP9aZyFutfGvN39eY17m';
   var TAGS=['lead-novo-dossie-if-cadastrado','captacao-dezembro'];
+  var UTMK=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+  function UTMS(){
+    var q=new URLSearchParams(location.search),atual={},tem=false,prim=null;
+    UTMK.forEach(function(k){var v=q.get(k);if(v){atual[k]=v;tem=true}});
+    try{prim=JSON.parse(localStorage.getItem('dq_utm_first')||'null')}catch(e){}
+    if(!prim&&tem){prim=atual;try{localStorage.setItem('dq_utm_first',JSON.stringify(atual))}catch(e){}}
+    var u=prim||atual,r={};UTMK.forEach(function(k){r[k]=u[k]||''});return r;
+  }
+  var UTM=UTMS();
   function ENVIO(d){
-    var dados={nome:d.nome,email:d.email,telefone:'55'+d.telefone,tags:TAGS,origem:'captacao-novo-dossie-if',pagina:location.href};
+    var dados={nome:d.nome,email:d.email,telefone:'55'+d.telefone,tags:TAGS,origem:'captacao-novo-dossie-if',pagina:location.href,
+      utm_source:UTM.utm_source,utm_medium:UTM.utm_medium,utm_campaign:UTM.utm_campaign,utm_term:UTM.utm_term,utm_content:UTM.utm_content};
     var envio=fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados),keepalive:true}).catch(function(){});
     var limite=new Promise(function(r){setTimeout(r,4000)});
     return Promise.race([envio,limite]);
