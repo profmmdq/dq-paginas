@@ -265,7 +265,7 @@ footer a{display:inline-block;padding:12px 8px;color:var(--off)}
       <p class="sub">A <strong>Nova Plataforma 2027 IF</strong> chegou. Na live de lançamento, você conhece tudo o que ficou ainda melhor e garante a <strong>condição especial de lançamento</strong>.</p>
       <div class="lp-form" id="inscricao">
         <p class="instrucao">Preencha os campos abaixo para <strong>Participar Ao Vivo.</strong></p>
-        <form id="form-inscricao" novalidate>
+        <form id="form-inscricao" class="dq-lead-form" data-secao="captacao" data-slug="novo-dossie" novalidate> <!-- NAO REMOVER (contrato CRM) -->
         <div class="campo">
           <label class="sr" for="nome">Nome</label>
           <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Nome" aria-describedby="erro-nome">
@@ -278,10 +278,11 @@ footer a{display:inline-block;padding:12px 8px;color:var(--off)}
         </div>
         <div class="campo">
           <label class="sr" for="telefone">Telefone com DDD</label>
-          <div class="tel"><span aria-hidden="true">+55</span><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="Telefone" aria-describedby="erro-telefone"></div>
+          <div class="tel"><span aria-hidden="true">+55</span><input id="telefone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="Telefone" aria-describedby="erro-telefone"></div>
           <span class="erro" id="erro-telefone" aria-live="polite"></span>
         </div>
-        <button class="btn" type="submit">QUERO PARTICIPAR</button>
+        <button class="btn" type="submit" data-dq-cta>QUERO PARTICIPAR</button>
+        <div class="erro" data-dq-error></div> <!-- NAO REMOVER (contrato CRM) -->
       </form>
       </div>
       <ul class="lp-itens">
@@ -386,25 +387,7 @@ footer a{display:inline-block;padding:12px 8px;color:var(--off)}
 
 <script>
 (function(){
-  var OBRIGADO='https://site.dissecandoquestoes.com/captacao/novo-dossie/obrigado';
-  var WEBHOOK='https://unnichat.com.br/a/start/eP9aZyFutfGvN39eY17m';
-  var TAGS=['lead-novo-dossie-if-cadastrado','captacao-dezembro'];
-  var UTMK=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
-  function UTMS(){
-    var q=new URLSearchParams(location.search),atual={},tem=false,prim=null;
-    UTMK.forEach(function(k){var v=q.get(k);if(v){atual[k]=v;tem=true}});
-    try{prim=JSON.parse(localStorage.getItem('dq_utm_first')||'null')}catch(e){}
-    if(!prim&&tem){prim=atual;try{localStorage.setItem('dq_utm_first',JSON.stringify(atual))}catch(e){}}
-    var u=prim||atual,r={};UTMK.forEach(function(k){r[k]=u[k]||''});return r;
-  }
-  var UTM=UTMS();
-  function ENVIO(d){
-    var dados={nome:d.nome,email:d.email,telefone:'55'+d.telefone,tags:TAGS,origem:'captacao-novo-dossie-if',pagina:location.href,
-      utm_source:UTM.utm_source,utm_medium:UTM.utm_medium,utm_campaign:UTM.utm_campaign,utm_term:UTM.utm_term,utm_content:UTM.utm_content};
-    var envio=fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados),keepalive:true}).catch(function(){});
-    var limite=new Promise(function(r){setTimeout(r,4000)});
-    return Promise.race([envio,limite]);
-  }
+  /* Envio, tags, UTMs e redirecionamento ficam com o lead-capture.js (contrato CRM). Aqui só máscara e validação. */
   var form=document.getElementById('form-inscricao'),nome=document.getElementById('nome'),email=document.getElementById('email'),tel=document.getElementById('telefone'),ultimo='';
   function mascara(d){
     if(!d) return '';
@@ -434,13 +417,12 @@ footer a{display:inline-block;padding:12px 8px;color:var(--off)}
     var n=c.value.replace(/\D/g,'');return marcar(c,(n.length<10||n.length>11)?'Digite o telefone com DDD, por exemplo (11) 99999-9999.':'');
   }
   form.addEventListener('submit',function(ev){
-    ev.preventDefault();
     var campos=[nome,email,tel],ok=campos.map(validar),primeiro=campos[ok.indexOf(false)];
-    if(primeiro){primeiro.focus();return}
-    var btn=form.querySelector('button[type=submit],.btn');if(btn){btn.disabled=true;btn.style.opacity='.7'}
-    ENVIO({nome:nome.value.trim(),email:email.value.trim(),telefone:tel.value.replace(/\D/g,'')}).then(function(){location.href=OBRIGADO});
-  });
+    if(primeiro){ev.preventDefault();ev.stopImmediatePropagation();primeiro.focus();return}
+    tel.value=tel.value.replace(/\D/g,'');
+  },true);
 })();
 </script>
+<script src="../../assets/js/lead-capture.js"></script> <!-- NAO REMOVER (contrato CRM) -->
 </body>
 </html>
