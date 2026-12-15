@@ -112,16 +112,29 @@
   .numeros span{display:block;font-size:12.5px;line-height:1.3;margin-top:6px;color:rgba(241,243,230,.8)}
 
 
-  /* gravuras e telas (acervo da plataforma) */
+  /* gravuras (acervo) */
   .grav{width:100%;height:112px;object-fit:cover;border-radius:10px;margin-bottom:14px;border:1px solid var(--linha)}
   .pilar .grav{height:84px;border-color:var(--linha-escuro)}
-  .telas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:4px 20px 14px;-webkit-overflow-scrolling:touch}
-  .tela{flex:0 0 208px;scroll-snap-align:center}
-  .moldura{border:6px solid var(--noite);border-radius:28px;overflow:hidden;background:var(--noite)}
-  .moldura img{width:100%;aspect-ratio:375/812;object-fit:cover}
-  .tela figcaption{font-size:14.5px;line-height:1.4;color:rgba(241,243,230,.9);margin-top:10px}
-  .tela figcaption b{display:block;color:var(--bege);font-size:15px}
-  .exemplo{display:inline-block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha-escuro);border-radius:999px;padding:5px 11px;color:rgba(241,243,230,.82);margin-top:6px}
+
+
+  /* sequência real da plataforma */
+  .grupo-passos{margin-top:26px}
+  .grupo-passos h3{font-size:15px;color:var(--bege);margin-bottom:4px}
+  .grupo-passos .sub{font-size:14.5px;color:rgba(241,243,230,.78);margin:0 0 4px}
+  .passos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:12px -20px 0;padding:4px 20px 14px;-webkit-overflow-scrolling:touch}
+  .passo{flex:0 0 84%;max-width:360px;scroll-snap-align:start;min-width:0}
+  .passo .n{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,243,230,.72);margin-bottom:6px}
+  .passo a.img{display:block;border:1px solid var(--linha-escuro);border-radius:12px;overflow:hidden;background:#fff}
+  .passo a.img img{width:100%;height:auto}
+  .passo a.img.dois{margin-top:8px}
+  .passo b{display:block;color:var(--bege);font-size:15.5px;margin-top:10px;line-height:1.3}
+  .passo p{font-size:14.5px;line-height:1.45;margin-top:4px}
+  .passo .ampliar{display:inline-block;margin-top:6px;font-family:var(--f-mono);font-size:11.5px;color:rgba(241,243,230,.82)}
+  .nota-prints{font-family:var(--f-mono);font-size:12px;line-height:1.5;color:rgba(241,243,230,.72);margin-top:16px}
+  .lb{display:none;position:fixed;inset:0;z-index:50;background:rgba(19,31,44,.98);padding:56px 14px 24px;overflow:auto}
+  .lb:target{display:block}
+  .lb img{display:block;margin:0 auto;width:auto;min-width:660px;max-width:none;height:auto;border-radius:10px;background:#fff}
+  .lb .fechar{position:fixed;top:12px;right:14px;z-index:51;font-family:var(--f-mono);font-size:13px;color:var(--bege);text-decoration:none;border:1px solid var(--linha-escuro);border-radius:999px;padding:8px 14px;background:rgba(19,31,44,.9)}
 
   /* áreas */
   .areas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
@@ -160,9 +173,10 @@
     section{padding:64px 0}
     .blocos{grid-template-columns:1fr 1fr}
     .pilares{grid-template-columns:1fr 1fr}
-    .telas{justify-content:center;overflow:visible;margin-inline:0;padding-inline:0}
-    .tela{flex:0 0 190px}
-    .grav{height:128px}
+        .grav{height:128px}
+    .passos{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin-inline:0;padding-inline:0}
+    .passo{flex:none;max-width:none}
+    .lb img{width:900px;min-width:0}
     .wrap{max-width:860px}
     .hero{padding:34px 0 64px}
     .hero-bg{background:radial-gradient(60% 90% at 78% 40%,rgba(12,61,100,.8) 0%,rgba(12,61,100,0) 70%)}
@@ -293,30 +307,97 @@
 </section>
 
 <!-- ═════════ NA PLATAFORMA ═════════ -->
-<section class="azul" id="plataforma">
+<section class="azul" id="passos">
   <div class="wrap">
     <p class="rotulo">Como funciona</p>
-    <h2>Você abre, vê a tarefa do dia e treina</h2>
-    <p>A preparação mora na plataforma do Dissecando Questões: painel, menu de estudo e o plano no calendário.</p>
-    <div class="telas" role="list" aria-label="Telas da plataforma">
-      <figure class="tela" role="listitem">
-        <div class="moldura"><img src="img/tela-05-painel.webp" alt="Painel da plataforma com a próxima tarefa do dia e o resto de hoje" width="375" height="812" loading="lazy"></div>
-        <figcaption><b>A tarefa do dia</b>A próxima tarefa já está lá, com o tempo previsto.</figcaption>
-      </figure>
-      <figure class="tela" role="listitem">
-        <div class="moldura"><img src="img/tela-06-menu.webp" alt="Menu da plataforma com Cronograma Inteligente, Materiais, Questões, Revisão Tática e Dissecando a Dissertativa" width="375" height="812" loading="lazy"></div>
-        <figcaption><b>Tudo no mesmo menu</b>Cronograma, materiais, questões, revisão e o treino da prova escrita.</figcaption>
-      </figure>
-      <figure class="tela" role="listitem">
-        <div class="moldura"><img src="img/tela-04-recursos-grade.webp" alt="Grade de recursos da plataforma, incluindo Dissecando a Dissertativa" width="375" height="812" loading="lazy"></div>
-        <figcaption><b>Cada recurso a um toque</b>Questões, simulados, mapa, relatórios e o treino da dissertativa.</figcaption>
-      </figure>
-      <figure class="tela" role="listitem">
-        <div class="moldura"><img src="img/tela-08-cronograma-mes.webp" alt="Cronograma Inteligente em calendário mensal com opção de ajustar o cronograma" width="375" height="812" loading="lazy"></div>
-        <figcaption><b>O plano no calendário</b>Você vê o mês e ajusta o cronograma quando a semana aperta.</figcaption>
-      </figure>
+    <h2>Passo a passo de cada tema, como você vai ver</h2>
+    <p>Prints reais da plataforma, com uma resposta de teste na área de Pedagogia. Toque numa tela para ampliar.</p>
+    <div class="grupo-passos">
+      <h3>Antes de escrever</h3>
+      <p class="sub">Você escolhe o tema, abre a questão e estuda a teoria.</p>
+      <div class="passos">
+        <article class="passo">
+          <p class="n">Passo 1</p>
+          <a class="img" href="#ampliar-01"><img src="img/passo-01.webp" alt="Lista de questões da disciplina Pedagogia, com 20 questões e 2 tentativas por questão" width="660" height="500" loading="lazy"></a>
+          <b>A disciplina com todas as questões</b>
+          <p>Sua área, com as questões de cada tema. Em cada uma, 2 tentativas.</p>
+        </article>
+        <article class="passo">
+          <p class="n">Passo 2</p>
+          <a class="img" href="#ampliar-02"><img src="img/passo-02.webp" alt="Questão aberta, com o tópico, os rótulos de formato e o botão Teoria do tema" width="660" height="500" loading="lazy"></a>
+          <b>Abra uma questão</b>
+          <p>O tema, o formato da prova e o botão da teoria do tema, na mesma tela.</p>
+        </article>
+        <article class="passo">
+          <p class="n">Passo 3</p>
+          <a class="img" href="#ampliar-03"><img src="img/passo-03.webp" alt="Janela com a teoria do tema aberta e o botão Marcar como lido" width="660" height="500" loading="lazy"></a>
+          <b>A teoria do tema</b>
+          <p>A aula do tema abre ali mesmo, e você a marca como lida.</p>
+        </article>
+        <article class="passo">
+          <p class="n">Passo 4</p>
+          <a class="img" href="#ampliar-04"><img src="img/passo-04.webp" alt="Enunciado da questão e lista dos critérios de avaliação com a pontuação" width="660" height="500" loading="lazy"></a>
+          <b>O enunciado e os critérios</b>
+          <p>O comando da prova e os 4 critérios, com os pontos de cada um.</p>
+        </article>
+        <article class="passo">
+          <p class="n">Passo 5</p>
+          <a class="img" href="#ampliar-05"><img src="img/passo-05.webp" alt="Gabarito comentado dividido por eixo, com critérios relacionados e erros comuns" width="660" height="500" loading="lazy"></a>
+          <b>Os critérios, explicados</b>
+          <p>O gabarito comentado por eixo: fundamentação, aplicações, erros comuns e elementos indispensáveis.</p>
+        </article>
+        <article class="passo">
+          <p class="n">Passo 6</p>
+          <a class="img" href="#ampliar-06"><img src="img/passo-06.webp" alt="Resposta-modelo da questão e comentários gerais" width="660" height="500" loading="lazy"></a>
+          <b>O padrão de resposta</b>
+          <p>A resposta-modelo, para você comparar com a sua.</p>
+        </article>
+      </div>
     </div>
-    <span class="exemplo">Telas de exemplo da plataforma</span>
+    <div class="grupo-passos">
+      <h3>Você escreve</h3>
+      <p class="sub">Escreve, confere e envia. O envio usa uma das 2 tentativas.</p>
+      <div class="passos">
+        <article class="passo">
+          <p class="n">Passo 7</p>
+          <a class="img" href="#ampliar-07"><img src="img/passo-07.webp" alt="Campo de resposta com texto escrito, contagem de caracteres e botão Conferir antes de enviar" width="660" height="500" loading="lazy"></a>
+          <b>O campo de resposta</b>
+          <p>Contagem de caracteres, tentativa 1 de 2 e rascunho salvo.</p>
+        </article>
+        <article class="passo">
+          <p class="n">Passo 8</p>
+          <a class="img" href="#ampliar-08"><img src="img/passo-08.webp" alt="Tela de confirmação antes do envio, com aviso de que o envio usa uma das 2 tentativas" width="660" height="500" loading="lazy"></a>
+          <b>Confira antes de enviar</b>
+          <p>Você revisa a resposta e confirma o envio.</p>
+        </article>
+      </div>
+    </div>
+    <div class="grupo-passos">
+      <h3>O relatório</h3>
+      <p class="sub">Nota de 0 a 50, o que cobriu, o que melhorar e como reescrever.</p>
+      <div class="passos">
+        <article class="passo">
+          <p class="n">Passo 9</p>
+          <a class="img" href="#ampliar-09"><img src="img/passo-09.webp" alt="Relatório com a nota 48,75 de 50 na tentativa 1" width="660" height="112" loading="lazy"></a>
+          <a class="img dois" href="#ampliar-10"><img src="img/passo-10.webp" alt="Relatório com os quatro critérios de avaliação, cada um com pontuação e comentário" width="660" height="234" loading="lazy"></a>
+          <b>A nota e os 4 critérios, um a um</b>
+          <p>Nota de 0 a 50, com a pontuação e o comentário de cada critério sobre a sua resposta.</p>
+        </article>
+        <article class="passo">
+          <p class="n">Passo 10</p>
+          <a class="img" href="#ampliar-11"><img src="img/passo-11.webp" alt="Relatório com pontos fortes, pontos de melhoria e checklist de elementos cobertos" width="660" height="500" loading="lazy"></a>
+          <b>Pontos fortes, melhorias e checklist</b>
+          <p>O que você cobriu, o que melhorar e o checklist dos elementos do gabarito.</p>
+        </article>
+        <article class="passo">
+          <p class="n">Passo 11</p>
+          <a class="img" href="#ampliar-12"><img src="img/passo-12.webp" alt="Sugestão de reescrita ao final do relatório" width="660" height="500" loading="lazy"></a>
+          <b>A sugestão de reescrita</b>
+          <p>Um texto de referência para você reescrever melhor na 2ª tentativa.</p>
+        </article>
+      </div>
+    </div>
+    <p class="nota-prints">Exemplo de relatório de uma resposta de teste em Pedagogia. A nota segue os critérios do edital e não é a nota da banca.</p>
   </div>
 </section>
 
@@ -397,6 +478,18 @@
   </div>
 </section>
 
+<div class="lb" id="ampliar-01"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-01.webp" alt="Lista de questões da disciplina Pedagogia, com 20 questões e 2 tentativas por questão"></div>
+<div class="lb" id="ampliar-02"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-02.webp" alt="Questão aberta, com o tópico, os rótulos de formato e o botão Teoria do tema"></div>
+<div class="lb" id="ampliar-03"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-03.webp" alt="Janela com a teoria do tema aberta e o botão Marcar como lido"></div>
+<div class="lb" id="ampliar-04"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-04.webp" alt="Enunciado da questão e lista dos critérios de avaliação com a pontuação"></div>
+<div class="lb" id="ampliar-05"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-05.webp" alt="Gabarito comentado dividido por eixo, com critérios relacionados e erros comuns"></div>
+<div class="lb" id="ampliar-06"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-06.webp" alt="Resposta-modelo da questão e comentários gerais"></div>
+<div class="lb" id="ampliar-07"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-07.webp" alt="Campo de resposta com texto escrito, contagem de caracteres e botão Conferir antes de enviar"></div>
+<div class="lb" id="ampliar-08"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-08.webp" alt="Tela de confirmação antes do envio, com aviso de que o envio usa uma das 2 tentativas"></div>
+<div class="lb" id="ampliar-09"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-09.webp" alt="Relatório com a nota 48,75 de 50 na tentativa 1"></div>
+<div class="lb" id="ampliar-10"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-10.webp" alt="Relatório com os quatro critérios de avaliação, cada um com pontuação e comentário"></div>
+<div class="lb" id="ampliar-11"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-11.webp" alt="Relatório com pontos fortes, pontos de melhoria e checklist de elementos cobertos"></div>
+<div class="lb" id="ampliar-12"><a class="fechar" href="#passos">Fechar</a><img src="img/passo-12.webp" alt="Sugestão de reescrita ao final do relatório"></div>
 </main>
 
 <footer>
