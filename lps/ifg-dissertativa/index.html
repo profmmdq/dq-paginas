@@ -257,10 +257,10 @@
     <!-- ─────────────────────────────────────────────────────────────────
          BOTÃO DE COMPRA 1 de 2 (hero).
          NÃO REMOVER (contrato) o atributo data-dq-checkout. O href é o
-         FALLBACK pronto (contato oficial): o checkout-links.js o troca pelo
+         FALLBACK pronto (checkout da Missão IFG no Guru): o checkout-links.js o troca pelo
          checkout cadastrado no CRM; sem config, ele permanece (fail-open).
     ────────────────────────────────────────────────────────────────── -->
-    <a data-dq-checkout href="https://wa.link/dq-consultor" class="cta">Quero a Missão IFG</a>
+    <a data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano" target="_blank" rel="noopener" class="cta">Quero a Missão IFG</a>
     <p class="nota">Missão IFG · 12x R$ 49,70 ou R$ 497 no pix · garantia incondicional de 7 dias</p>
     </div>
   </div>
@@ -578,7 +578,7 @@
         <div class="preco"><b>12x R$ 49,70</b><span>ou R$ 497 no pix</span></div>
         <!-- BOTÃO DE COMPRA 2 de 2 (preço). NÃO REMOVER o atributo data-dq-checkout.
              Mesmo fallback do botão do hero. A Missão IFG é o produto desta página no CRM. -->
-        <a data-dq-checkout href="https://wa.link/dq-consultor" class="cta">Quero a Missão IFG</a>
+        <a data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano" target="_blank" rel="noopener" class="cta">Quero a Missão IFG</a>
       </article>
       <article class="oferta">
         <p class="n">Todos os IFs · 2 anos</p>
@@ -587,7 +587,7 @@
         <div class="preco"><b>12x R$ 99,70</b><span>ou R$ 997 no pix</span></div>
         <!-- Dossiê IF: link de compra próprio (o checkout-links.js aplica uma URL só aos botões data-dq-checkout,
              que aqui são os da Missão IFG). O href é o link pronto do checkout do Dossiê IF. -->
-        <a data-dq-dossie href="https://wa.link/dq-consultor" class="cta">Quero o Dossiê IF</a>
+        <a data-dq-dossie href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener" class="cta">Quero o Dossiê IF</a>
       </article>
     </div>
     <p class="nota">Acesso liberado na hora, depois da compra</p>
@@ -670,6 +670,18 @@
       });
     }
     var dossie = document.querySelectorAll('[data-dq-dossie]');
+    (function () {
+      var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"], q;
+      try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+      var todos = document.querySelectorAll('[data-dq-dossie],[data-dq-checkout]');
+      for (var k = 0; k < todos.length; k++) {
+        try {
+          var u = new URL(todos[k].getAttribute("href"));
+          for (var m = 0; m < keys.length; m++) { var v = q.get(keys[m]); if (v && !u.searchParams.has(keys[m])) u.searchParams.set(keys[m], v); }
+          todos[k].setAttribute("href", u.toString());
+        } catch (e) {}
+      }
+    })();
     for (var j = 0; j < dossie.length; j++) {
       dossie[j].addEventListener('click', function () {
         try {
