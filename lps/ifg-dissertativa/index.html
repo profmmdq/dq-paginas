@@ -100,6 +100,18 @@
   .numeros b{display:block;font-family:var(--f-titulo);font-size:24px;line-height:1.1}
   .numeros span{display:block;font-size:12.5px;line-height:1.3;margin-top:6px;color:rgba(241,243,230,.8)}
 
+
+  /* gravuras e telas (acervo da plataforma) */
+  .grav{width:100%;height:112px;object-fit:cover;border-radius:10px;margin-bottom:14px;border:1px solid var(--linha)}
+  .pilar .grav{height:84px;border-color:var(--linha-escuro)}
+  .telas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:4px 20px 14px;-webkit-overflow-scrolling:touch}
+  .tela{flex:0 0 208px;scroll-snap-align:center}
+  .moldura{border:6px solid var(--noite);border-radius:28px;overflow:hidden;background:var(--noite)}
+  .moldura img{width:100%;aspect-ratio:375/812;object-fit:cover}
+  .tela figcaption{font-size:14.5px;line-height:1.4;color:rgba(241,243,230,.9);margin-top:10px}
+  .tela figcaption b{display:block;color:var(--bege);font-size:15px}
+  .exemplo{display:inline-block;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--linha-escuro);border-radius:999px;padding:5px 11px;color:rgba(241,243,230,.82);margin-top:6px}
+
   /* áreas */
   .areas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
   .areas span{font-size:14px;font-weight:600;background:var(--branco);border:1px solid var(--linha);border-radius:999px;padding:7px 13px;color:var(--texto)}
@@ -137,6 +149,9 @@
     section{padding:64px 0}
     .blocos{grid-template-columns:1fr 1fr}
     .pilares{grid-template-columns:1fr 1fr}
+    .telas{justify-content:center;overflow:visible;margin-inline:0;padding-inline:0}
+    .tela{flex:0 0 190px}
+    .grav{height:128px}
     .wrap{max-width:860px}
     .hero{padding:34px 0 64px}
     .cta{max-width:460px}
@@ -212,17 +227,20 @@
     <h2>Do formato da prova à resposta final, nos 20 temas</h2>
     <div class="blocos">
       <article class="bloco">
+        <img class="grav" src="img/grav-edital.webp" alt="" width="762" height="335" loading="lazy">
         <p class="n">1 · O formato da banca</p>
         <h3>Curso de 10 módulos</h3>
         <p>Como a prova funciona, o sorteio, como a banca pontua cada critério, o que zera a nota, como usar as 4 horas, como ler o comando, como montar a resposta em 30 linhas, questões com cálculo e a questão comum.</p>
       </article>
       <article class="bloco">
+        <img class="grav" src="img/grav-materiais.webp" alt="" width="762" height="335" loading="lazy">
         <p class="n">2 · Uma aula por tema</p>
         <h3>Os 10 da questão comum e os 10 da sua área</h3>
         <p>Cada ponto do edital tem uma aula em PDF, de 15 a 20 páginas, com tabelas e figuras, uma Questão Dissecada no formato da dissertativa e o fechamento “O que levar para as 30 linhas”.</p>
         <div class="caixas"><span>Conceito-chave</span><span>Cascas de Banana</span><span>Não Posso Ficar Sem Saber</span><span>Isso cai na prova</span></div>
       </article>
       <article class="bloco">
+        <img class="grav" src="img/grav-dissertativa.webp" alt="" width="762" height="335" loading="lazy">
         <p class="n">3 · Questões para escrever</p>
         <h3>Correção na hora, pelos critérios do edital</h3>
         <p>São 2 questões por tema, no formato da prova. Você escreve e recebe a nota de 0 a 50 pelos quatro critérios da Tabela 12.1, com o que cobriu, o que faltou e uma sugestão de reescrita. Depois vê o gabarito comentado e a resposta-modelo. Cada questão tem 2 tentativas: escreve, corrige e reescreve melhor.</p>
@@ -234,6 +252,7 @@
         </div>
       </article>
       <article class="bloco">
+        <img class="grav" src="img/grav-cronograma.webp" alt="" width="762" height="335" loading="lazy">
         <p class="n">4 · Plano até a prova</p>
         <h3>Estudo organizado até 07/03/2027</h3>
         <p>O plano começa pelo curso da banca e alterna, dia a dia, a questão comum e a sua área. Em cada tema: teoria, estudo das questões e escrita. No fim, a reescrita. Cabe em 1 a 2 horas por dia e se recalcula com um clique quando a semana aperta.</p>
@@ -244,6 +263,34 @@
       <div><b>179</b><span>aulas</span></div>
       <div><b>358</b><span>questões com resposta-modelo</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ═════════ NA PLATAFORMA ═════════ -->
+<section class="azul" id="plataforma">
+  <div class="wrap">
+    <p class="rotulo">Como funciona</p>
+    <h2>Você abre, vê a tarefa do dia e treina</h2>
+    <p>A preparação mora na plataforma do Dissecando Questões: painel, menu de estudo e o plano no calendário.</p>
+    <div class="telas" role="list" aria-label="Telas da plataforma">
+      <figure class="tela" role="listitem">
+        <div class="moldura"><img src="img/tela-05-painel.webp" alt="Painel da plataforma com a próxima tarefa do dia e o resto de hoje" width="375" height="812" loading="lazy"></div>
+        <figcaption><b>A tarefa do dia</b>A próxima tarefa já está lá, com o tempo previsto.</figcaption>
+      </figure>
+      <figure class="tela" role="listitem">
+        <div class="moldura"><img src="img/tela-06-menu.webp" alt="Menu da plataforma com Cronograma Inteligente, Materiais, Questões, Revisão Tática e Dissecando a Dissertativa" width="375" height="812" loading="lazy"></div>
+        <figcaption><b>Tudo no mesmo menu</b>Cronograma, materiais, questões, revisão e o treino da prova escrita.</figcaption>
+      </figure>
+      <figure class="tela" role="listitem">
+        <div class="moldura"><img src="img/tela-04-recursos-grade.webp" alt="Grade de recursos da plataforma, incluindo Dissecando a Dissertativa" width="375" height="812" loading="lazy"></div>
+        <figcaption><b>Cada recurso a um toque</b>Questões, simulados, mapa, relatórios e o treino da dissertativa.</figcaption>
+      </figure>
+      <figure class="tela" role="listitem">
+        <div class="moldura"><img src="img/tela-08-cronograma-mes.webp" alt="Cronograma Inteligente em calendário mensal com opção de ajustar o cronograma" width="375" height="812" loading="lazy"></div>
+        <figcaption><b>O plano no calendário</b>Você vê o mês e ajusta o cronograma quando a semana aperta.</figcaption>
+      </figure>
+    </div>
+    <span class="exemplo">Telas de exemplo da plataforma</span>
   </div>
 </section>
 
@@ -272,10 +319,10 @@
     <h2>A preparação da dissertativa vem com os 4 pilares do Dossiê</h2>
     <p>Você não estuda só a dissertativa. O mesmo acesso traz a preparação completa para o concurso do IF. E a prova didática sorteia o tema da mesma lista de pontos, então o que você treina aqui já adianta a próxima fase.</p>
     <div class="pilares">
-      <div class="pilar"><h3>Questões Ultrasselecionadas</h3><p>Mapa das Questões, Banco de Questões Ultrasselecionadas, Revisão Tática com Flashcards e Simulados Infinitos.</p></div>
-      <div class="pilar"><h3>Materiais Dissecados</h3><p>Materiais Dissecados Ultradirecionados: a teoria recortada para o que a banca cobra.</p></div>
-      <div class="pilar"><h3>Planejamento Tático</h3><p>Cronograma Inteligente: organiza estudo, questões e revisão no tempo que você tem e se reordena com um clique.</p></div>
-      <div class="pilar"><h3>Acompanhamento</h3><p>Comunidade e mentoria, com os relatórios do cronograma para você ver onde está.</p></div>
+      <div class="pilar"><img class="grav" src="img/grav-mapa-das-questoes.webp" alt="" width="762" height="335" loading="lazy"><h3>Questões Ultrasselecionadas</h3><p>Mapa das Questões, Banco de Questões Ultrasselecionadas, Revisão Tática com Flashcards e Simulados Infinitos.</p></div>
+      <div class="pilar"><img class="grav" src="img/grav-materiais.webp" alt="" width="762" height="335" loading="lazy"><h3>Materiais Dissecados</h3><p>Materiais Dissecados Ultradirecionados: a teoria recortada para o que a banca cobra.</p></div>
+      <div class="pilar"><img class="grav" src="img/grav-cronograma.webp" alt="" width="762" height="335" loading="lazy"><h3>Planejamento Tático</h3><p>Cronograma Inteligente: organiza estudo, questões e revisão no tempo que você tem e se reordena com um clique.</p></div>
+      <div class="pilar"><img class="grav" src="img/grav-comunidade.webp" alt="" width="762" height="335" loading="lazy"><h3>Acompanhamento</h3><p>Comunidade e mentoria, com os relatórios do cronograma para você ver onde está.</p></div>
     </div>
   </div>
 </section>
