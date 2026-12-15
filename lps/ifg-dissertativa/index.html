@@ -140,6 +140,12 @@
   .areas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
   .areas span{font-size:14px;font-weight:600;background:var(--branco);border:1px solid var(--linha);border-radius:999px;padding:7px 13px;color:var(--texto)}
   .areas span.comum{background:var(--autoridade);color:var(--bege);border-color:var(--autoridade)}
+  .areas span.sob{background:transparent;border:1px dashed var(--texto-3);color:var(--texto-2);font-weight:500}
+  .legenda{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;color:var(--texto-2);margin:4px 0 0}
+  .legenda .item{display:inline-flex;align-items:center;gap:6px}
+  .legenda .ponto{display:inline-block;width:22px;height:14px;border-radius:999px;flex:0 0 22px;box-sizing:border-box}
+  .legenda .ponto.pronta{background:var(--branco);border:1px solid var(--linha-forte,rgba(19,31,44,.2))}
+  .legenda .ponto.sob{border:1px dashed var(--texto-3)}
   .solicite{background:var(--branco);border:1px solid var(--linha);border-left:5px solid var(--autoridade);border-radius:12px;padding:16px 18px;font-size:16px}
   .solicite a{color:var(--autoridade);font-weight:700}
 
@@ -299,7 +305,7 @@
       </article>
     </div>
     <div class="numeros">
-      <div><b>17</b><span>áreas mais a questão comum</span></div>
+      <div><b>17</b><span>áreas prontas hoje, mais a questão comum</span></div>
       <div><b>179</b><span>aulas</span></div>
       <div><b>358</b><span>questões com resposta-modelo</span></div>
     </div>
@@ -405,17 +411,46 @@
 <section class="claro">
   <div class="wrap">
     <p class="rotulo">Para quem é</p>
-    <h2>Professor de qualquer uma destas áreas e a questão comum, que vale para todos os cargos</h2>
+    <h2>As 34 áreas do edital e a questão comum, que vale para todos os cargos</h2>
+    <p class="legenda"><span class="item"><span class="ponto pronta"></span>Pronta para estudar agora</span><span class="item"><span class="ponto sob"></span>Pronta em 24 horas depois do seu pedido</span></p>
     <div class="areas">
       <span class="comum">Questão comum</span>
-      <span>Agronomia</span><span>Arquitetura e Urbanismo</span><span>Artes Visuais</span>
-      <span>Ciência da Computação (Sistemas de Computação)</span><span>Ciências Sociais</span>
-      <span>Educação</span><span>Educação Física</span><span>Engenharia Ambiental</span>
-      <span>Filosofia</span><span>Física</span><span>Geografia</span><span>História</span>
-      <span>Letras Português/Espanhol</span><span>Letras Português/Inglês</span><span>Letras Português/Libras</span>
-      <span>Matemática</span><span>Química Geral</span>
+      <span>Agronomia</span>
+      <span>Arquitetura e Urbanismo</span>
+      <span>Artes Visuais</span>
+      <span class="sob">Biomedicina</span>
+      <span class="sob">Biotecnologia</span>
+      <span class="sob">Ciência da Computação (Inteligência Artificial)</span>
+      <span class="sob">Ciência da Computação (Metodologia e Técnicas da Computação)</span>
+      <span>Ciência da Computação (Sistemas de Computação)</span>
+      <span>Ciências Sociais</span>
+      <span>Educação</span>
+      <span>Educação Física</span>
+      <span class="sob">Eletrônica</span>
+      <span class="sob">Enfermagem</span>
+      <span>Engenharia Ambiental</span>
+      <span class="sob">Engenharia de Minas</span>
+      <span class="sob">Engenharia de Produção</span>
+      <span class="sob">Engenharia de Segurança do Trabalho</span>
+      <span class="sob">Engenharia Mecânica</span>
+      <span>Filosofia</span>
+      <span>Física</span>
+      <span class="sob">Geodésia</span>
+      <span>Geografia</span>
+      <span class="sob">Geomática</span>
+      <span class="sob">Geomática/Agrimensura</span>
+      <span>História</span>
+      <span>Letras Português/Espanhol</span>
+      <span>Letras Português/Inglês</span>
+      <span>Letras Português/Libras</span>
+      <span>Matemática</span>
+      <span class="sob">Mecatrônica</span>
+      <span class="sob">Moda</span>
+      <span>Química Geral</span>
+      <span class="sob">Química Industrial</span>
+      <span class="sob">Saúde Coletiva</span>
     </div>
-    <p class="solicite"><b>Sua área ainda não está na lista?</b> Solicite: em 24 horas ela está pronta. <a href="https://wa.link/dq-consultor">Falar com a equipe</a></p>
+    <p class="solicite"><b>Sua área está com o contorno tracejado?</b> Solicite: em 24 horas ela está pronta. <a href="https://wa.link/dq-consultor">Falar com a equipe</a></p>
   </div>
 </section>
 
@@ -460,7 +495,7 @@
     <p class="rotulo">Perguntas</p>
     <h2>Antes de decidir</h2>
     <details>
-      <summary>Minha área não está na lista.</summary>
+      <summary>Minha área está com o contorno tracejado.</summary>
       <p>Solicite a sua pela equipe: em 24 horas ela está pronta. A questão comum, que vale para todos os cargos, você já acessa de imediato.</p>
     </details>
     <details>
