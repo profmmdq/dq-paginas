@@ -272,8 +272,32 @@ section{position:relative}
 /* oferta */
 .oferta{background:var(--noite);color:var(--cinza);overflow:clip;isolation:isolate}
 .oferta:before{content:"";position:absolute;right:-20%;top:-30%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(10,135,208,.3),transparent 62%);z-index:-1}
-.of-grid{display:grid;gap:clamp(30px,5vw,64px);grid-template-columns:minmax(0,1fr);align-items:center}
-@media(min-width:960px){.of-grid{grid-template-columns:minmax(0,1fr) minmax(0,480px)}}
+.of-head{text-align:center;max-width:760px;margin:0 auto}
+.of-head .lead{margin-inline:auto}
+.kit{position:relative;container-type:inline-size;width:min(100%,900px);aspect-ratio:16/9;margin:clamp(28px,5vw,56px) auto 0}
+.kit:before{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:16%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);filter:blur(6px);z-index:0}
+.kit img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.nb{position:absolute;left:15%;top:0;width:70%;z-index:1}
+.nb-scr{background:#0b141d;border:1.3cqw solid #0b141d;border-bottom-width:2.2cqw;border-radius:2cqw 2cqw 0 0;aspect-ratio:16/10;overflow:hidden;box-shadow:0 0 0 1px rgba(237,242,245,.12)}
+.nb-base{position:relative;height:2.2cqw;margin:0 -7%;background:linear-gradient(180deg,#d9dfe4,#9aa3ab);border-radius:0 0 2.4cqw 2.4cqw}
+.nb-base:after{content:"";position:absolute;left:42%;right:42%;top:0;height:40%;background:#b5bec6;border-radius:0 0 1cqw 1cqw}
+.tab{position:absolute;left:0;bottom:4%;width:27%;aspect-ratio:3/4;background:#0b141d;border:1.1cqw solid #0b141d;border-radius:2.6cqw;overflow:hidden;z-index:2;box-shadow:0 2cqw 4cqw -1.5cqw rgba(0,0,0,.7),0 0 0 1px rgba(237,242,245,.14)}
+.tab img{border-radius:1.2cqw}
+.cel{position:absolute;right:2%;bottom:0;width:16%;aspect-ratio:9/19;background:#0b141d;border:.9cqw solid #0b141d;border-radius:3cqw;overflow:hidden;z-index:3;box-shadow:0 2cqw 4cqw -1.5cqw rgba(0,0,0,.7),0 0 0 1px rgba(237,242,245,.14)}
+.cel img{border-radius:2cqw}
+.livros{position:absolute;left:24%;bottom:0;width:30%;z-index:3;display:flex;flex-direction:column;align-items:flex-start}
+.lv{position:relative;height:4.4cqw;border-radius:.5cqw 1.2cqw 1.2cqw .5cqw;display:flex;align-items:center;padding-left:2.2cqw;color:#fff;font-family:var(--t);font-weight:700;font-size:1.55cqw;letter-spacing:.01em;white-space:nowrap;box-shadow:inset 0 -.45cqw 0 rgba(0,0,0,.25),0 .8cqw 1.6cqw -.6cqw rgba(0,0,0,.6)}
+.lv:before{content:"";position:absolute;left:.9cqw;top:22%;bottom:22%;width:.45cqw;border-radius:2px;background:var(--acao)}
+.lv:after{content:"";position:absolute;right:0;top:.4cqw;bottom:.6cqw;width:1.2cqw;border-radius:0 1cqw 1cqw 0;background:repeating-linear-gradient(180deg,#f4efe2 0 .25cqw,#d9d2c1 .25cqw .4cqw)}
+.lv.l1{width:94%;background:var(--autoridade);margin-left:4%}
+.lv.l2{width:100%;background:var(--verde)}
+.lv.l3{width:90%;background:#22344a;margin-left:6%}
+.of-lista{max-width:900px;margin:clamp(30px,5vw,52px) auto 0}
+.of-lista .inclui{grid-template-columns:minmax(0,1fr);margin:0}
+@media(min-width:760px){.of-lista .inclui{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}}
+.of-ticket{max-width:520px;margin:clamp(30px,5vw,48px) auto 0}
+.of-ticket .parc,.of-ticket .avista,.of-ticket .pdia{text-align:center}
+@media(max-width:560px){.lv{font-size:2.6cqw;height:6.4cqw}.livros{width:40%;left:20%}}
 .inclui{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .inclui li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--suave)}
 .inclui li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:6px;background:rgba(246,120,40,.16);color:#fabc94;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:2px}
@@ -605,11 +629,19 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </div></section>
 
 <!-- 13 · OFERTA -->
-<section class="blk oferta dark" id="investimento"><div class="wrap of-grid">
-  <div>
+<section class="blk oferta dark" id="investimento"><div class="wrap">
+  <div class="of-head">
     <p class="rot">Investimento</p>
     <h2 class="h2" style="color:#fff">1 ano de preparação completa para o IF</h2>
-    <p class="lead">Tudo da vertical IF, em qualquer área, liberado assim que o pagamento é aprovado.</p>
+    <p class="lead">Tudo da vertical IF, em qualquer área, liberado assim que o pagamento é aprovado. No computador, no tablet e no celular.</p>
+  </div>
+  <div class="kit" aria-hidden="true">
+    <div class="nb"><div class="nb-scr"><img src="img/mock-notebook.webp" alt="" loading="lazy" width="1440" height="900"></div><div class="nb-base"></div></div>
+    <div class="tab"><img src="img/mock-tablet.webp" alt="" loading="lazy" width="375" height="500"></div>
+    <div class="livros"><div class="lv l1">Mapa das Questões</div><div class="lv l2">Materiais Dissecados</div><div class="lv l3">Dossiê IF</div></div>
+    <div class="cel"><img src="img/05-painel.webp" alt="" loading="lazy" width="375" height="812"></div>
+  </div>
+  <div class="of-lista">
     <ul class="inclui">
       <li><span><b>Questões Ultrasselecionadas</b> com Questão Dissecada e o Mapa das Questões</span></li>
       <li><span><b>Materiais Dissecados</b> em PDF por tópico</span></li>
@@ -620,6 +652,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <li><span><b>Comunidade DQ</b>, encontros ao vivo e Caixa de Ferramentas</span></li>
     </ul>
   </div>
+  <div class="of-ticket">
   <div class="ticket">
     <div class="tg"><span>Mentoria Dossiê IF</span><span>1 ano</span></div>
     <p class="parc" style="margin:0"><small>12x de</small> <big>R$ 75</big></p>
@@ -627,6 +660,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <span class="pdia">Cerca de R$ 2 por dia de preparação.</span>
     <a class="btn pri big" data-dq-checkout data-posicao="oferta" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF <span class="seta" aria-hidden="true">→</span></a>
     <div class="garantia"><span class="sl" aria-hidden="true">7<small>DIAS</small></span><p><b>Garantia incondicional de 7 dias.</b> Entre, use a plataforma e, se não for para você, devolvemos o valor.</p></div>
+  </div>
   </div>
 </div></section>
 
