@@ -71,6 +71,16 @@
   .datas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
   .datas span{font-family:var(--f-mono);font-size:12.5px;border:1px solid var(--linha-escuro);border-radius:999px;padding:7px 13px;color:var(--bege)}
 
+
+  /* primeira dobra: Manoel e o IFG */
+  .hero-grid{display:grid;gap:22px}
+  .hero-vis{position:relative;height:250px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--autoridade) 0%,#0b2a45 58%,var(--noite) 100%);border:1px solid var(--linha-escuro)}
+  .hero-vis .simbolo{position:absolute;left:-8%;top:-6%;height:112%;width:auto;opacity:.55}
+  .hero-vis .manoel{position:absolute;right:2%;bottom:0;height:100%;width:auto}
+  .hero-vis .nome{position:absolute;left:14px;top:14px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(241,243,230,.85)}
+  .hero-vis .chip{position:absolute;left:14px;bottom:14px;max-width:52%;font-family:var(--f-mono);font-size:12px;line-height:1.4;background:rgba(19,31,44,.86);border:1px solid var(--linha-escuro);border-radius:10px;padding:9px 12px;color:var(--bege)}
+  .hero-vis .chip b{display:block;font-weight:500;color:var(--bege)}
+
   /* fatos da prova */
   .fatos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
   .fato{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:16px}
@@ -154,6 +164,8 @@
     .grav{height:128px}
     .wrap{max-width:860px}
     .hero{padding:34px 0 64px}
+    .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+    .hero-vis{height:430px;order:2}
     .cta{max-width:460px}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -169,6 +181,14 @@
 <section class="escuro hero">
   <div class="wrap">
     <img class="logo" src="../../assets/img/padrao/logo-dq.png" alt="Dissecando Questões" width="179" height="155">
+    <div class="hero-grid">
+    <div class="hero-vis">
+      <img class="simbolo" src="img/simbolo-ifs.png" alt="" width="460" height="560">
+      <img class="manoel" src="img/manoel-hero.webp" alt="Prof. Manoel Machado" width="720" height="846" fetchpriority="high">
+      <span class="nome">Prof. Manoel Machado</span>
+      <div class="chip"><b>Edital nº 002/2026</b>IFG · Instituto AOCP<br>Prova dissertativa 07/03/2027</div>
+    </div>
+    <div class="hero-txt">
     <p class="rotulo">IFG · Edital 002/2026 · Prova dissertativa</p>
     <h1>Treine os <span class="marca">20 temas</span> da dissertativa do IFG antes do sorteio</h1>
     <p>O tema sai na hora: um entre 10 da questão comum e um entre 10 da sua área. Aqui você escreve, corrige e reescreve os 20, pelos critérios do edital.</p>
@@ -185,6 +205,8 @@
     ────────────────────────────────────────────────────────────────── -->
     <a data-dq-checkout href="https://wa.link/dq-consultor" class="cta">Quero treinar os 20 temas</a>
     <p class="nota">Mentoria Dossiê IF · garantia incondicional de 7 dias</p>
+    </div>
+    </div>
   </div>
 </section>
 
