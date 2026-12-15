@@ -272,8 +272,15 @@ section{position:relative}
 /* oferta */
 .oferta{background:var(--noite);color:var(--cinza);overflow:clip;isolation:isolate}
 .oferta:before{content:"";position:absolute;right:-20%;top:-30%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(10,135,208,.3),transparent 62%);z-index:-1}
-.of-grid{display:grid;gap:clamp(30px,5vw,64px);grid-template-columns:minmax(0,1fr);align-items:center}
-@media(min-width:960px){.of-grid{grid-template-columns:minmax(0,1fr) minmax(0,480px)}}
+.of-head{text-align:center;max-width:760px;margin:0 auto}
+.of-head .lead{margin-inline:auto}
+.kit{width:min(100%,1000px);margin:clamp(24px,4vw,48px) auto 0}
+.kit img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 88%,transparent);mask-composite:intersect}
+.of-lista{max-width:900px;margin:clamp(30px,5vw,52px) auto 0}
+.of-lista .inclui{grid-template-columns:minmax(0,1fr);margin:0}
+@media(min-width:760px){.of-lista .inclui{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}}
+.of-ticket{max-width:520px;margin:clamp(30px,5vw,48px) auto 0}
+.of-ticket .parc,.of-ticket .avista,.of-ticket .pdia{text-align:center}
 .inclui{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .inclui li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--suave)}
 .inclui li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:6px;background:rgba(246,120,40,.16);color:#fabc94;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:2px}
@@ -605,11 +612,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </div></section>
 
 <!-- 13 · OFERTA -->
-<section class="blk oferta dark" id="investimento"><div class="wrap of-grid">
-  <div>
+<section class="blk oferta dark" id="investimento"><div class="wrap">
+  <div class="of-head">
     <p class="rot">Investimento</p>
     <h2 class="h2" style="color:#fff">1 ano de preparação completa para o IF</h2>
-    <p class="lead">Tudo da vertical IF, em qualquer área, liberado assim que o pagamento é aprovado.</p>
+    <p class="lead">Tudo da vertical IF, em qualquer área, liberado assim que o pagamento é aprovado. No computador, no tablet e no celular.</p>
+  </div>
+  <figure class="kit"><img src="img/kit-dossie-if.webp" alt="Plataforma do Dossiê IF no notebook, no tablet e no celular, com os livros Mapa das Questões, Materiais Dissecados e Cronograma Inteligente" loading="lazy" width="2000" height="1125"></figure>
+  <div class="of-lista">
     <ul class="inclui">
       <li><span><b>Questões Ultrasselecionadas</b> com Questão Dissecada e o Mapa das Questões</span></li>
       <li><span><b>Materiais Dissecados</b> em PDF por tópico</span></li>
@@ -620,6 +630,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <li><span><b>Comunidade DQ</b>, encontros ao vivo e Caixa de Ferramentas</span></li>
     </ul>
   </div>
+  <div class="of-ticket">
   <div class="ticket">
     <div class="tg"><span>Mentoria Dossiê IF</span><span>1 ano</span></div>
     <p class="parc" style="margin:0"><small>12x de</small> <big>R$ 75</big></p>
@@ -627,6 +638,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <span class="pdia">Cerca de R$ 2 por dia de preparação.</span>
     <a class="btn pri big" data-dq-checkout data-posicao="oferta" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF <span class="seta" aria-hidden="true">→</span></a>
     <div class="garantia"><span class="sl" aria-hidden="true">7<small>DIAS</small></span><p><b>Garantia incondicional de 7 dias.</b> Entre, use a plataforma e, se não for para você, devolvemos o valor.</p></div>
+  </div>
   </div>
 </div></section>
 
