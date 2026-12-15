@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<!-- LP de VENDA (Path A) — preparação para a dissertativa do IFG, dentro da Mentoria Dossiê IF.
+<!-- LP de VENDA (Path A) — Missão IFG (pós-edital) e Dossiê IF.
      Nasce do molde _TEMPLATE-VENDA. Campanha pós-edital (Edital 002/2026 do IFG).
      Fatos: edital conferido pelo operador; preço e garantia da base DQ IF (04). -->
 <head>
 <meta charset="UTF-8"><!-- NÃO REMOVER -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- NÃO REMOVER -->
 
-<title>Preparação para a dissertativa do IFG · Dossiê IF · Dissecando Questões</title>
+<title>Missão IFG · Preparação para a dissertativa do IFG · Dissecando Questões</title>
 <meta name="description" content="Treine os 20 temas da dissertativa do IFG (Edital 002/2026): uma aula por tema, questões corrigidas pelos 4 critérios do edital e plano até 07/03/2027.">
 <link rel="canonical" href="https://site.dissecandoquestoes.com/lps/ifg-dissertativa/">
 <meta property="og:type" content="website">
@@ -155,6 +155,19 @@
   .garantia{margin-top:22px;border:1px dashed var(--autoridade);border-radius:12px;padding:16px 18px;font-size:16px;color:var(--texto)}
   .garantia b{color:var(--autoridade)}
 
+  .mock{width:100%;height:auto;border-radius:16px;margin:18px 0 6px;border:1px solid var(--linha-escuro)}
+  .claro .mock,.branco .mock{border-color:var(--linha)}
+  .inclui{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .inclui span{font-size:14px;font-weight:700;background:var(--acao);color:var(--acao-texto);border-radius:999px;padding:7px 14px}
+  .ofertas{display:grid;gap:14px;margin-top:20px}
+  .oferta{background:var(--bege);border:2px solid var(--autoridade);border-radius:18px;padding:22px 20px}
+  .oferta .n{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo);margin-bottom:8px}
+  .oferta h3{color:var(--autoridade);font-size:19px;margin-bottom:8px}
+  .oferta .preco{margin:16px 0 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .oferta .preco b{font-family:var(--f-titulo);font-size:26px;line-height:1.1;color:var(--autoridade)}
+  .oferta .preco span{font-size:16px;color:var(--texto-2)}
+  .oferta .cta{max-width:none}
+
   /* faq */
   details{background:var(--bege);border:1px solid var(--linha);border-radius:12px;margin-top:10px}
   summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:16px;color:var(--autoridade);display:flex;justify-content:space-between;gap:12px}
@@ -171,6 +184,7 @@
     section{padding:64px 0}
     .blocos{grid-template-columns:1fr 1fr}
     .pilares{grid-template-columns:1fr 1fr}
+    .ofertas{grid-template-columns:1fr 1fr}
         .grav{height:128px}
     .passos{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin-inline:0;padding-inline:0}
     .passo{flex:none;max-width:none}
@@ -221,7 +235,7 @@
          checkout cadastrado no CRM; sem config, ele permanece (fail-open).
     ────────────────────────────────────────────────────────────────── -->
     <a data-dq-checkout href="https://wa.link/dq-consultor" class="cta">Quero treinar os 20 temas</a>
-    <p class="nota">Mentoria Dossiê IF · garantia incondicional de 7 dias</p>
+    <p class="nota">Missão IFG · garantia incondicional de 7 dias</p>
     </div>
   </div>
 </section>
@@ -261,8 +275,9 @@
 <!-- ═════════ O QUE VOCÊ RECEBE ═════════ -->
 <section class="branco">
   <div class="wrap">
-    <p class="rotulo">A preparação para a dissertativa do IFG</p>
+    <p class="rotulo">Missão IFG · A preparação para a dissertativa do IFG</p>
     <h2>Do formato da prova à resposta final, nos 20 temas</h2>
+    <img class="mock" src="img/mockup-missao.webp" alt="Telas da plataforma e livros da Missão IFG: curso O formato da banca e aulas do tema" width="1400" height="962" loading="lazy">
     <div class="blocos">
       <article class="bloco">
         <img class="grav" src="img/grav-edital.webp" alt="" width="762" height="335" loading="lazy">
@@ -291,8 +306,8 @@
       </article>
       <article class="bloco">
         <img class="grav" src="img/grav-cronograma.webp" alt="" width="762" height="335" loading="lazy">
-        <p class="n">4 · Plano até a prova</p>
-        <h3>Estudo organizado até 07/03/2027</h3>
+        <p class="n">4 · Planejamento Tático</p>
+        <h3>Cronograma Inteligente até 07/03/2027</h3>
         <p>O plano começa pelo curso da banca e alterna, dia a dia, a questão comum e a sua área. Em cada tema: teoria, estudo das questões e escrita. No fim, a reescrita. Cabe em 1 a 2 horas por dia e se recalcula com um clique quando a semana aperta.</p>
       </article>
     </div>
@@ -447,15 +462,17 @@
 <!-- ═════════ DOSSIÊ IF ═════════ -->
 <section class="escuro">
   <div class="wrap">
-    <p class="rotulo">Dentro da Mentoria Dossiê IF</p>
-    <h2>A preparação da dissertativa vem com os 4 pilares do Dossiê</h2>
-    <p>Você não estuda só a dissertativa. O mesmo acesso traz a preparação completa para o concurso do IF. E a prova didática sorteia o tema da mesma lista de pontos, então o que você treina aqui já adianta a próxima fase.</p>
+    <p class="rotulo">Dossiê IF · Todos os IFs · 2 anos</p>
+    <h2>Quer ir além do IFG? O Dossiê IF cobre todos os IFs, por 2 anos</h2>
+    <p>O Dossiê IF traz os 4 pilares para o concurso de qualquer IF e inclui a Missão IFG completa e a prova didática.</p>
+    <img class="mock" src="img/mockup-dossie.webp" alt="Telas da plataforma e livros do Dossiê IF: painel, recursos, menu e Materiais Dissecados" width="1400" height="962" loading="lazy">
     <div class="pilares">
       <div class="pilar"><img class="grav" src="img/grav-mapa-das-questoes.webp" alt="" width="762" height="335" loading="lazy"><h3>Questões Ultrasselecionadas</h3><p>Mapa das Questões, Banco de Questões Ultrasselecionadas, Revisão Tática com Flashcards e Simulados Infinitos.</p></div>
       <div class="pilar"><img class="grav" src="img/grav-materiais.webp" alt="" width="762" height="335" loading="lazy"><h3>Materiais Dissecados</h3><p>Materiais Dissecados Ultradirecionados: a teoria recortada para o que a banca cobra.</p></div>
       <div class="pilar"><img class="grav" src="img/grav-cronograma.webp" alt="" width="762" height="335" loading="lazy"><h3>Planejamento Tático</h3><p>Cronograma Inteligente: organiza estudo, questões e revisão no tempo que você tem e se reordena com um clique.</p></div>
       <div class="pilar"><img class="grav" src="img/grav-comunidade.webp" alt="" width="762" height="335" loading="lazy"><h3>Acompanhamento</h3><p>Comunidade e mentoria, com os relatórios do cronograma para você ver onde está.</p></div>
     </div>
+    <div class="inclui"><span>Missão IFG completa</span><span>Prova didática incluída</span></div>
   </div>
 </section>
 
@@ -463,16 +480,27 @@
 <section class="branco" id="investimento">
   <div class="wrap">
     <p class="rotulo">Investimento</p>
-    <h2>Mentoria Dossiê IF, com a preparação da dissertativa do IFG</h2>
-    <p>Você escolhe o prazo de acesso no checkout.</p>
-    <div class="planos">
-      <div class="plano"><small>1 ano</small><b>R$ 750</b></div>
-      <div class="plano"><small>2 anos</small><b>R$ 997</b></div>
+    <h2>Escolha o seu caminho</h2>
+    <div class="ofertas">
+      <article class="oferta">
+        <p class="n">Pós-edital · acesso até a prova</p>
+        <h3>Missão IFG · Pós-edital · Dissecando Questões</h3>
+        <p>A preparação focada só no IFG: o curso da banca, uma aula por tema, questões com correção e o Cronograma Inteligente até a prova dissertativa.</p>
+        <div class="preco"><b>12x R$ 49,70</b><span>ou R$ 497 no pix</span></div>
+        <!-- BOTÃO DE COMPRA 2 de 2 (preço). NÃO REMOVER o atributo data-dq-checkout.
+             Mesmo fallback do botão do hero. A Missão IFG é o produto desta página no CRM. -->
+        <a data-dq-checkout href="https://wa.link/dq-consultor" class="cta">Quero a Missão IFG</a>
+      </article>
+      <article class="oferta">
+        <p class="n">Todos os IFs · 2 anos</p>
+        <h3>Dossiê IF</h3>
+        <p>Os 4 pilares para o concurso de qualquer IF, com a Missão IFG completa e a prova didática incluídas.</p>
+        <div class="preco"><b>12x R$ 99,70</b><span>ou R$ 997 no pix</span></div>
+        <!-- Dossiê IF: link de compra próprio (o checkout-links.js aplica uma URL só aos botões data-dq-checkout,
+             que aqui são os da Missão IFG). O href é o link pronto do checkout do Dossiê IF. -->
+        <a data-dq-dossie href="https://wa.link/dq-consultor" class="cta">Quero o Dossiê IF</a>
+      </article>
     </div>
-
-    <!-- BOTÃO DE COMPRA 2 de 2 (preço). NÃO REMOVER o atributo data-dq-checkout.
-         Mesmo fallback do botão do hero. -->
-    <a data-dq-checkout href="https://wa.link/dq-consultor" class="cta">Quero treinar os 20 temas</a>
     <p class="nota">Acesso liberado na hora, depois da compra</p>
 
     <div class="garantia"><b>Garantia incondicional de 7 dias.</b> Se não for para você, você pede o reembolso dentro desse prazo, sem precisar explicar.</div>
@@ -491,6 +519,10 @@
     <details>
       <summary>Não tenho tempo.</summary>
       <p>O plano cabe no tempo que você escolher, inclusive 1 a 2 horas por dia, e se recalcula com um clique quando a semana aperta.</p>
+    </details>
+    <details>
+      <summary>Qual a diferença entre a Missão IFG e o Dossiê IF?</summary>
+      <p>A Missão IFG é a preparação focada no IFG, com acesso até a prova dissertativa. O Dossiê IF vale para todos os IFs, por 2 anos, e já inclui a Missão IFG completa e a prova didática.</p>
     </details>
     <details>
       <summary>E a prova didática?</summary>
@@ -543,9 +575,17 @@
     for (var i = 0; i < botoes.length; i++) {
       botoes[i].addEventListener('click', function () {
         try {
-          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Mentoria Dossiê IF - Preparação Dissertativa IFG' });
+          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Missão IFG - Pós-edital' });
         } catch (e) {}
         // o checkout-links.js já resolveu o href real (data-dq-checkout) — deixa o link seguir
+      });
+    }
+    var dossie = document.querySelectorAll('[data-dq-dossie]');
+    for (var j = 0; j < dossie.length; j++) {
+      dossie[j].addEventListener('click', function () {
+        try {
+          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Dossiê IF - 2 anos' });
+        } catch (e) {}
       });
     }
   })();
