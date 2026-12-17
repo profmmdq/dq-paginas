@@ -113,6 +113,9 @@
   .midia.celular{background:transparent; box-shadow:none; overflow:visible; display:flex; align-items:center; justify-content:center}
   .midia.celular .aparelho{position:relative; left:auto; top:auto; margin:0; width:72px; height:144px; border-width:4px; border-radius:14px; box-shadow:0 10px 20px rgba(0,0,0,.35)}
   .card.sem-midia{display:block}
+  .card.c-noite{background:var(--noite); border-color:transparent}
+  .card.c-noite .botao{background:var(--laranja); color:var(--noite); border-color:transparent}
+  .card.c-noite:hover .botao{background:var(--laranja-hover)}
   @media (prefers-reduced-motion: reduce){ .card{transition:none} .card:hover{transform:none} }
 </style>
 </head>
@@ -154,7 +157,7 @@
       </span></span>
     </a>
 
-    <a class="card sem-midia" href="https://api.whatsapp.com/send?phone=5511953432311&amp;text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20falar%20com%20a%20Consultora%20de%20Carreira." target="_blank" rel="noopener">
+    <a class="card sem-midia c-noite" href="https://api.whatsapp.com/send?phone=5511953432311&amp;text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20falar%20com%20a%20Consultora%20de%20Carreira." target="_blank" rel="noopener">
       <span class="txt"><span class="rotulo"><span class="ponto"></span>Consultoria de Carreira</span>
       <h2>Fale com nossa <em>Consultora de Carreira</em></h2>
       <p>Entenda o que se encaixa melhor com você.</p>
