@@ -717,9 +717,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <p class="parc" style="margin:0"><big>R$ 997</big></p>
       <p class="avista"><b>2 anos de acesso</b> ao Dossiê IF</p>
       <span class="pdia">Sai por R$ 498,50 por ano de preparação.</span>
-      <!-- Link do checkout de 2 anos (R$ 997): fica FORA do data-dq-checkout, porque o checkout-links.js troca o href de
-           todos os data-dq-checkout pelo link de 1 ano cadastrado no CRM. Os UTMs são repassados pelo script "dois-anos". -->
-      <a class="btn pri big" id="btn2anos" data-posicao="oferta-2-anos" href="CHECKOUT_2_ANOS_997" target="_blank" rel="noopener">Quero o plano de 2 anos</a>
+      <!-- Plano de 2 anos: mesmo checkout dos botões de 1 ano (decisão de Manoel, 17/12/2026), roteado pelo CRM. -->
+      <a class="btn pri big" data-dq-checkout data-posicao="oferta-2-anos" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o plano de 2 anos</a>
     </div>
   </div>
   <div class="garantia of-gar"><span class="sl" aria-hidden="true">7<small>DIAS</small></span><p><b>Garantia incondicional de 7 dias nos dois planos.</b> Entre, use a plataforma e, se não for para você, devolvemos o valor.</p></div>
@@ -853,34 +852,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   })();
 </script>
 
-<!-- Botão do plano de 2 anos (R$ 997): repassa os UTMs da URL ao checkout e registra o clique
-     (InitiateCheckout + dq_clique_checkout), como os botões de 1 ano. Enquanto o link não estiver no href,
-     o botão leva ao WhatsApp do time. -->
-<script>
-  (function () {
-    "use strict";
-    var b = document.getElementById("btn2anos"); if (!b) return;
-    var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
-    var href = b.getAttribute("href");
-    if (!/^https:\/\//.test(href)) { href = "https://wa.link/dq-consultor"; }
-    try {
-      var dest = new URL(href), q = new URLSearchParams(location.search);
-      KEYS.forEach(function (k) { var v = q.get(k); if (v && !dest.searchParams.has(k)) dest.searchParams.set(k, v); });
-      href = dest.toString();
-    } catch (e) {}
-    b.setAttribute("href", href);
-    b.addEventListener("click", function () {
-      try {
-        window.dataLayer = window.dataLayer || [];
-        var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "e" + Date.now() + Math.random().toString(36).slice(2);
-        window.dataLayer.push({ event: "InitiateCheckout", event_id: id, content_name: "dossie_if_2_anos" });
-        var d = { event: "dq_clique_checkout", secao: "lps", slug: "dossie-if-1-ano", produto: "dossie_if_2_anos", valor: 997, currency: "BRL", pagina_url: location.pathname, posicao: "oferta-2-anos", destino: href };
-        var q2 = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q2.get(k) || ""; });
-        window.dataLayer.push(d);
-      } catch (e) {}
-    });
-  })();
-</script>
 
 <!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela config do CRM
      (data-secao/data-slug) e anexa os UTMs. data-secao/data-slug DEVEM bater com o cadastro no CRM. -->
