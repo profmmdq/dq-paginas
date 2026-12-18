@@ -285,6 +285,10 @@ section{position:relative}
 .planos .ticket{text-align:center;align-content:start}
 .planos .ticket .btn{margin-top:auto}
 .ticket.dois{outline:3px solid var(--acao);outline-offset:-3px}
+.ticket .anos{margin:0;font-size:17px;color:var(--texto-2)}
+.ticket .anos b{display:block;font-family:var(--t);font-weight:800;font-size:clamp(34px,4.4vw,44px);line-height:1;letter-spacing:-.02em;color:var(--noite)}
+.ticket.dois .anos b{display:table;margin-inline:auto;background:var(--acao);color:var(--acao-texto);border-radius:10px;padding:.08em .28em;margin-bottom:6px}
+.planos .parc big{font-size:clamp(46px,6vw,60px)}
 .ticket.dois .tg span:last-child{background:var(--acao);color:var(--acao-texto)}
 .of-gar{max-width:900px;margin:18px auto 0;border-top:0;padding:0}
 .garantia.of-gar p{color:var(--suave)}.garantia.of-gar p b{color:#fff}
@@ -707,6 +711,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <div class="planos">
     <div class="ticket">
       <div class="tg"><span>Mentoria Dossiê IF</span><span>1 ano</span></div>
+      <p class="anos"><b>1 ano</b> de acesso</p>
       <p class="parc" style="margin:0"><small>12x de</small> <big>R$ 75</big></p>
       <p class="avista">ou <b>R$ 750 à vista</b></p>
       <span class="pdia">Cerca de R$ 2 por dia de preparação.</span>
@@ -714,8 +719,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="ticket dois">
       <div class="tg"><span>Mentoria Dossiê IF</span><span>2 anos</span></div>
-      <p class="parc" style="margin:0"><big>R$ 997</big></p>
-      <p class="avista"><b>2 anos de acesso</b> ao Dossiê IF</p>
+      <p class="anos"><b>2 anos</b> de acesso</p>
+      <p class="parc" style="margin:0"><small>12x de</small> <big>R$ 99,70</big></p>
+      <p class="avista">ou <b>R$ 997 à vista</b></p>
       <span class="pdia">Sai por R$ 498,50 por ano de preparação.</span>
       <!-- Link do checkout de 2 anos (R$ 997): fica FORA do data-dq-checkout, porque o checkout-links.js troca o href de
            todos os data-dq-checkout pelo link de 1 ano cadastrado no CRM. Os UTMs são repassados pelo script "dois-anos". -->
@@ -737,7 +743,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <details><summary>Os materiais são suficientes? São em vídeo?</summary><p>Os Materiais Dissecados são em PDF por tópico, recortados para o que o concurso cobra e ligados às questões. Você estuda a teoria que a questão pede, sem videoaula longa.</p></details>
     <details><summary>E a prova didática?</summary><p>A Mentoria Dissecando a Didática está inclusa no seu acesso, com dois módulos: as regras da prova e como ter um esqueleto de aula sempre pronto.</p></details>
     <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano ou 2 anos, conforme o plano, a partir da compra. O acesso é liberado automaticamente na plataforma assim que o pagamento é aprovado.</p></details>
-    <details><summary>Quanto custa? Posso parcelar?</summary><p>O plano de 1 ano sai por 12x de R$ 75 ou R$ 750 à vista. O plano de 2 anos sai por R$ 997.</p></details>
+    <details><summary>Quanto custa? Posso parcelar?</summary><p>O plano de 1 ano sai por 12x de R$ 75 ou R$ 750 à vista. O plano de 2 anos sai por 12x de R$ 99,70 ou R$ 997 à vista.</p></details>
     <details><summary>Como funciona o livro de brinde?</summary><p>Os 40 primeiros que comprarem até hoje às 23:59 recebem em casa o livro físico do Conhecimento Pedagógico dos IFs.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Se não for para você, devolvemos o valor.</p></details>
     <details><summary>Quero tirar uma dúvida com alguém antes.</summary><p>Fale com o nosso time pelo WhatsApp: <a href="https://wa.link/dq-consultor" target="_blank" rel="noopener">wa.link/dq-consultor</a>.</p></details>
