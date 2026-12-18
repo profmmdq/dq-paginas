@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<!-- LP de VENDA (Path A) — Mentoria Dossiê IF, 1 ano, R$ 750 (12x R$ 75). Nasce do molde _TEMPLATE-VENDA.
+<!-- LP de VENDA (Path A) — Mentoria Dossiê IF: 1 ano R$ 750 (12x R$ 75) e 2 anos R$ 997. Nasce do molde _TEMPLATE-VENDA.
+     Todos os CTAs fora da dobra de preço ancoram em #investimento; só os botões da dobra de preço levam ao checkout.
      Contrato com o CRM: botões data-dq-checkout + checkout-links.js (data-secao="lps" data-slug="dossie-if-1-ano")
      + push InitiateCheckout. href de fallback = link Guru do Dossiê IF (bio-ig-dossie-if).
      Fatos (preço, salários, carreira, prova social) vêm da base DQ IF: 04 (oferta), 06 (carreira EBTT), nucleo/marca.md. -->
@@ -279,8 +280,52 @@ section{position:relative}
 .of-lista{max-width:900px;margin:clamp(30px,5vw,52px) auto 0}
 .of-lista .inclui{grid-template-columns:minmax(0,1fr);margin:0}
 @media(min-width:760px){.of-lista .inclui{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}}
-.of-ticket{max-width:520px;margin:clamp(30px,5vw,48px) auto 0}
-.of-ticket .parc,.of-ticket .avista,.of-ticket .pdia{text-align:center}
+.planos{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);max-width:900px;margin:clamp(22px,3vw,32px) auto 0}
+@media(min-width:780px){.planos{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
+.planos .ticket{text-align:center;align-content:start}
+.planos .ticket .btn{margin-top:auto}
+.ticket.dois{outline:3px solid var(--acao);outline-offset:-3px}
+.ticket.dois .tg span:last-child{background:var(--acao);color:var(--acao-texto)}
+.of-gar{max-width:900px;margin:18px auto 0;border-top:0;padding:0}
+.garantia.of-gar p{color:var(--suave)}.garantia.of-gar p b{color:#fff}
+.garantia.of-gar .sl{color:#7fcf9e;border-color:#7fcf9e}
+
+/* bônus: livro físico para os 40 primeiros */
+.bonus{max-width:900px;margin:clamp(34px,5vw,56px) auto 0;display:grid;gap:clamp(22px,4vw,40px);grid-template-columns:minmax(0,1fr);align-items:center;background:var(--deep);border:1px solid var(--linha-escuro);border-radius:26px;padding:clamp(22px,4vw,40px)}
+@media(min-width:780px){.bonus{grid-template-columns:auto minmax(0,1fr)}}
+.livro{justify-self:center;width:170px;aspect-ratio:5/7;border-radius:4px 12px 12px 4px;background:linear-gradient(90deg,rgba(0,0,0,.35) 0 7%,rgba(255,255,255,.08) 7% 8%,transparent 8%),linear-gradient(160deg,#16495c,#0c3d64 60%,#0b2c47);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px 16px 24px;transform:rotate(-4deg);box-shadow:14px 18px 0 -6px #0a1520,0 30px 50px -20px rgba(0,0,0,.9);position:relative}
+.livro:after{content:"";position:absolute;left:24px;right:16px;top:40px;height:5px;border-radius:3px;background:var(--acao)}
+.lv-marca{font-family:var(--m);font-size:11px;letter-spacing:.14em;color:var(--suave)}
+.lv-tit{font-family:var(--t);font-weight:800;font-size:19px;line-height:1.08;letter-spacing:-.01em}
+.lv-pe{font-size:11px;color:var(--suave)}
+.bn-pz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;color:var(--suave);margin:0 0 10px}
+.bn-pz b{font-family:var(--t);font-size:19px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.vivo{width:10px;height:10px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 0 0 rgba(255,90,79,.6);animation:pulsa 1.6s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 10px rgba(255,90,79,0)}100%{box-shadow:0 0 0 0 rgba(255,90,79,0)}}
+.bn-tx h3{font-size:clamp(23px,2.8vw,31px);color:#fff;margin:0 0 10px;line-height:1.12}
+.bn-tx>p:not(.bn-pz){color:var(--suave);font-size:16px}
+.estoque{margin-top:16px}
+.lvs{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+@media(max-width:560px){.lvs{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.lvs i{aspect-ratio:2/3;border-radius:2px 4px 4px 2px;border:1.5px solid rgba(237,242,245,.28);transition:background .25s,border-color .25s}
+.lvs i.on{background:var(--acao);border-color:var(--acao)}
+.lvs i.novo{animation:entra .5s}
+@keyframes entra{from{transform:scale(1.5)}}
+.bn-cont{margin:12px 0 0;font-size:15.5px;color:var(--suave)}
+.bn-cont b{font-family:var(--t);font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+#bnResta{color:#fabc94;font-weight:700}
+
+/* vídeo do lançamento */
+.video{background:var(--deep);color:var(--cinza);padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--linha-escuro)}
+.vd-head{max-width:900px;margin:0 auto clamp(22px,3vw,34px);text-align:center}
+.vd-nome{font-family:var(--t);font-weight:800;font-size:clamp(15px,1.6vw,18px);letter-spacing:.04em;margin:0 0 16px}
+.video h2{font-size:clamp(26px,3.6vw,44px);font-weight:700;color:#fff;line-height:1.14}
+.vd-nota{color:var(--suave);font-weight:500}
+.yt{max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);border:1px solid var(--linha-escuro)}
+.yt iframe{width:100%;height:100%;display:block;border:0}
+.vd-cta{text-align:center;margin-top:clamp(22px,3vw,32px)}
+.cta-ponte{margin-top:clamp(28px,4vw,44px)}
+@media(max-width:560px){.cta-ponte .btn,.vd-cta .btn{width:100%}.livro{width:130px}.lv-tit{font-size:16px}}
 .inclui{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .inclui li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--suave)}
 .inclui li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:6px;background:rgba(246,120,40,.16);color:#fabc94;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:2px}
@@ -333,8 +378,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 <header class="top"><div class="wrap">
   <span class="brand"><img src="img/simbolo-if-laranja.svg" alt="Dissecando Questões" width="32" height="32">DQ IF</span>
-  <div><span class="preco-mini">12x de R$ 75</span>
-  <a class="btn pri" data-dq-checkout data-posicao="topo" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF</a></div>
+  <a class="btn pri" href="#investimento">Quero o Dossiê IF</a>
 </div></header>
 
 <main>
@@ -347,11 +391,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <h1>Sua vaga no IF não é de quem estuda mais. É de quem tem <span class="tarja l">método.</span></h1>
       <p class="sub">As questões que a banca cobra, a teoria recortada para elas, um cronograma que cabe na semana de quem dá aula e o acompanhamento do <b>Prof. Manoel Machado</b>. Tudo num lugar só, por 1 ano.</p>
       <div class="cta-row">
-        <a class="btn pri big" data-dq-checkout data-posicao="hero" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero começar agora <span class="seta" aria-hidden="true">→</span></a>
-        <a class="btn sec" href="#como-funciona">Ver como funciona</a>
+        <a class="btn pri big" href="#investimento">Quero começar agora <span class="seta" aria-hidden="true">→</span></a>
+        <a class="btn sec" href="#video">Assistir ao lançamento</a>
       </div>
       <ul class="selos">
-        <li><span><b style="color:#fff">12x de R$ 75</b> ou R$ 750 à vista</span></li>
         <li>Acesso liberado na hora</li>
         <li>7 dias de garantia incondicional</li>
       </ul>
@@ -363,7 +406,19 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   </div>
 </section>
 
-<!-- 2 · PROVA IMEDIATA -->
+<!-- 2 · VÍDEO DO LANÇAMENTO -->
+<section class="video" id="video"><div class="wrap">
+  <div class="vd-head">
+    <p class="vd-nome"><span class="tarja l">LANÇAMENTO PLATAFORMA IF 2027</span></p>
+    <h2>O concurso para Professor e TAE do IF pode ser vencido se você tiver isso <span class="vd-nota">(explico no vídeo)</span></h2>
+  </div>
+  <div class="yt">
+    <iframe src="https://www.youtube.com/embed/iCJYCynWEys?si=MokDT3nnFbgCoTbA&amp;rel=0" title="LANÇAMENTO PLATAFORMA IF 2027" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <div class="vd-cta"><a class="btn pri big" href="#investimento">Quero começar <span class="seta" aria-hidden="true">→</span></a></div>
+</div></section>
+
+<!-- 3 · PROVA IMEDIATA -->
 <section class="prova" aria-label="Números">
   <div class="wrap">
     <div class="it"><b>+500</b><span>aprovados pelo Dissecando Questões</span></div>
@@ -438,6 +493,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <div class="dor"><span class="x" aria-hidden="true">✗</span><div><b>Está esperando o edital para começar</b><p>E vai disputar a vaga com quem começou meses antes.</p></div></div>
   </div>
   <p class="frase">Você não está cansado de estudar. Está cansado de <span class="tarja l">decidir o que estudar.</span></p>
+  <div class="cta-ponte"><a class="btn pri big" href="#investimento">Quero ter direção no estudo <span class="seta" aria-hidden="true">→</span></a></div>
 </div></section>
 
 <!-- 6 · COMO FUNCIONA: O DIA DE ESTUDO -->
@@ -542,6 +598,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <div class="ex"><div class="im"><img src="img/30-tutor.webp" alt="Agente Tutor" width="375" height="812" loading="lazy"></div><div class="tx"><h4>Agente Tutor</h4><p>Escolha o edital, a disciplina e o tópico e tire a dúvida na hora, sem esperar.</p></div></div>
     <div class="ex"><div class="im"><img src="img/33-caixa-ferramentas.webp" alt="Caixa de Ferramentas" width="375" height="812" loading="lazy"></div><div class="tx"><h4>Caixa de Ferramentas</h4><p>Radar de Editais, Baú de Provas, Calculadora de Salários e IFs por Disciplina.</p></div></div>
   </div>
+  <div class="cta-ponte center"><a class="btn pri big" href="#investimento">Quero tudo isso no meu estudo <span class="seta" aria-hidden="true">→</span></a></div>
 </div></section>
 
 <!-- 9 · DIDÁTICA -->
@@ -577,6 +634,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       </tbody>
     </table>
   </div>
+  <div class="cta-ponte center"><a class="btn pri big" href="#investimento">Quero estudar com o Dossiê IF <span class="seta" aria-hidden="true">→</span></a></div>
 </div></section>
 
 <!-- 11 · QUEM CONDUZ -->
@@ -609,6 +667,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <div class="trk" id="prints"></div>
     </div>
   </div>
+  <div class="cta-ponte center"><a class="btn pri big" href="#investimento">Quero ser o próximo aprovado <span class="seta" aria-hidden="true">→</span></a></div>
 </div></section>
 
 <!-- 13 · OFERTA -->
@@ -618,7 +677,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <h2 class="h2" style="color:#fff">1 ano de preparação completa para o IF</h2>
     <p class="lead">Tudo da vertical IF, em qualquer área, liberado assim que o pagamento é aprovado. No computador, no tablet e no celular.</p>
   </div>
-  <figure class="kit"><img src="img/kit-dossie-if.webp" alt="Plataforma do Dossiê IF no notebook, no tablet e no celular, com os livros Mapa das Questões, Materiais Dissecados e Cronograma Inteligente" loading="lazy" width="2000" height="1125"></figure>
+  <figure class="kit"><img src="img/mockup-dossie.webp" alt="Telas da plataforma e livros do Dossiê IF: painel, Banco de Questões, Mapa das Questões, Revisão Tática, simulados e Materiais Dissecados" loading="lazy" width="2000" height="1333"></figure>
   <div class="of-lista">
     <ul class="inclui">
       <li><span><b>Questões Ultrasselecionadas</b> com Questão Dissecada e o Mapa das Questões</span></li>
@@ -630,16 +689,40 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <li><span><b>Comunidade DQ</b>, encontros ao vivo e Caixa de Ferramentas</span></li>
     </ul>
   </div>
-  <div class="of-ticket">
-  <div class="ticket">
-    <div class="tg"><span>Mentoria Dossiê IF</span><span>1 ano</span></div>
-    <p class="parc" style="margin:0"><small>12x de</small> <big>R$ 75</big></p>
-    <p class="avista">ou <b>R$ 750 à vista</b></p>
-    <span class="pdia">Cerca de R$ 2 por dia de preparação.</span>
-    <a class="btn pri big" data-dq-checkout data-posicao="oferta" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o Dossiê IF <span class="seta" aria-hidden="true">→</span></a>
-    <div class="garantia"><span class="sl" aria-hidden="true">7<small>DIAS</small></span><p><b>Garantia incondicional de 7 dias.</b> Entre, use a plataforma e, se não for para você, devolvemos o valor.</p></div>
+  <!-- Bônus de hoje: livro físico para os 40 primeiros até 23:59 de 17/12/2026. Contador simulado (29 de 40),
+       definido por Manoel. Depois do prazo o bloco some sozinho (ver script "bonus" no fim da página). -->
+  <div class="bonus" id="bonus">
+    <div class="livro" aria-hidden="true"><span class="lv-marca">DQ IF</span><span class="lv-tit">Conhecimento Pedagógico dos IFs</span><span class="lv-pe">Dissecando Questões</span></div>
+    <div class="bn-tx">
+      <p class="bn-pz"><span class="vivo" aria-hidden="true"></span>Só hoje, até 23:59 · termina em <b id="bnRelogio">--:--:--</b></p>
+      <h3>Os 40 primeiros ganham o livro físico do Conhecimento Pedagógico dos IFs, em casa</h3>
+      <p>Comprou até hoje às 23:59 e está entre os 40 primeiros? O livro impresso chega na sua casa, de brinde.</p>
+      <div class="estoque">
+        <div class="lvs" id="bnLivros" role="img" aria-label="29 de 40 livros já garantidos"></div>
+        <p class="bn-cont" aria-live="polite"><b id="bnN">29</b> de 40 livros já garantidos · <span id="bnResta">restam 11</span></p>
+      </div>
+    </div>
   </div>
+
+  <div class="planos">
+    <div class="ticket">
+      <div class="tg"><span>Mentoria Dossiê IF</span><span>1 ano</span></div>
+      <p class="parc" style="margin:0"><small>12x de</small> <big>R$ 75</big></p>
+      <p class="avista">ou <b>R$ 750 à vista</b></p>
+      <span class="pdia">Cerca de R$ 2 por dia de preparação.</span>
+      <a class="btn pri big" data-dq-checkout data-posicao="oferta" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o plano de 1 ano</a>
+    </div>
+    <div class="ticket dois">
+      <div class="tg"><span>Mentoria Dossiê IF</span><span>2 anos</span></div>
+      <p class="parc" style="margin:0"><big>R$ 997</big></p>
+      <p class="avista"><b>2 anos de acesso</b> ao Dossiê IF</p>
+      <span class="pdia">Sai por R$ 498,50 por ano de preparação.</span>
+      <!-- Link do checkout de 2 anos (R$ 997): fica FORA do data-dq-checkout, porque o checkout-links.js troca o href de
+           todos os data-dq-checkout pelo link de 1 ano cadastrado no CRM. Os UTMs são repassados pelo script "dois-anos". -->
+      <a class="btn pri big" id="btn2anos" data-posicao="oferta-2-anos" href="CHECKOUT_2_ANOS_997" target="_blank" rel="noopener">Quero o plano de 2 anos</a>
+    </div>
   </div>
+  <div class="garantia of-gar"><span class="sl" aria-hidden="true">7<small>DIAS</small></span><p><b>Garantia incondicional de 7 dias nos dois planos.</b> Entre, use a plataforma e, se não for para você, devolvemos o valor.</p></div>
 </div></section>
 
 <!-- 14 · OBJEÇÕES -->
@@ -653,8 +736,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <details><summary>Ainda não saiu edital. Não é melhor esperar?</summary><p>É o melhor momento para começar. Quando o edital sai, o tempo até a prova é curto. Quem começa antes chega com o conteúdo visto, revisado e treinado no padrão da banca.</p></details>
     <details><summary>Os materiais são suficientes? São em vídeo?</summary><p>Os Materiais Dissecados são em PDF por tópico, recortados para o que o concurso cobra e ligados às questões. Você estuda a teoria que a questão pede, sem videoaula longa.</p></details>
     <details><summary>E a prova didática?</summary><p>A Mentoria Dissecando a Didática está inclusa no seu acesso, com dois módulos: as regras da prova e como ter um esqueleto de aula sempre pronto.</p></details>
-    <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano, a partir da compra. O acesso é liberado automaticamente na plataforma assim que o pagamento é aprovado.</p></details>
-    <details><summary>Posso parcelar?</summary><p>Sim: 12x de R$ 75 ou R$ 750 à vista.</p></details>
+    <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano ou 2 anos, conforme o plano, a partir da compra. O acesso é liberado automaticamente na plataforma assim que o pagamento é aprovado.</p></details>
+    <details><summary>Quanto custa? Posso parcelar?</summary><p>O plano de 1 ano sai por 12x de R$ 75 ou R$ 750 à vista. O plano de 2 anos sai por R$ 997.</p></details>
+    <details><summary>Como funciona o livro de brinde?</summary><p>Os 40 primeiros que comprarem até hoje às 23:59 recebem em casa o livro físico do Conhecimento Pedagógico dos IFs.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Se não for para você, devolvemos o valor.</p></details>
     <details><summary>Quero tirar uma dúvida com alguém antes.</summary><p>Fale com o nosso time pelo WhatsApp: <a href="https://wa.link/dq-consultor" target="_blank" rel="noopener">wa.link/dq-consultor</a>.</p></details>
   </div>
@@ -666,7 +750,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <p class="rot" style="color:var(--suave)">Mentoria Dossiê IF</p>
     <h2>O próximo concurso do IF já começou. <span class="tarja l">E você?</span></h2>
     <p>Comece hoje pelo que a banca cobra. 1 ano de Dossiê IF por 12x de R$ 75, com 7 dias de garantia.</p>
-    <a class="btn pri big" data-dq-checkout data-posicao="final" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero começar agora <span class="seta" aria-hidden="true">→</span></a>
+    <a class="btn pri big" href="#investimento">Quero começar agora <span class="seta" aria-hidden="true">→</span></a>
   </div>
 </section>
 </main>
@@ -674,8 +758,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <footer><div class="wrap"><span>Dissecando Questões · Prof. Manoel Machado</span><span>Contato: <a href="https://wa.link/dq-consultor" target="_blank" rel="noopener">wa.link/dq-consultor</a> · <a href="/politica-de-privacidade/">Política de privacidade</a> · <a href="/termos-de-uso/">Termos de uso</a></span></div></footer>
 
 <div class="fix" id="fix" aria-hidden="true">
-  <span class="p"><b>12x de R$ 75</b>ou R$ 750 à vista · 1 ano</span>
-  <a class="btn pri" data-dq-checkout data-posicao="barra-fixa" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener" tabindex="-1">Quero o Dossiê IF</a>
+  <span class="p"><b>Livro físico de brinde</b>para os 40 primeiros, até 23:59</span>
+  <a class="btn pri" href="#investimento" tabindex="-1">Ver a oferta</a>
 </div>
 
 <!-- Visual: depoimentos (vídeos e prints dos aprovados, no storage público do CRM) e barra fixa no celular. -->
@@ -718,6 +802,83 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       fix.classList.toggle("on", show); fix.setAttribute("aria-hidden", show ? "false" : "true");
     }
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  })();
+</script>
+
+<!-- Visual: bônus do livro (contagem até 23:59 de 17/12/2026, horário de Brasília) e contador simulado de 29 de 40.
+     Para mudar o prazo ou o número, troque FIM e VENDIDOS. Depois do prazo, o bloco do bônus e o aviso da barra somem. -->
+<script>
+  (function () {
+    "use strict";
+    var FIM = new Date("2026-12-17T23:59:59-03:00").getTime(), TOTAL = 40, VENDIDOS = 29;
+    var bonus = document.getElementById("bonus"), rel = document.getElementById("bnRelogio");
+    var fixP = document.querySelector("#fix .p");
+    function dois(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var s = Math.floor((FIM - Date.now()) / 1000);
+      if (s <= 0) {
+        bonus.hidden = true;
+        if (fixP) fixP.innerHTML = "<b>Dossiê IF</b>1 ano ou 2 anos de acesso";
+        return false;
+      }
+      rel.textContent = dois(Math.floor(s / 3600)) + ":" + dois(Math.floor(s % 3600 / 60)) + ":" + dois(s % 60);
+      return true;
+    }
+    if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
+
+    var box = document.getElementById("bnLivros"), nEl = document.getElementById("bnN"), resta = document.getElementById("bnResta");
+    var h = ""; for (var i = 0; i < TOTAL; i++) h += "<i></i>";
+    box.innerHTML = h;
+    var livros = box.children;
+    function mostra(n) {
+      nEl.textContent = n;
+      resta.textContent = TOTAL - n === 1 ? "resta 1" : "restam " + (TOTAL - n);
+    }
+    function enche() {
+      var reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduz) { for (var k = 0; k < VENDIDOS; k++) livros[k].className = "on"; mostra(VENDIDOS); return; }
+      var n = 0; mostra(0);
+      (function passo() {
+        if (n >= VENDIDOS) return;
+        livros[n].className = "on novo"; n++; mostra(n);
+        setTimeout(passo, n > VENDIDOS - 4 ? 260 : 55);
+      })();
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { io.disconnect(); enche(); }
+      }, { threshold: 0.4 });
+      io.observe(box);
+    } else { enche(); }
+  })();
+</script>
+
+<!-- Botão do plano de 2 anos (R$ 997): repassa os UTMs da URL ao checkout e registra o clique
+     (InitiateCheckout + dq_clique_checkout), como os botões de 1 ano. Enquanto o link não estiver no href,
+     o botão leva ao WhatsApp do time. -->
+<script>
+  (function () {
+    "use strict";
+    var b = document.getElementById("btn2anos"); if (!b) return;
+    var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+    var href = b.getAttribute("href");
+    if (!/^https:\/\//.test(href)) { href = "https://wa.link/dq-consultor"; }
+    try {
+      var dest = new URL(href), q = new URLSearchParams(location.search);
+      KEYS.forEach(function (k) { var v = q.get(k); if (v && !dest.searchParams.has(k)) dest.searchParams.set(k, v); });
+      href = dest.toString();
+    } catch (e) {}
+    b.setAttribute("href", href);
+    b.addEventListener("click", function () {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "e" + Date.now() + Math.random().toString(36).slice(2);
+        window.dataLayer.push({ event: "InitiateCheckout", event_id: id, content_name: "dossie_if_2_anos" });
+        var d = { event: "dq_clique_checkout", secao: "lps", slug: "dossie-if-1-ano", produto: "dossie_if_2_anos", valor: 997, currency: "BRL", pagina_url: location.pathname, posicao: "oferta-2-anos", destino: href };
+        var q2 = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q2.get(k) || ""; });
+        window.dataLayer.push(d);
+      } catch (e) {}
+    });
   })();
 </script>
 
