@@ -654,7 +654,7 @@
         <div class="preco"><small>12x de</small><b>R$ 49,70</b><span>ou R$ 497 no pix</span></div>
         <!-- BOTÃO DE COMPRA (Missão IFG, único com data-dq-checkout). NÃO REMOVER o atributo data-dq-checkout.
              Mesmo fallback do botão do hero. A Missão IFG é o produto desta página no CRM. -->
-        <a data-dq-checkout href="https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano" target="_blank" rel="noopener" class="cta">Quero a Missão IFG</a>
+        <a data-dq-checkout data-posicao="oferta-missao" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano" target="_blank" rel="noopener" class="cta">Quero a Missão IFG</a>
       </article>
       <article class="oferta oferta-2">
         <p class="n">Todos os IFs · 2 anos</p>
@@ -669,7 +669,7 @@
         <div class="preco"><small>12x de</small><b>R$ 99,70</b><span>ou R$ 997 no pix</span></div>
         <!-- Dossiê IF: link de compra próprio (o checkout-links.js aplica uma URL só aos botões data-dq-checkout,
              que aqui são os da Missão IFG). O href é o link pronto do checkout do Dossiê IF. -->
-        <a data-dq-dossie href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener" class="cta">Quero o Dossiê IF</a>
+        <a data-dq-dossie data-posicao="oferta-dossie" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener" class="cta">Quero o Dossiê IF</a>
       </article>
     </div>
     <div class="garantia"><b>Garantia incondicional de 7 dias.</b> Se não for para você, você pede o reembolso dentro desse prazo, sem precisar explicar.</div>
@@ -781,6 +781,44 @@
       dossie[j].addEventListener('click', function () {
         try {
           window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Dossiê IF - 2 anos' });
+        } catch (e) {}
+      });
+    }
+  })();
+</script>
+<!-- Rastreio do clique de venda (fora do contrato): ViewContent ao abrir; no clique, dq_clique_checkout no dataLayer e
+     vendas_dossie_clicou no CRM (lead identificado), ambos com todos os detalhes. Mesmo padrão da lps/dossie-if-1-ano.
+     Os UTMs, fbclid e gclid vêm da URL do visitante; posição é o botão clicado; produto e valor vêm do botão. -->
+<script>
+  (function () {
+    "use strict";
+    window.dataLayer = window.dataLayer || [];
+    var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+    function detalhes(el) {
+      var dossie = el.hasAttribute("data-dq-dossie");
+      var d = { secao: "lps", slug: "ifg-dissertativa", produto: dossie ? "dossie_if_2_anos" : "missao_ifg_pos_edital", valor: dossie ? 997 : 497, currency: "BRL", pagina_url: location.pathname };
+      try { var q = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q.get(k) || ""; }); } catch (e) {}
+      return d;
+    }
+    try { window.dataLayer.push({ event: "ViewContent", content_name: "missao_ifg_pos_edital" }); } catch (e) {}
+    var bs = document.querySelectorAll("[data-dq-checkout],[data-dq-dossie]");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener("click", function () {
+        try {
+          var d = detalhes(this);
+          d.event = "dq_clique_checkout";
+          d.posicao = this.getAttribute("data-posicao") || "";
+          d.destino = this.getAttribute("href") || "";
+          window.dataLayer.push(d);
+          // registro interno no CRM (só para lead já identificado pelo cookie): evento de clique, com os detalhes.
+          var m = document.cookie.match(/(?:^|; )dq_lead_id=([^;]*)/);
+          if (m) {
+            var ex = {}; for (var k in d) { if (k !== "event" && d[k] !== "") ex[k] = d[k]; }
+            fetch("https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-track-evento", {
+              method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ lead_id: decodeURIComponent(m[1]), tipo: "vendas_dossie_clicou", dados_extra: ex })
+            }).catch(function () {});
+          }
         } catch (e) {}
       });
     }
