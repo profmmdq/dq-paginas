@@ -34,9 +34,13 @@
   WhatsApp são colados prontos no HTML; o sistema nunca monta link de WhatsApp.
 - CSS inline por página; `assets/css/style.css` está morto e não volta. Não remover o
   `.nojekyll`. HTML e CSS puros, mobile-first, Open Graph sempre.
-- Marca e tipografia vêm do design system canônico (`skills/dq-design` no dq-editorial, por
-  junction): laranja nunca é cor de texto; Unbounded, Plus Jakarta Sans e Geist Mono; nenhuma
-  fonte ou cor aposentada volta. Copy segue `dq-marca` e passa pelo lint quando for peça.
+- Marca vem do design system canônico (`skills/dq-design` no dq-editorial, por junction):
+  laranja nunca é cor de texto; nenhuma fonte ou cor aposentada volta. Copy segue `dq-marca` e
+  passa pelo lint quando for peça.
+- Tipografia de página segue o `10_DESIGN-DA-VERTICAL.md` da vertical (detalhe no `CLAUDE.md`):
+  IF = Bricolage Grotesque + Hanken Grotesk + Geist Mono; Perícia = Bricolage condensada 800
+  caixa alta + Hanken Grotesk + Geist Mono; Personalizado = Fraunces + Figtree. Unbounded e
+  Plus Jakarta Sans são fontes de artefato, não de página; página que as usa não é modelo.
 - A designer é dona de 100% da copy visível. O CRM não tem campo de texto para páginas.
 - `assets/js/lead-capture.js` e `assets/js/checkout-links.js` só mudam com pedido explícito
   de Manoel citando o arquivo; `_TEMPLATE-*/README.txt` e `.nojekyll` idem.
