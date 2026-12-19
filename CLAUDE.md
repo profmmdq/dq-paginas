@@ -18,8 +18,9 @@ estudando pra concursos de Instituto Federal (IF), TAE, Magistério
 Superior e Perícia Criminal.
 
 ## Marca
-- Cores e tipografia: as do design system canônico, `skills/dq-design` no repo dq-editorial
-  (junction em `.claude/skills/dq-design`): laranja `#ff751f` para CTA com texto azul-noite,
+- Cores e tipografia: as do design system do repo `dq-sistema` (`design/<vertical>/DESIGN.md` e
+  `tokens.json`; a base de cada vertical está em `verticais/<vertical>/base/10_DESIGN-DA-VERTICAL.md`):
+  laranja `#ff751f` para CTA com texto azul-noite,
   bege `#f1f3e6`, azul-noite `#131f2c`, azul autoridade `#0c3d64`, azul petróleo `#16495c`.
   Laranja nunca é cor de texto. O verde `#6EA27C` foi aposentado; verde só como cor funcional
   de status.
