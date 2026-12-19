@@ -39,8 +39,7 @@
   passa pelo lint quando for peça.
 - Tipografia de página segue o `10_DESIGN-DA-VERTICAL.md` da vertical (detalhe no `CLAUDE.md`):
   IF = Bricolage Grotesque + Hanken Grotesk + Geist Mono; Perícia = Bricolage condensada 800
-  caixa alta + Hanken Grotesk + Geist Mono; Personalizado = Fraunces + Figtree. Unbounded e
-  Plus Jakarta Sans são fontes de artefato, não de página; página que as usa não é modelo.
+  caixa alta + Hanken Grotesk + Geist Mono; Personalizado = Fraunces + Figtree.
 - A designer é dona de 100% da copy visível. O CRM não tem campo de texto para páginas.
 - `assets/js/lead-capture.js` e `assets/js/checkout-links.js` só mudam com pedido explícito
   de Manoel citando o arquivo; `_TEMPLATE-*/README.txt` e `.nojekyll` idem.
