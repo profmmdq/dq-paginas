@@ -1,5 +1,5 @@
 /*
- * lead-capture.js v3.3 — captura de leads das páginas externas (dq-paginas → CRM DQ).
+ * lead-capture.js v3.4 — captura de leads das páginas externas (dq-paginas → CRM DQ).
  *
  * v3 (M3 F18 — CAPI): o payload agora leva capi_event_id (gerado aqui e também
  * empurrado ao dataLayer como "Lead" para dedup browser×server quando a página
@@ -288,6 +288,11 @@
       var eventId = newEventId();
       payload.capi_event_id = eventId;
       payload.pagina_url = window.location.href;
+      // Sessão de UTM (rastreamento comum): o CRM liga a sessão ao lead cadastrado.
+      try {
+        var sessaoUtm = window.dqCookies && window.dqCookies.sessaoUtm && window.dqCookies.sessaoUtm();
+        if (sessaoUtm) payload.utm_session_id = sessaoUtm;
+      } catch (e) { /* no-op */ }
       var fbclid = getFbclid();
       if (fbclid) payload.fbclid = fbclid;
       var fbp = getCookie("_fbp");

@@ -1,4 +1,4 @@
-/* DQ — aviso e preferências de cookies (v2, opt-out)
+/* DQ — rastreamento comum das páginas (v3): preferências de cookies, cookie do lead e sessão de UTM
  *
  * Compartilhado com as páginas públicas do CRM pelos cookies `dq_cookies` e `dq_aviso`
  * no domínio .dissecandoquestoes.com.
@@ -13,7 +13,15 @@
  * Os detalhes e o controle ficam na página de privacidade, em qualquer elemento com
  * [data-dq-cookies-controle].
  *
- * Uso nas páginas: window.dqCookies.permitido() | leadId() | gravarLead(id) | pagina()
+ * Sessão de UTM (`dq_utm_session`, 1 dia, mesmo domínio): a visita que chega com UTM ou fbclid abre
+ * a sessão e é registrada no CRM com a página específica (grupo/slug). As páginas seguintes da mesma
+ * sessão, no site ou no CRM, também são registradas, mesmo sem UTM na URL; o CRM só aceita essa
+ * continuidade de sessão que já tem origem registrada. Visita sem origem de campanha não é
+ * registrada, e nenhuma origem é fabricada.
+ *
+ * TODA página publicada carrega este arquivo (scripts/conferir-rastreio.mjs confere a cada PR).
+ *
+ * Uso nas páginas: window.dqCookies.permitido() | leadId() | gravarLead(id) | pagina() | sessaoUtm()
  */
 (function () {
   "use strict";
@@ -22,6 +30,7 @@
   var VALIDADE = 60 * 60 * 24 * 180; // 180 dias
   var VALIDADE_LEAD = 60 * 60 * 24 * 30; // 30 dias
   var POLITICA = "/politica-de-privacidade/#cookies";
+  var API_UTM = "https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-captura-utm";
 
   function dominio() {
     return window.location.hostname.indexOf("dissecandoquestoes.com") !== -1
@@ -51,6 +60,8 @@
     if (p === "recusado") {
       document.cookie = "dq_lead_id=; path=/; max-age=0; SameSite=Lax" + dominio();
       document.cookie = "dq_lead_id=; path=/; max-age=0; SameSite=Lax";
+      document.cookie = "dq_utm_session=; path=/; max-age=0; SameSite=Lax" + dominio();
+      document.cookie = "dq_utm_session=; path=/; max-age=0; SameSite=Lax";
     }
     try {
       window.dispatchEvent(new Event("dq:cookies"));
@@ -73,6 +84,46 @@
       return p && p !== "index.html";
     });
     return partes.length >= 2 ? partes[0] + "/" + partes[1] : partes[0] || null;
+  }
+
+  // ---- sessão de UTM ----
+  function sessaoUtm() {
+    return permitido() ? ler("dq_utm_session") : null;
+  }
+
+  function registrarSessaoUtm() {
+    try {
+      if (!permitido()) return;
+      var pag = pagina();
+      if (!pag) return;
+      var q = new URLSearchParams(window.location.search);
+      var dados = {
+        utm_source: q.get("utm_source"), utm_medium: q.get("utm_medium"), utm_campaign: q.get("utm_campaign"),
+        utm_content: q.get("utm_content"), utm_term: q.get("utm_term"), fbclid: q.get("fbclid")
+      };
+      var temUtm = dados.utm_source || dados.utm_medium || dados.utm_campaign || dados.utm_content || dados.utm_term || dados.fbclid;
+      var sessao = ler("dq_utm_session");
+      // Sem UTM e sem sessão aberta: não há o que continuar.
+      if (!temUtm && !sessao) return;
+      if (!sessao) {
+        sessao = (window.crypto && window.crypto.randomUUID)
+          ? window.crypto.randomUUID()
+          : "s-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+        document.cookie = "dq_utm_session=" + sessao + "; path=/; max-age=86400; SameSite=Lax" + dominio();
+      }
+      dados.session_id = sessao;
+      dados.lead_id = leadId();
+      dados.pagina = pag;
+      dados.url_completa = window.location.href;
+      dados.referrer = document.referrer || null;
+      dados.user_agent = navigator.userAgent;
+      fetch(API_UTM, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dados),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* rastreamento nunca quebra a página */ }
   }
 
   function avisoVisto() {
@@ -171,7 +222,10 @@
     leadId: leadId,
     gravarLead: gravarLead,
     pagina: pagina,
+    sessaoUtm: sessaoUtm,
   };
+
+  registrarSessaoUtm();
 
   if (document.body) iniciar();
   else document.addEventListener("DOMContentLoaded", iniciar);

@@ -1,0 +1,18 @@
+# Impede publicar página sem o rastreamento comum do DQ (assets/js/dq-cookies.js).
+# Falha o PR (e avisa no push da main) se alguma página ativa ou modelo estiver sem o script.
+name: Conferir rastreamento comum
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/conferir-rastreio.mjs
