@@ -216,6 +216,34 @@
     if (!avisoVisto() && controles.length === 0) mostrarAviso();
   }
 
+  // ---- sessão em todo formulário ----
+  // Qualquer cadastro enviado ao CRM por esta página leva a sessão de UTM aberta, sem depender de
+  // cada formulário lembrar de enviar: é ela que liga a origem da visita ao lead.
+  function encaminharSessaoNosCadastros() {
+    if (!window.fetch || window.fetch.dqSessao) return;
+    var original = window.fetch;
+    var comSessao = function (recurso, opcoes) {
+      try {
+        var url = typeof recurso === "string" ? recurso : (recurso && recurso.url) || "";
+        var sessao = sessaoUtm();
+        if (sessao && opcoes && typeof opcoes.body === "string" &&
+            /\/functions\/v1\/api-(formulario|pagina-externa)(\?|$)/.test(url)) {
+          var corpo = JSON.parse(opcoes.body);
+          if (corpo && typeof corpo === "object" && !Array.isArray(corpo) && !corpo.utm_session_id) {
+            corpo.utm_session_id = sessao;
+            var novas = {};
+            for (var k in opcoes) novas[k] = opcoes[k];
+            novas.body = JSON.stringify(corpo);
+            opcoes = novas;
+          }
+        }
+      } catch (e) { /* o cadastro segue como foi montado */ }
+      return original.call(this, recurso, opcoes);
+    };
+    comSessao.dqSessao = true;
+    window.fetch = comSessao;
+  }
+
   window.dqCookies = {
     preferencia: preferencia,
     permitido: permitido,
@@ -227,6 +255,7 @@
   };
 
   registrarSessaoUtm();
+  encaminharSessaoNosCadastros();
 
   if (document.body) iniciar();
   else document.addEventListener("DOMContentLoaded", iniciar);
