@@ -350,6 +350,18 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .fix .p{font-size:14px;line-height:1.25}.fix .p b{display:block;font-family:var(--t);font-size:19px;color:#fff}
 .fix .btn{min-height:48px;padding:10px 20px;font-size:16px}
 @media(min-width:900px){.fix{display:none}}
+  /* ── carrossel das telas do cronograma ── */
+  .ct{min-width:0;max-width:100%}
+  .ct-f{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 22px 0;scroll-padding:0 22px}
+  .ct-f::-webkit-scrollbar{display:none}
+  .ct-f figure{flex:0 0 232px;margin:0;scroll-snap-align:start}
+  .ct-f figcaption{font-size:15px;line-height:1.35;font-weight:600;margin-bottom:8px}
+  .ct-t{background:#131f2c;border-radius:20px;padding:6px;overflow:hidden}
+  .ct-t img{display:block;width:100%;height:auto;border-radius:15px}
+  .ct-n{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px 22px}
+  .ct-n button{width:44px;height:44px;border-radius:50%;border:0;background:#131f2c;color:#fff;display:grid;place-items:center;cursor:pointer}
+  .ct-n svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ent .ct-f{padding-inline:0;scroll-padding:0}.ent .ct-n{padding-inline:0}
 </style>
   <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->
   <script src="/assets/js/dq-cookies.js"></script>
@@ -541,9 +553,15 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <p class="d">A semana inteira à vista e o mês com o que foi feito. Atrasou? Ajuste o cronograma com um clique, sem recomeçar do zero.</p>
     <div class="custo"><small>Sozinho, custaria</small><p>Montar um plano que absorva imprevisto pede o mapa e o material prontos, e revisão constante. Quem não tem perde um dia e perde a sequência.</p></div>
   </div>
-  <div class="fones">
-    <div class="tel"><img src="img/08-cronograma-mes.webp" alt="Cronograma: visão do mês" width="375" height="812" loading="lazy"></div>
-    <div class="tel"><img src="img/07-cronograma-dia.webp" alt="Cronograma: dia de estudo" width="375" height="812" loading="lazy"></div>
+  <div class="ct">
+    <div class="ct-f" tabindex="0" role="group" aria-label="Telas do Cronograma Inteligente">
+      <figure><figcaption>A tarefa de agora</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-painel.webp" alt="Painel com a tarefa de agora e o resto do dia" width="750" height="1624" loading="lazy"></div></figure>
+      <figure><figcaption>O seu dia de estudo</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-dia.webp" alt="Cronograma do dia, com a semana no alto e a leitura de agora" width="750" height="1624" loading="lazy"></div></figure>
+      <figure><figcaption>As tarefas do dia</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-tarefas.webp" alt="Tarefas do dia: a leitura de agora e as questões que vêm depois" width="750" height="1624" loading="lazy"></div></figure>
+      <figure><figcaption>O mês inteiro</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-mes.webp" alt="Calendário do mês, com os dias feitos, em parte e a fazer" width="750" height="1624" loading="lazy"></div></figure>
+      <figure><figcaption>O seu progresso</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-progresso.webp" alt="Progresso do cronograma: questões, acerto, horas e dias em sequência" width="750" height="1624" loading="lazy"></div></figure>
+    </div>
+    <div class="ct-n"><button type="button" data-ct="-1" aria-label="Tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-ct="1" aria-label="Próxima tela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
   </div>
 </div></section>
 
@@ -834,5 +852,27 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 </script>
 <!-- Botão flutuante da consultora: link de WhatsApp pronto, colado aqui -->
 <script src="../../assets/js/zap-flutuante.js" data-href="https://wa.link/dq-consultor"></script>
+<!-- Carrossel das telas do cronograma: passa sozinho enquanto está na tela e para quando a pessoa mexe. -->
+<script>
+  (function () {
+    document.querySelectorAll(".ct").forEach(function (c) {
+      var f = c.querySelector(".ct-f"), fig = f.children, vez, calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function ir(d) {
+        var passo = fig[1].offsetLeft - fig[0].offsetLeft, fim = f.scrollWidth - f.clientWidth, x = f.scrollLeft + d * passo;
+        if (d > 0 && f.scrollLeft >= fim - 4) x = 0;
+        if (d < 0 && f.scrollLeft <= 4) x = fim;
+        f.scrollTo({ left: x, behavior: calmo ? "auto" : "smooth" });
+      }
+      function parar() { clearInterval(vez); olho && olho.disconnect(); }
+      var olho = !calmo && "IntersectionObserver" in window && new IntersectionObserver(function (e) {
+        clearInterval(vez);
+        if (e[0].isIntersecting) vez = setInterval(function () { if (!c.matches(":hover")) ir(1); }, 3200);
+      }, { threshold: .5 });
+      if (olho) olho.observe(c);
+      ["pointerdown", "wheel", "keydown", "focusin"].forEach(function (n) { c.addEventListener(n, parar, { passive: true }); });
+      c.querySelectorAll("[data-ct]").forEach(function (b) { b.addEventListener("click", function () { parar(); ir(+b.dataset.ct); }); });
+    });
+  })();
+</script>
 </body>
 </html>

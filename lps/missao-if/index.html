@@ -117,15 +117,15 @@
       </div>
     </a>
 
-    <a class="mc iff" href="../missao-iff/" data-keep data-dia="2027-03-14">
+    <a class="mc iff" href="../missao-iff/" data-keep data-dia="2027-03-14" data-dia2="2027-04-04">
       <div class="foto"><img src="img/iff-fachada.webp" alt="Fachada do Instituto Federal Fluminense" width="1200" height="634"><span class="placa"><img src="img/iff-marca.webp" alt="Marca do IFF" width="1178" height="315"></span></div>
       <div class="corpo">
         <div class="sigla">IFF</div>
         <div class="nome">Instituto Federal de Educação, Ciência e Tecnologia Fluminense</div>
         <ul class="dados">
-          <li><b>40 vagas</b></li>
-          <li>Só objetiva</li>
-          <li><b>14/03/2027</b><span>Inscrições até 18/01</span></li>
+          <li><b>131 vagas</b><span>40 Professor, 91 TAE</span></li>
+          <li>Só objetiva, inscrições até 18/01</li>
+          <li><b>14/03/2027</b><span>TAE em 04/04/2027</span></li>
           <li class="dias" data-faltam>Faltam 82 dias</li>
         </ul>
         <span class="botao">Ver a Missão IFF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -141,6 +141,8 @@
     var p=a.getAttribute('data-dia').split('-');
     var alvo=new Date(+p[0],+p[1]-1,+p[2]);
     var n=Math.round((alvo-hoje)/86400000);
+    var d2=a.getAttribute('data-dia2');
+    if(n<0&&d2){ p=d2.split('-'); n=Math.round((new Date(+p[0],+p[1]-1,+p[2])-hoje)/86400000); }
     var el=a.querySelector('[data-faltam]');
     if(el&&n>0) el.textContent='Faltam '+n+(n===1?' dia':' dias');
     else if(el&&n===0) el.textContent='A prova é hoje';
