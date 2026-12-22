@@ -18,11 +18,21 @@ estudando pra concursos de Instituto Federal (IF), TAE, Magistério
 Superior e Perícia Criminal.
 
 ## Marca
-- Cores e tipografia: as do design system canônico, `skills/dq-design` no repo dq-editorial
-  (junction em `.claude/skills/dq-design`): laranja `#ff751f` para CTA com texto azul-noite,
-  bege `#f1f3e6`, azul-noite `#131f2c`, azul autoridade `#0c3d64`, azul petróleo `#16495c`;
-  Unbounded para títulos, Plus Jakarta Sans para corpo, Geist Mono para rótulos. Laranja nunca
-  é cor de texto. O verde `#6EA27C` foi aposentado; verde só como cor funcional de status.
+- Cores e tipografia: as do design system do repo `dq-sistema` (`design/<vertical>/DESIGN.md` e
+  `tokens.json`; a base de cada vertical está em `verticais/<vertical>/base/10_DESIGN-DA-VERTICAL.md`):
+  laranja `#ff751f` para CTA com texto azul-noite,
+  bege `#f1f3e6`, azul-noite `#131f2c`, azul autoridade `#0c3d64`, azul petróleo `#16495c`.
+  Laranja nunca é cor de texto. O verde `#6EA27C` foi aposentado; verde só como cor funcional
+  de status.
+- **Tipografia de página**: a do `10_DESIGN-DA-VERTICAL.md` da vertical, uma família por página,
+  nunca duas camadas:
+  - **DQ IF**: Bricolage Grotesque (títulos) + Hanken Grotesk (corpo) + Geist Mono (rótulos).
+  - **DQ Perícia**: Bricolage Grotesque condensada 800 em caixa alta (títulos) + Hanken Grotesk
+    + Geist Mono.
+  - **DQ Concursos Personalizado**: Fraunces 500 a 700 nos títulos (itálico na palavra que
+    personaliza) + Figtree no texto e nas etiquetas (600, caixa alta espaçada).
+  - Página nova nasce dos moldes `_TEMPLATE-*` e usa a família da vertical. Documento (e-book,
+    PDF) usa Playfair Display e e-mail usa Georgia e Arial: não valem para página.
 - Tom de voz: direto, técnico, motivador — "Dissecador" e "RAQUeR"
   fazem parte do vocabulário
 - Nunca tom genérico de infoproduto — professor falando com professor

@@ -13,7 +13,7 @@
 <meta property="og:description" content="Seu atalho inteligente para transformar o que você já sabe em desempenho de prova e estabilidade no IF. Responda com transparência: aqui é triagem estratégica, não prova.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --laranja-vivo:#FF751F; --laranja:#FC7F48; --creme:#F1F3E6;
@@ -24,11 +24,11 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    font-family:'DM Sans',Arial,sans-serif;color:#dfe7ee;
+    font-family:'Hanken Grotesk',Arial,sans-serif;color:#dfe7ee;
     background:linear-gradient(180deg,#0d1721 0%,#101d29 55%,#0d1721 100%);
     line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh
   }
-  h1,h2,h3,h4,.jak{font-family:'Plus Jakarta Sans','DM Sans',sans-serif}
+  h1,h2,h3,h4,.jak{font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif}
   .app{min-height:100vh;display:flex;flex-direction:column}
 
   /* ── PROGRESS BAR (topo fixo) ── */
@@ -69,7 +69,7 @@
   .anchor b{color:var(--laranja);font-weight:800}
 
   /* label da pergunta */
-  .qlabel{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:20px}
+  .qlabel{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:20px}
   .qlabel .req{color:var(--laranja);margin-left:3px}
 
   /* ── INTRO (step 1) ── */
@@ -77,7 +77,7 @@
   .greet{display:flex;align-items:flex-start;gap:15px;margin-bottom:20px}
   .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--laranja),var(--laranja-vivo));display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 26px rgba(255,117,31,.24);border:2px solid rgba(255,117,31,.3)}
   .avatar svg{width:32px;height:32px;fill:var(--carvao)}
-  .greet .who .n{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:#fff}
+  .greet .who .n{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800;color:#fff}
   .greet .who .r{font-size:11px;color:rgba(255,117,31,.85);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-top:3px}
   .introtxt p{margin-bottom:11px}
   .introtxt .lead{color:#e6edf3;font-weight:600;font-size:15px}
@@ -151,7 +151,7 @@
   .back:hover:not(:disabled){color:#fff;background:rgba(255,255,255,.05)}
   .back:disabled{color:#465563;cursor:not-allowed}
   .back svg,.next svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
-  .next{display:flex;align-items:center;gap:7px;padding:12px 26px;border:none;border-radius:13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;color:var(--carvao);background:linear-gradient(90deg,var(--laranja),var(--laranja-vivo));box-shadow:0 10px 24px rgba(255,117,31,.24);transition:transform .1s,filter .15s,opacity .15s}
+  .next{display:flex;align-items:center;gap:7px;padding:12px 26px;border:none;border-radius:13px;font-family:'Bricolage Grotesque',sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;color:var(--carvao);background:linear-gradient(90deg,var(--laranja),var(--laranja-vivo));box-shadow:0 10px 24px rgba(255,117,31,.24);transition:transform .1s,filter .15s,opacity .15s}
   .next:hover:not(:disabled){filter:brightness(1.06)}
   .next:active:not(:disabled){transform:scale(.98)}
   .next:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
@@ -168,11 +168,11 @@
   .ok-ring{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--laranja),var(--laranja-vivo));display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(255,117,31,.3);position:relative;z-index:2;margin:0 auto}
   .ok-ring svg{width:48px;height:48px;fill:none;stroke:var(--carvao);stroke-width:3.4}
   .succ{max-width:520px;position:relative;z-index:2}
-  .succ h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:28px 0 14px}
+  .succ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;color:#fff;margin:28px 0 14px}
   .succ .bar{width:64px;height:4px;background:linear-gradient(90deg,var(--laranja),var(--laranja-vivo));border-radius:4px;margin:0 auto 22px}
   .succ p{color:#c3d0db;font-size:15.5px;line-height:1.6}
   .succ p b{color:var(--laranja);font-weight:700}
-  .succ a{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 30px;border-radius:13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:var(--carvao);background:linear-gradient(90deg,var(--laranja),var(--laranja-vivo));text-decoration:none;box-shadow:0 12px 28px rgba(255,117,31,.24)}
+  .succ a{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 30px;border-radius:13px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:var(--carvao);background:linear-gradient(90deg,var(--laranja),var(--laranja-vivo));text-decoration:none;box-shadow:0 12px 28px rgba(255,117,31,.24)}
   .succ a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
 </style>
   <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->

@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <!-- FONTES (opcional) — escolha a família da designer. Descomente e troque {{FONTE}}.
      Os preconnect só aceleram o carregamento; nenhuma fonte é imposta aqui.
      EDITE À VONTADE.
@@ -49,7 +49,7 @@
     --shadow:0 8px 24px -16px rgba(19,31,44,.22); --radius:18px; color-scheme:light;
   }
   *{box-sizing:border-box;}
-  body{ margin:0; background:var(--paper); color:var(--ink); font-family:'Plus Jakarta Sans', system-ui, sans-serif; font-size:15px; line-height:1.5; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:'Hanken Grotesk', system-ui, sans-serif; font-size:15px; line-height:1.5; }
   ::selection{ background: var(--accent); color: var(--accent-ink); }
   .num{ font-family:'Geist Mono', monospace; font-variant-numeric: tabular-nums; }
   a{color:inherit;}
@@ -57,7 +57,7 @@
   .shell{ display:flex; min-height:100vh; max-width:1400px; margin:0 auto; }
   .rail{ width:280px; flex:0 0 280px; border-right:1px solid var(--border); padding: 20px 14px 24px; position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto; }
   .brand{ display:flex; align-items:baseline; gap:8px; padding: 2px 6px 14px; border-bottom:1px solid var(--border); margin-bottom:14px; }
-  .brand .mark{ font-family:'Unbounded', serif; font-weight:700; font-size:19px; letter-spacing:-0.01em; }
+  .brand .mark{ font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif; font-weight:700; font-size:19px; letter-spacing:-0.01em; }
   .brand .mark em{ color:var(--accent); font-style:normal; }
 
   .rail-search{ width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-size:13px; margin-bottom:10px; }
@@ -74,7 +74,7 @@
   .main{ flex:1; min-width:0; padding: 28px 32px 60px; }
 
   header.page{ margin-bottom: 22px; }
-  header.page h1{ font-family:'Unbounded', serif; font-weight:700; font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; text-wrap: balance; letter-spacing:-0.01em; }
+  header.page h1{ font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif; font-weight:700; font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; text-wrap: balance; letter-spacing:-0.01em; }
   header.page p.lede{ margin:0 0 16px; color:var(--ink-soft); max-width: 64ch; font-size:14.5px; }
   .stat-row{ display:flex; gap:10px; flex-wrap:wrap; }
   .stat{ background:var(--surface); border:1px solid var(--border); border-radius: var(--radius); padding:10px 14px; min-width:110px; box-shadow: var(--shadow); }
@@ -85,7 +85,7 @@
 
   /* ---------- ranking bars ---------- */
   .ranking{ background:var(--surface); border:1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding:16px 18px 8px; margin-bottom:22px; }
-  .ranking h2{ margin:0 0 3px; font-family:'Unbounded',serif; font-size:16px; font-weight:600; }
+  .ranking h2{ margin:0 0 3px; font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif; font-size:16px; font-weight:600; }
   .ranking p{ margin:0 0 14px; font-size:12.5px; color:var(--muted); }
   .rbar-row{ display:grid; grid-template-columns: 190px 1fr 34px; align-items:center; gap:10px; padding:5px 0; cursor:pointer; }
   .rbar-row .rlabel{ font-size:13px; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -107,7 +107,7 @@
   /* ---------- Part 1: por área ---------- */
   .area-section{ background:var(--surface); border:1px solid var(--border); border-radius: var(--radius); margin-bottom:14px; box-shadow: var(--shadow); scroll-margin-top: 16px; }
   .area-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; cursor:pointer; }
-  .area-head h3{ margin:0; font-family:'Unbounded', serif; font-size:16.5px; font-weight:600; }
+  .area-head h3{ margin:0; font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif; font-size:16.5px; font-weight:600; }
   .area-head .meta{ display:flex; align-items:center; gap:10px; }
   .area-head .count{ font-family:'Geist Mono', monospace; font-size:12px; background:var(--surface-2); color:var(--ink-soft); padding:2px 9px; border-radius:20px; }
   .area-head .chev{ transition: transform .15s ease; color:var(--muted); }
@@ -150,7 +150,7 @@
 
   .gift-stage{min-height:100vh;background:var(--paper);border-top:8px solid var(--accent)}
   .gift-header{max-width:1180px;margin:auto;padding:24px 32px 0;display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .gift-identity{display:flex;align-items:center;gap:12px;min-width:0;font:600 12px/1.35 'Unbounded',sans-serif}
+  .gift-identity{display:flex;align-items:center;gap:12px;min-width:0;font:600 12px/1.35 'Bricolage Grotesque','Hanken Grotesk',sans-serif}
   .gift-logo{display:block;width:56px;height:56px;object-fit:contain;flex:none}
   .gift-contact{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 18px;border:1px solid var(--accent-2);border-radius:18px;color:var(--ink);background:transparent;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s ease,transform .2s ease}
   .gift-contact svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -160,7 +160,7 @@
   .gift-copy{min-width:0}
   .gift-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;color:var(--accent-2);font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
   .gift-kicker::before{content:'';width:28px;height:2px;background:var(--accent)}
-  .gift-intro h1{max-width:12ch;margin:0 0 24px;color:var(--ink);font:700 clamp(34px,4.2vw,60px)/1.14 'Unbounded',sans-serif;letter-spacing:-.045em;text-wrap:balance}
+  .gift-intro h1{max-width:12ch;margin:0 0 24px;color:var(--ink);font:700 clamp(34px,4.2vw,60px)/1.14 'Bricolage Grotesque','Hanken Grotesk',sans-serif;letter-spacing:-.045em;text-wrap:balance}
   .gift-intro h1 em{color:var(--accent);font-style:italic}
   .gift-lede{max-width:48ch;margin:0;color:var(--accent-2);font-size:clamp(16px,1.7vw,19px);line-height:1.65}
   .gift-preview{max-width:520px;margin-top:42px;padding:23px 26px 24px;border-radius:28px;background:var(--ink);color:var(--paper)}
@@ -171,14 +171,14 @@
   .gift-preview-step strong{display:block;font-size:13px;line-height:1.4}
   .gift-intro form{display:grid;gap:18px;width:100%;margin:0;padding:clamp(24px,3vw,36px);border:1px solid var(--border);border-radius:28px;background:var(--surface);box-shadow:0 20px 55px -38px rgba(19,31,44,.35)}
   .gift-form-kicker{margin:0 0 8px;color:var(--accent-2);font:500 11px 'Geist Mono',monospace;letter-spacing:.11em;text-transform:uppercase}
-  .gift-form-title{margin:0 0 8px;color:var(--ink);font:600 clamp(21px,2vw,25px)/1.3 'Unbounded',sans-serif;letter-spacing:-.035em}
+  .gift-form-title{margin:0 0 8px;color:var(--ink);font:600 clamp(21px,2vw,25px)/1.3 'Bricolage Grotesque','Hanken Grotesk',sans-serif;letter-spacing:-.035em}
   .gift-form-note{margin:0;color:var(--accent-2);font-size:13px;line-height:1.55}
   .gift-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .gift-intro label{display:grid;align-content:start;gap:7px;min-width:0;color:var(--ink);font-size:13px;font-weight:700}
-  .gift-intro input{width:100%;min-width:0;min-height:50px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font:500 14px 'Plus Jakarta Sans',sans-serif}
+  .gift-intro input{width:100%;min-width:0;min-height:50px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font:500 14px 'Hanken Grotesk',sans-serif}
   .gift-intro input::placeholder{color:var(--accent-2);font-weight:400}
   .gift-intro input:focus{outline:2px solid var(--accent-2);outline-offset:2px}
-  .gift-intro button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:12px 18px;border:0;border-radius:18px;background:var(--accent);color:var(--ink);font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .2s ease,transform .2s ease}
+  .gift-intro button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:12px 18px;border:0;border-radius:18px;background:var(--accent);color:var(--ink);font:700 15px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .2s ease,transform .2s ease}
   .gift-intro button:hover{background:#fc7f48;transform:translateY(-2px)}
   .gift-intro button:disabled{cursor:wait;opacity:.65;transform:none}
   .gift-form-foot{margin:-4px 0 0;color:var(--accent-2);font-size:12px;text-align:center}
@@ -187,7 +187,7 @@
   #dataZone{padding:0 0 32px}
   .tool-assist{max-width:1400px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid var(--border)}
   .tool-assist p{margin:0;color:var(--accent-2);font-size:13px}
-  .tool-assist strong{display:block;color:var(--ink);font:600 16px 'Unbounded',sans-serif}
+  .tool-assist strong{display:block;color:var(--ink);font:600 16px 'Bricolage Grotesque','Hanken Grotesk',sans-serif}
   #dataZone .shell{border-top:1px solid var(--border)}
   @media(max-width:900px){
     .gift-intro{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:56px;gap:40px}

@@ -294,31 +294,6 @@ section{position:relative}
 .garantia.of-gar p{color:var(--suave)}.garantia.of-gar p b{color:#fff}
 .garantia.of-gar .sl{color:#7fcf9e;border-color:#7fcf9e}
 
-/* bônus: livro físico para os 40 primeiros */
-.bonus{max-width:900px;margin:clamp(34px,5vw,56px) auto 0;display:grid;gap:clamp(22px,4vw,40px);grid-template-columns:minmax(0,1fr);align-items:center;background:var(--deep);border:1px solid var(--linha-escuro);border-radius:26px;padding:clamp(22px,4vw,40px)}
-@media(min-width:780px){.bonus{grid-template-columns:auto minmax(0,1fr)}}
-.livro{justify-self:center;width:170px;aspect-ratio:5/7;border-radius:4px 12px 12px 4px;background:linear-gradient(90deg,rgba(0,0,0,.35) 0 7%,rgba(255,255,255,.08) 7% 8%,transparent 8%),linear-gradient(160deg,#16495c,#0c3d64 60%,#0b2c47);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px 16px 24px;transform:rotate(-4deg);box-shadow:14px 18px 0 -6px #0a1520,0 30px 50px -20px rgba(0,0,0,.9);position:relative}
-.livro:after{content:"";position:absolute;left:24px;right:16px;top:40px;height:5px;border-radius:3px;background:var(--acao)}
-.lv-marca{font-family:var(--m);font-size:11px;letter-spacing:.14em;color:var(--suave)}
-.lv-tit{font-family:var(--t);font-weight:800;font-size:19px;line-height:1.08;letter-spacing:-.01em}
-.lv-pe{font-size:11px;color:var(--suave)}
-.bn-pz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;color:var(--suave);margin:0 0 10px}
-.bn-pz b{font-family:var(--t);font-size:19px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.vivo{width:10px;height:10px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 0 0 rgba(255,90,79,.6);animation:pulsa 1.6s infinite}
-@keyframes pulsa{70%{box-shadow:0 0 0 10px rgba(255,90,79,0)}100%{box-shadow:0 0 0 0 rgba(255,90,79,0)}}
-.bn-tx h3{font-size:clamp(23px,2.8vw,31px);color:#fff;margin:0 0 10px;line-height:1.12}
-.bn-tx>p:not(.bn-pz){color:var(--suave);font-size:16px}
-.estoque{margin-top:16px}
-.lvs{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
-@media(max-width:560px){.lvs{grid-template-columns:repeat(10,minmax(0,1fr))}}
-.lvs i{aspect-ratio:2/3;border-radius:2px 4px 4px 2px;border:1.5px solid rgba(237,242,245,.28);transition:background .25s,border-color .25s}
-.lvs i.on{background:var(--acao);border-color:var(--acao)}
-.lvs i.novo{animation:entra .5s}
-@keyframes entra{from{transform:scale(1.5)}}
-.bn-cont{margin:12px 0 0;font-size:15.5px;color:var(--suave)}
-.bn-cont b{font-family:var(--t);font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
-#bnResta{color:#fabc94;font-weight:700}
-
 /* vídeo do lançamento */
 .video{background:var(--deep);color:var(--cinza);padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--linha-escuro)}
 .vd-head{max-width:900px;margin:0 auto clamp(22px,3vw,34px);text-align:center}
@@ -329,7 +304,7 @@ section{position:relative}
 .yt iframe{width:100%;height:100%;display:block;border:0}
 .vd-cta{text-align:center;margin-top:clamp(22px,3vw,32px)}
 .cta-ponte{margin-top:clamp(28px,4vw,44px)}
-@media(max-width:560px){.cta-ponte .btn,.vd-cta .btn{width:100%}.livro{width:130px}.lv-tit{font-size:16px}}
+@media(max-width:560px){.cta-ponte .btn,.vd-cta .btn{width:100%}}
 .inclui{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .inclui li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--suave)}
 .inclui li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:6px;background:rgba(246,120,40,.16);color:#fabc94;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:2px}
@@ -695,21 +670,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <li><span><b>Comunidade DQ</b>, encontros ao vivo e Caixa de Ferramentas</span></li>
     </ul>
   </div>
-  <!-- Bônus de hoje: livro físico para os 40 primeiros até 23:59 de 17/12/2026. Contador simulado (29 de 40),
-       definido por Manoel. Depois do prazo o bloco some sozinho (ver script "bonus" no fim da página). -->
-  <div class="bonus" id="bonus">
-    <div class="livro" aria-hidden="true"><span class="lv-marca">DQ IF</span><span class="lv-tit">Conhecimento Pedagógico dos IFs</span><span class="lv-pe">Dissecando Questões</span></div>
-    <div class="bn-tx">
-      <p class="bn-pz"><span class="vivo" aria-hidden="true"></span>Só hoje, até 23:59 · termina em <b id="bnRelogio">--:--:--</b></p>
-      <h3>Os 40 primeiros ganham o livro físico do Conhecimento Pedagógico dos IFs, em casa</h3>
-      <p>Comprou até hoje às 23:59 e está entre os 40 primeiros? O livro impresso chega na sua casa, de brinde.</p>
-      <div class="estoque">
-        <div class="lvs" id="bnLivros" role="img" aria-label="29 de 40 livros já garantidos"></div>
-        <p class="bn-cont" aria-live="polite"><b id="bnN">29</b> de 40 livros já garantidos · <span id="bnResta">restam 11</span></p>
-      </div>
-    </div>
-  </div>
-
   <div class="planos">
     <div class="ticket">
       <div class="tg"><span>Mentoria Dossiê IF</span><span>1 ano</span></div>
@@ -745,7 +705,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <details><summary>E a prova didática?</summary><p>A Mentoria Dissecando a Didática está inclusa no seu acesso, com dois módulos: as regras da prova e como ter um esqueleto de aula sempre pronto.</p></details>
     <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano ou 2 anos, conforme o plano, a partir da compra. O acesso é liberado automaticamente na plataforma assim que o pagamento é aprovado.</p></details>
     <details><summary>Quanto custa? Posso parcelar?</summary><p>O plano de 1 ano sai por 12x de R$ 75 ou R$ 750 à vista. O plano de 2 anos sai por 12x de R$ 99,70 ou R$ 997 à vista.</p></details>
-    <details><summary>Como funciona o livro de brinde?</summary><p>Os 40 primeiros que comprarem até hoje às 23:59 recebem em casa o livro físico do Conhecimento Pedagógico dos IFs.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Se não for para você, devolvemos o valor.</p></details>
     <details><summary>Quero tirar uma dúvida com alguém antes.</summary><p>Fale com o nosso time pelo WhatsApp: <a href="https://wa.link/dq-consultor" target="_blank" rel="noopener">wa.link/dq-consultor</a>.</p></details>
   </div>
@@ -765,7 +724,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <footer><div class="wrap"><span>Dissecando Questões · Prof. Manoel Machado</span><span>Contato: <a href="https://wa.link/dq-consultor" target="_blank" rel="noopener">wa.link/dq-consultor</a> · <a href="/politica-de-privacidade/">Política de privacidade</a> · <a href="/termos-de-uso/">Termos de uso</a></span></div></footer>
 
 <div class="fix" id="fix" aria-hidden="true">
-  <span class="p"><b>Livro físico de brinde</b>para os 40 primeiros, até 23:59</span>
+  <span class="p"><b>Dossiê IF</b>1 ano ou 2 anos de acesso</span>
   <a class="btn pri" href="#investimento" tabindex="-1">Ver a oferta</a>
 </div>
 
@@ -812,53 +771,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   })();
 </script>
 
-<!-- Visual: bônus do livro (contagem até 23:59 de 17/12/2026, horário de Brasília) e contador simulado de 29 de 40.
-     Para mudar o prazo ou o número, troque FIM e VENDIDOS. Depois do prazo, o bloco do bônus e o aviso da barra somem. -->
-<script>
-  (function () {
-    "use strict";
-    var FIM = new Date("2026-12-17T23:59:59-03:00").getTime(), TOTAL = 40, VENDIDOS = 29;
-    var bonus = document.getElementById("bonus"), rel = document.getElementById("bnRelogio");
-    var fixP = document.querySelector("#fix .p");
-    function dois(n) { return (n < 10 ? "0" : "") + n; }
-    function tick() {
-      var s = Math.floor((FIM - Date.now()) / 1000);
-      if (s <= 0) {
-        bonus.hidden = true;
-        if (fixP) fixP.innerHTML = "<b>Dossiê IF</b>1 ano ou 2 anos de acesso";
-        return false;
-      }
-      rel.textContent = dois(Math.floor(s / 3600)) + ":" + dois(Math.floor(s % 3600 / 60)) + ":" + dois(s % 60);
-      return true;
-    }
-    if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
-
-    var box = document.getElementById("bnLivros"), nEl = document.getElementById("bnN"), resta = document.getElementById("bnResta");
-    var h = ""; for (var i = 0; i < TOTAL; i++) h += "<i></i>";
-    box.innerHTML = h;
-    var livros = box.children;
-    function mostra(n) {
-      nEl.textContent = n;
-      resta.textContent = TOTAL - n === 1 ? "resta 1" : "restam " + (TOTAL - n);
-    }
-    function enche() {
-      var reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduz) { for (var k = 0; k < VENDIDOS; k++) livros[k].className = "on"; mostra(VENDIDOS); return; }
-      var n = 0; mostra(0);
-      (function passo() {
-        if (n >= VENDIDOS) return;
-        livros[n].className = "on novo"; n++; mostra(n);
-        setTimeout(passo, n > VENDIDOS - 4 ? 260 : 55);
-      })();
-    }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { io.disconnect(); enche(); }
-      }, { threshold: 0.4 });
-      io.observe(box);
-    } else { enche(); }
-  })();
-</script>
 
 
 <!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela config do CRM
