@@ -14,7 +14,7 @@
  * [data-dq-cookies-controle].
  *
  * Sessão de UTM (`dq_utm_session`, 1 dia, mesmo domínio): a visita que chega com UTM ou fbclid abre
- * a sessão e é registrada no CRM com a página específica (grupo/slug). As páginas seguintes da mesma
+ * a sessão e é registrada no CRM com a página específica (caminho completo). As páginas seguintes da mesma
  * sessão, no site ou no CRM, também são registradas, mesmo sem UTM na URL; o CRM só aceita essa
  * continuidade de sessão que já tem origem registrada. Visita sem origem de campanha não é
  * registrada, e nenhuma origem é fabricada.
@@ -78,12 +78,13 @@
     return true;
   }
 
-  // Página específica no formato grupo/slug (ex.: "lps/dossie"), a partir do caminho.
+  // Página específica: o caminho completo normalizado, sem domínio, parâmetros, barra final nem
+  // index.html (ex.: "lps/dossie", "aula/webinar/sala-de-espera"). Cada etapa tem a sua página.
   function pagina() {
     var partes = window.location.pathname.split("/").filter(function (p) {
       return p && p !== "index.html";
     });
-    return partes.length >= 2 ? partes[0] + "/" + partes[1] : partes[0] || null;
+    return partes.length ? partes.join("/") : "/"; // a página inicial é "/"
   }
 
   // ---- sessão de UTM ----
