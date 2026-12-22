@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- LP de VENDA (Path A): Missão IFF, pós-edital. Molde _TEMPLATE-VENDA, na versão da lps/ifg-dissertativa.
+     Fatos: Edital 52/2026 do IFF, conferido pelo operador; preço e garantia da base DQ IF (04). -->
+<head>
+<meta charset="UTF-8"><!-- NÃO REMOVER -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- NÃO REMOVER -->
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W5TCMGSW');</script>
+<title>Missão IFF · Preparação para a prova objetiva do IFF · Dissecando Questões</title>
+<meta name="description" content="Edital 52/2026 do Instituto Federal Fluminense: 40 vagas e prova objetiva em 14/03/2027. Cronograma alinhado ao edital, materiais, questões, simulados e revisão em 1 a 2 horas por dia.">
+<link rel="canonical" href="https://site.dissecandoquestoes.com/lps/missao-iff/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://site.dissecandoquestoes.com/lps/missao-iff/">
+<meta property="og:title" content="Missão IFF: 60 questões objetivas em 14/03/2027">
+<meta property="og:description" content="Cronograma 100% alinhado ao Edital 52/2026, com materiais, questões, simulados e revisão em 1 a 2 horas por dia.">
+<meta property="og:image" content="https://site.dissecandoquestoes.com/lps/missao-iff/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --if:#6b1524; --if-escuro:#3d0a14; --if-claro:#f7e9eb; --if-medio:#cf9aa3;
+    --acao:#f67828; --acao-hover:#f89a5e; --noite:#131f2c; --cinza:#edf2f5; --branco:#fff;
+    --texto:#131f2c; --texto-2:#38424f; --linha:rgba(19,31,44,.14); --linha-escuro:rgba(255,255,255,.2);
+    --f-titulo:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;
+    --f-corpo:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --f-mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:62px}
+  body{font-family:var(--f-corpo);color:var(--texto);background:var(--branco);line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block;height:auto}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:52px 0}
+  h1,h2,h3{font-family:var(--f-titulo);font-weight:700;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+  h2{font-size:clamp(29px,7.4vw,44px);max-width:20em}
+  h3{font-size:21px;line-height:1.2}
+  p{color:var(--texto-2);text-wrap:pretty}
+  .ap{font-size:18px;max-width:38em;margin-top:14px}
+  .tarja{background:var(--acao);color:var(--noite);padding:0 .18em;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .cinza{background:var(--cinza)} .tinta{background:var(--if-claro)}
+  a{color:var(--if)}
+  :focus-visible{outline:3px solid var(--if);outline-offset:3px;border-radius:4px}
+  .hero :focus-visible,.crono :focus-visible,.top :focus-visible,.fix :focus-visible,.q :focus-visible,footer :focus-visible{outline-color:#fff}
+
+  .cta{display:block;width:100%;max-width:420px;text-align:center;text-decoration:none;background:var(--acao);color:var(--noite);font-weight:700;font-size:18px;line-height:1.25;padding:17px 24px;border-radius:12px;transition:background .15s}
+  .cta:hover{background:var(--acao-hover)}
+
+  /* topo e barra fixa do celular */
+  .top{position:sticky;top:0;z-index:20;background:var(--noite)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+  .top .dq{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--f-titulo);font-weight:700;font-size:17px;line-height:1.1}
+  .top .dq img{height:32px;width:32px}
+  .top .cta{width:auto;padding:10px 16px;font-size:15px;border-radius:10px;white-space:nowrap}
+  .fix{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--noite);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;color:#fff;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .fix.on{transform:none;visibility:visible}
+  .fix span{font-size:13.5px;line-height:1.3}
+  .fix b{display:block;font-family:var(--f-titulo);font-size:16px}
+  .fix .cta{width:auto;flex:none;padding:12px 18px;font-size:15.5px}
+
+  /* capa */
+  .hero{background:var(--if-escuro);color:#fff;padding:0;position:relative}
+  .foto{position:relative;height:236px}
+  .foto>img{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+  .placa{position:absolute;left:20px;bottom:-34px;background:#fff;border-radius:12px;padding:14px 18px}
+  .placa img{width:220px;height:auto}
+  .hero-txt{padding:50px 20px 32px}
+  .hero .rot{font-family:var(--f-mono);font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.86)}
+  .hero .sigla{font-family:var(--f-titulo);font-weight:800;font-size:clamp(100px,34vw,190px);line-height:.86;letter-spacing:-.045em;margin:12px 0 10px -.04em;color:#fff}
+  .hero .nome{font-family:var(--f-titulo);font-weight:600;font-size:clamp(21px,5.9vw,30px);line-height:1.15;color:#fff}
+  h1{font-size:clamp(27px,7.2vw,38px);margin-top:18px}
+  .hero .ap{color:rgba(255,255,255,.88);font-size:17.5px;max-width:32em}
+  .hero .cta{margin-top:24px}
+  .selos{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:16px;font-size:15px;color:rgba(255,255,255,.88)}
+  .selos li{display:flex;align-items:center;gap:8px}
+  .selos li::before{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-2px)}
+  .ficha{background:var(--if);color:#fff}
+  .ficha dl{display:grid;grid-template-columns:1fr 1fr;max-width:1120px;margin:0 auto;padding:0 20px}
+  .ficha div{padding:16px 0 15px;border-top:1px solid var(--linha-escuro)}
+  .ficha div:nth-child(-n+2){border-top:0}
+  .ficha div:nth-child(even){padding-left:18px;border-left:1px solid var(--linha-escuro)}
+  .ficha dt{font-size:14px;color:rgba(255,255,255,.86)}
+  .ficha dd{font-family:var(--f-titulo);font-weight:700;font-size:25px;line-height:1.15}
+  .ficha dd small{display:block;font-family:var(--f-corpo);font-weight:400;font-size:14px;letter-spacing:0;color:rgba(255,255,255,.86);margin-top:3px}
+
+  /* edital em 1 minuto */
+  .edital{display:grid;gap:36px;margin-top:28px}
+  .edital h3{color:var(--if);margin-bottom:12px}
+  .datas{list-style:none}
+  .datas li{display:grid;grid-template-columns:20px 1fr;gap:0 14px;padding-bottom:17px;position:relative;line-height:1.35}
+  .datas li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--if);background:#fff;margin:6px 0 0 3px;position:relative;z-index:1}
+  .datas li:not(:last-child)::after{content:"";position:absolute;left:8px;top:14px;bottom:-8px;width:2px;background:var(--if-medio)}
+  .datas b{display:block;font-family:var(--f-titulo);font-size:19px}
+  .datas span{color:var(--texto-2);font-size:16px}
+  .datas .prova{margin-bottom:17px;padding:16px 16px 16px 0;background:var(--if);border-radius:12px;color:#fff}
+  .datas .prova::before{border-color:#fff;margin-top:9px}
+  .datas .prova::after{display:none}
+  .datas .prova b{font-size:27px;line-height:1.1}
+  .datas .prova span{color:rgba(255,255,255,.9)}
+  table{border-collapse:collapse;width:100%;font-size:16px}
+  th,td{text-align:left;padding:11px 0;border-top:1px solid var(--linha);vertical-align:top;line-height:1.4}
+  tr:last-child>*{border-bottom:1px solid var(--linha)}
+  th{font-weight:400;color:var(--texto-2)}
+  .dados th{width:36%;padding-right:14px}
+  .dados td{font-weight:600}
+  .sal{margin-top:28px}
+  .sal td{text-align:right;font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;white-space:nowrap}
+  .fonte{font-size:14px;margin-top:10px}
+
+  /* pontos */
+  .pontos{display:grid;gap:34px;margin-top:28px}
+  .barras{display:grid;gap:20px}
+  .b-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;line-height:1.25}
+  .b-top b{font-size:17.5px}
+  .b-top strong{font-family:var(--f-titulo);font-size:24px;white-space:nowrap;color:var(--if)}
+  .b-trilho{height:26px;margin:6px 0 5px;background:rgba(107,21,36,.1);border-radius:4px}
+  .b-trilho i{display:block;height:100%;background:var(--if);border-radius:4px}
+  .barras small{font-size:15px;color:var(--texto-2)}
+  .leitura{background:#fff;border-radius:16px;padding:24px 22px}
+  .leitura .g{font-family:var(--f-titulo);font-weight:800;font-size:76px;line-height:.9;color:var(--if);letter-spacing:-.04em}
+  .leitura p{margin-top:12px}
+  .leitura .g+p{margin-top:10px}
+  .leitura p:nth-child(n+3){padding-top:12px;border-top:1px solid var(--linha)}
+  .leitura p b{color:var(--texto)}
+
+  /* cronograma */
+  .crono{background:var(--if);color:#fff;padding:60px 0 64px}
+  .crono h2{font-size:clamp(34px,8.6vw,60px);max-width:15em}
+  .crono .ap{color:rgba(255,255,255,.9)}
+  .conta{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:0 14px;margin:28px 0 30px}
+  .conta div{line-height:1.3;font-size:15px;color:rgba(255,255,255,.9)}
+  .conta b{display:block;font-family:var(--f-titulo);font-weight:800;font-size:clamp(46px,12.6vw,84px);line-height:1;letter-spacing:-.035em;word-spacing:.09em;color:#fff;white-space:nowrap}
+  .conta .op{font-family:var(--f-titulo);font-weight:600;font-size:clamp(26px,7vw,48px);line-height:1;padding-top:.35em}
+  .conta .igual{display:none}
+  .conta .tot{grid-column:1/-1;border-top:1px solid var(--linha-escuro);margin-top:16px;padding-top:14px}
+  .painel{background:#fff;color:var(--texto);border-radius:18px;padding:22px 16px 20px}
+  .painel h3{color:var(--if);font-size:clamp(21px,5.4vw,26px)}
+  .painel>p{font-size:15.5px;margin-top:6px;max-width:44em}
+  .sem{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+  .etapas span{grid-column:span 4;font-family:var(--f-titulo);font-weight:700;font-size:16px;line-height:1.2;color:var(--if);border-top:3px solid var(--if);padding-top:6px;margin-right:3px}
+  .etapas small{display:block;font-family:var(--f-corpo);font-weight:400;font-size:13px;color:var(--texto-2);margin-top:2px}
+  .faixa{margin-top:11px}
+  .faixa.topo{margin:20px 0 4px}
+  .rotf{font-size:15px;font-weight:600;line-height:1.25;margin-bottom:4px}
+  .topo .rotf{display:none}
+  .c{height:26px;border-radius:4px;background:var(--if-claro)}
+  .c.cm{background:var(--if-medio)}
+  .c.cf{background:var(--if)}
+  .c.cs{background:#fff;border:2px solid var(--if);font-family:var(--f-mono);font-size:13px;line-height:1;font-weight:500;display:grid;place-items:center;color:var(--if)}
+  .c.cv{background:none;border:1px solid var(--linha)}
+  .c.agora{outline:2px solid var(--noite);outline-offset:1px}
+  .legenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--texto-2);margin-top:14px}
+  .legenda span{display:flex;align-items:center;gap:7px}
+  .legenda i{width:16px;height:16px;border-radius:3px;background:var(--if-claro)}
+  .legenda i.m{background:var(--if-medio)}.legenda i.f{background:var(--if)}.legenda i.s{background:#fff;border:2px solid var(--if)}
+  .chegada{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;background:var(--acao);color:var(--noite);border-radius:10px;padding:12px 16px;font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2}
+  .chegada span{font-family:var(--f-corpo);font-weight:600;font-size:15px;text-align:right}
+  .duplo{display:grid;gap:16px;margin-top:16px}
+  .dia{list-style:none;margin-top:16px;counter-reset:d}
+  .dia li{display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:14px 0;border-top:1px solid var(--linha);counter-increment:d}
+  .dia li::before{content:counter(d);width:32px;height:32px;border-radius:8px;background:var(--if);color:#fff;font-family:var(--f-titulo);font-weight:700;display:grid;place-items:center}
+  .dia b{font-family:var(--f-titulo);font-size:19px;display:block;line-height:1.3}
+  .dia p{font-size:16px}
+  .semana{list-style:none;margin-top:16px;display:grid;gap:5px}
+  .semana li{display:grid;grid-template-columns:42px 1fr 40px;align-items:center;gap:10px;font-size:15.5px;background:var(--if-claro);border-radius:8px;padding:8px 12px;line-height:1.3}
+  .semana .d{font-family:var(--f-mono);font-size:13px}
+  .semana .h{font-family:var(--f-titulo);font-weight:700;text-align:right}
+  .semana .e{background:var(--if);color:#fff}
+  .semana .l{background:none;box-shadow:inset 0 0 0 1px var(--linha);color:var(--texto-2)}
+  .telas{display:grid;gap:28px;margin-top:36px;align-items:center}
+  .telas .par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tela{background:var(--noite);border-radius:20px;padding:6px;overflow:hidden}
+  .tela img{width:100%;border-radius:15px}
+  .telas h3{font-size:clamp(24px,6vw,34px)}
+  .telas p{color:rgba(255,255,255,.9);margin-top:10px}
+  .telas .cta{margin:22px 0 16px}
+
+  /* o que você recebe */
+  .pil{display:grid;gap:16px;margin-top:28px}
+  .p{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+  .p-t{padding:24px 22px}
+  .p h3{font-size:25px;color:var(--if)}
+  .p ul{list-style:none;margin-top:12px;display:grid;gap:9px}
+  .p li,.tic li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:16.5px;line-height:1.4}
+  .p li{color:var(--texto-2)}
+  .p li b{color:var(--texto)}
+  .tic li::before,.p li::before{content:"";width:12px;height:7px;border:solid var(--if);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg);margin-top:6px}
+  .p>img{width:100%;aspect-ratio:16/9.4;object-fit:cover}
+  .p.q{background:var(--if-escuro)}
+  .q h3,.q li b{color:#fff}.q li{color:rgba(255,255,255,.88)}.q li::before{border-color:#fff}
+  .q-telas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 22px 24px}
+  .q-telas figure{flex:0 0 232px;scroll-snap-align:center}
+  .q-telas figcaption{font-size:15px;margin-bottom:8px;color:#fff;line-height:1.35}
+  .cal{background:var(--if-claro);padding:20px 20px 0;aspect-ratio:16/9.4;overflow:hidden}
+  .cal .tela{max-width:300px;margin:0 auto}
+  .prova-s{margin-top:44px}
+  .prova-s h3{font-size:clamp(24px,6vw,32px)}
+  .deps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:18px -20px 0;padding:0 20px 8px}
+  .deps figure{flex:0 0 278px;scroll-snap-align:center;background:#fff;border-radius:14px;overflow:hidden}
+  .deps img{width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:top}
+  .deps figcaption{padding:12px 16px 14px;font-size:15px;color:var(--texto-2);line-height:1.4}
+  .deps b{display:block;color:var(--texto);font-size:16.5px}
+
+  /* áreas */
+  .areas{list-style:none;margin-top:26px}
+  .areas li{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--linha);break-inside:avoid;line-height:1.3}
+  .areas b{font-size:17px;font-weight:600}
+  .areas .v{font-family:var(--f-titulo);font-weight:700;color:var(--if);font-size:20px;white-space:nowrap}
+  .areas .v small{font-family:var(--f-corpo);font-weight:400;font-size:14px;color:var(--texto-2)}
+  .areas .dd{font-size:14.5px;color:var(--texto-2);grid-column:1/-1}
+  .uma h3{color:var(--if);margin-top:30px}
+  .uma ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:14px}
+  .uma li{padding:10px 0;border-top:1px solid var(--linha);font-weight:600;font-size:16px;line-height:1.3}
+
+  /* investimento */
+  .tic{list-style:none;margin-top:16px;display:grid;gap:10px}
+
+  /* perguntas */
+  details{border-top:1px solid var(--linha)}
+  details:last-of-type{border-bottom:1px solid var(--linha)}
+  summary{cursor:pointer;list-style:none;padding:17px 0;font-family:var(--f-titulo);font-weight:700;font-size:19px;line-height:1.3;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--f-mono);font-size:22px;line-height:1.1;color:var(--if)}
+  details[open] summary::after{content:"\2212"}
+  details p{padding:0 32px 18px 0;max-width:44em}
+  .faq{display:grid;gap:22px}
+
+  footer{padding:28px 0 calc(28px + 76px);background:var(--noite);color:rgba(255,255,255,.78);font-size:14px}
+  footer p{color:inherit}
+  footer a{color:#fff}
+  footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+
+  @media(max-width:359px){.top .dq{font-size:15px}.conta .op{display:none}.conta{gap:0 20px}}
+  @media(min-width:900px){
+    section{padding:80px 0}
+    .fix{display:none}
+    footer{padding-bottom:32px}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(560px,calc(100vh - 62px - 104px),740px)}
+    .foto{order:2;height:auto}
+    .foto>img{position:absolute;inset:0}
+    .foto::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:56px;background:linear-gradient(90deg,var(--if-escuro),rgba(61,10,20,0))}
+    .placa{z-index:2;left:auto;right:32px;bottom:32px;padding:20px 26px;border-radius:14px}
+    .placa img{width:300px}
+    .hero-txt{padding:36px 40px 36px max(20px,calc((100vw - 1120px)/2 + 20px));display:flex;flex-direction:column;justify-content:center}
+    .hero .sigla{font-size:clamp(140px,14.5vw,190px)}
+    h1{font-size:clamp(29px,2.6vw,36px);margin-top:22px}
+    .ficha dl{grid-template-columns:repeat(4,auto);justify-content:space-between}
+    .ficha div,.ficha div:nth-child(even){padding:18px 0 18px 22px;border-top:0;border-left:1px solid var(--linha-escuro)}
+    .ficha div:first-child{border-left:0;padding-left:0}
+    .ficha dd{font-size:29px}
+    .edital{grid-template-columns:5fr 6fr;gap:72px;margin-top:40px}
+    .pontos{grid-template-columns:7fr 4fr;gap:56px;align-items:start;margin-top:36px}
+    .leitura{padding:30px 28px}
+    .b-trilho{height:32px}
+    .crono{padding:96px 0}
+    .conta{grid-template-columns:repeat(5,auto);gap:0 26px;margin:36px 0 40px}
+    .conta .igual{display:block}
+    .conta .tot{grid-column:auto;border:0;margin:0;padding:0}
+    .painel{padding:32px 34px 30px}
+    .etapas small{font-size:14.5px}
+    .etapas span{font-size:19px;margin-right:0}
+    .sem{gap:5px}
+    .faixa,.faixa.topo{display:grid;grid-template-columns:210px 1fr;align-items:center;gap:0 18px;margin-top:7px}
+    .faixa.topo{margin:26px 0 12px}
+    .rotf,.topo .rotf{display:block;margin:0}
+    .c{height:34px}
+    .c.cs{font-size:15px}
+    .legenda,.chegada{margin-left:228px}
+    .duplo{grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+    .telas{grid-template-columns:6fr 5fr;gap:60px;margin-top:60px}
+    .telas .par{gap:20px}
+    .pil{grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+    .p.q{grid-column:1/-1;display:grid;grid-template-columns:4fr 7fr;align-items:center}
+    .q .p-t{padding:36px 10px 36px 36px}
+    .q-telas{overflow:hidden;padding:36px 36px 0 24px;gap:20px;align-self:end}
+    .q-telas figure{flex:1 1 0;min-width:0}
+    .q-telas .tela{height:400px;border-radius:20px 20px 0 0;padding-bottom:0}
+    .deps{margin-inline:0;padding-inline:0;overflow:visible;gap:20px}
+    .deps figure{flex:1 1 0}
+    .area-g{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:36px}
+    .areas,.uma h3{margin-top:0}
+    .uma li{font-size:17px;padding:12px 0}
+    .faq{grid-template-columns:4fr 7fr;gap:60px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+  /* ── professor na primeira dobra ── */
+  .prof{position:absolute;z-index:1;inset:0;overflow:hidden}
+  .placa{z-index:2}
+  .prof img{position:absolute;right:-12%;bottom:0;height:82%;width:auto;max-width:none}
+
+  /* ── botão Recalcular, como na plataforma ── */
+  .recalc{background:#edf2f5;color:#131f2c;border-radius:20px;padding:20px;width:100%;max-width:480px;margin-inline:auto;text-align:left}
+  .telas .recalc p,.dia .recalc p{color:#38424f;margin:0;font-size:15.5px;line-height:1.45}
+  .telas .recalc .rc-t,.dia .recalc .rc-t{font-family:var(--f-titulo);font-weight:700;font-size:24px;line-height:1.15;color:#131f2c;margin-bottom:6px}
+  .recalc .rc-l{background:#fff;border:1px solid rgba(19,31,44,.12);border-radius:16px;padding:18px;margin-top:16px}
+  .telas .recalc .rc-n,.dia .recalc .rc-n{color:#131f2c;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:4px}
+  .recalc .rc-n span{font-size:13.5px;font-weight:600;border-radius:999px;padding:4px 10px;background:#fde6d3;color:#7a3a08;white-space:nowrap}
+  .recalc.ok .rc-n span{background:#dcefe3;color:#1c5a35}
+  .recalc button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;min-height:58px;border:0;border-radius:12px;background:#ff751f;color:#131f2c;font:700 20px/1.2 var(--f-corpo);cursor:pointer}
+  @media(hover:hover){.recalc button:hover{background:#f89a5e}}
+  .recalc button[disabled]{background:#e3ebf0;cursor:default}
+  .recalc button[disabled] svg{animation:rc-gira .7s linear infinite}
+  @keyframes rc-gira{to{transform:rotate(360deg)}}
+  .rcs{list-style:none;margin:14px 0 0;padding:4px 12px;background:#fff;border:1px solid rgba(19,31,44,.12);border-radius:16px;scroll-margin-bottom:110px}
+  .rcs li{display:grid;grid-template-columns:42px 1fr 48px;align-items:center;gap:6px;min-height:46px;margin:0;padding:0;border-top:1px solid rgba(19,31,44,.1);font-size:14.5px;line-height:1.2;color:#131f2c}
+  .rcs li:first-child{border-top:0}
+  .rcs .dd{font-weight:700}
+  .rcs .hj .dd{color:#0c3d64}
+  .rcs .hj .dd::after{content:"hoje";display:block;font-size:12px;font-weight:600}
+  .rcs .hh{text-align:right;color:#566371;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rcs .tt{display:flex;gap:6px;min-width:0}
+  .rcs .tt i{position:relative;font-style:normal;font-weight:600;font-size:13.5px;line-height:1;padding:8px 9px;border-radius:8px;background:#e3ebf0;color:#131f2c;white-space:nowrap;transition:background .3s,color .3s}
+  .rcs .tt i.f{background:#dcefe3;color:#1c5a35}
+  .rcs .tt i.x{background:#fde6d3;color:#7a3a08}
+  .rcs .tt i.n{background:#0c3d64;color:#fff}
+  .rcs .tt:empty::after{content:attr(data-v);color:#566371;font-size:14px}
+  .telas .recalc .rc-x,.dia .recalc .rc-x{font-size:14px;color:#566371;margin-top:12px}
+  .recalc [data-rc]{min-height:2.9em}
+  .recalc button svg{width:22px;height:22px;flex:none}
+
+  /* ── ofertas ── */
+  .ofertas{display:grid;gap:18px;margin-top:28px}
+  .of{display:flex;flex-direction:column;background:#fff;color:var(--texto);border-radius:20px;overflow:hidden;border:2px solid var(--linha)}
+  .of.pri{border-color:var(--if)}
+  .of>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .of-c{display:flex;flex-direction:column;flex:1;padding:24px 20px}
+  .of h3{font-size:30px;color:var(--if);margin-bottom:4px}
+  .of .sub{font-size:16.5px;color:var(--texto-2)}
+  .of ul{list-style:none;display:grid;gap:10px;margin:16px 0 22px;padding:16px 0 0;border-top:1px solid var(--linha)}
+  .of li{display:flex;gap:10px;font-size:16px;line-height:1.4}
+  .of li::before{content:"";flex:0 0 8px;height:8px;margin-top:7px;border-radius:2px;background:var(--acao)}
+  .of .val{margin-top:auto;font-size:16px;color:var(--texto-2)}
+  .of .val b{display:block;font-family:var(--f-titulo);font-weight:800;font-size:clamp(44px,12vw,58px);line-height:1.05;letter-spacing:-.03em;color:var(--if);white-space:nowrap}
+  .of .cta{margin-top:18px;width:100%;max-width:none}
+  .gar7{margin-top:18px;font-size:16.5px;color:var(--texto-2)}
+  .foto{height:350px}
+  .foto>img{object-position:84% 50%}
+  .placa{bottom:-40px;padding:12px 16px}
+  .placa img{width:172px}
+  @media(min-width:900px){
+    .prof img{height:75%}
+    .ofertas{grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+    .of-c{padding:30px}
+    .gar7{text-align:center}
+    .placa{right:auto;left:32px;bottom:28px;padding:20px 26px}
+    .placa img{width:250px}
+    .foto{height:auto}
+    .foto>img{object-position:92% 50%}
+  }
+
+  /* ── tudo incluso ── */
+  .tudo{background:var(--noite);color:var(--cinza)}
+  .tudo h2{color:#fff;max-width:17em}
+  .tudo h2 em{font-style:normal;background:var(--acao);color:var(--noite);padding:0 .16em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .tudo .td-p{margin-top:14px;font-size:18px;line-height:1.5;color:rgba(237,242,245,.88);max-width:38em}
+  .td-g{display:grid;gap:16px;margin-top:26px}
+  .td-c{border-radius:20px;padding:24px 20px;border:1px solid rgba(237,242,245,.22)}
+  .td-c h3{font-size:22px;margin-bottom:14px;color:#fff}
+  .td-c ul{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+  .td-c li{display:flex;gap:12px;font-size:17px;line-height:1.4;margin:0;padding:0}
+  .td-c svg{flex:0 0 20px;height:20px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .td-n li{color:rgba(237,242,245,.74)} .td-n li span{text-decoration:line-through;text-decoration-color:rgba(237,242,245,.45)}
+  .td-s{background:#fff;color:var(--texto);border-color:#fff} .td-s h3{color:var(--if)} .td-s svg{color:var(--if)} .td-s li{font-weight:600}
+  .tudo .td-f{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,6.6vw,38px);line-height:1.15;color:#fff;margin-top:30px;max-width:none;text-wrap:balance}
+  @media(min-width:900px){.td-g{grid-template-columns:5fr 7fr;gap:22px;margin-top:34px}.td-c{padding:32px 30px}.tudo .td-f{text-align:center;margin-top:40px}}
+</style>
+  <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->
+  <script src="/assets/js/dq-cookies.js"></script>
+</head>
+<body>
+
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<header class="top"><div class="wrap">
+  <span class="dq"><img src="img/simbolo-dq.svg" alt="" width="32" height="32">Dissecando Questões</span>
+  <a class="cta" href="#investimento">Quero a Missão</a>
+</div></header>
+
+<main>
+
+<!-- ═════════ CAPA ═════════ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="foto">
+      <img src="img/fachada.webp" alt="Fachada do campus Campos Centro do Instituto Federal Fluminense, com a placa do Instituto" width="1920" height="1015" fetchpriority="high">
+      <div class="prof"><img src="img/manoel-prof.webp" alt="Prof. Manoel Machado" width="1021" height="925"></div>
+      <div class="placa"><img src="img/marca.webp" alt="Marca do Instituto Federal Fluminense" width="1178" height="315"></div>
+    </div>
+    <div class="hero-txt">
+      <p class="rot">Missão IFF · Pós-edital · Edital 52/2026</p>
+      <p class="sigla" aria-hidden="true">IFF</p>
+      <p class="nome">Instituto Federal Fluminense</p>
+      <h1>Chegue competitivo às 60 questões com <span class="tarja">1 a 2 horas por dia</span></h1>
+      <p class="ap">A prova é só objetiva. A Missão distribui os dias que faltam pelo peso de cada bloco do edital, até 14/03/2027.</p>
+      <a class="cta" href="#investimento">Quero a Missão IFF</a>
+      <ul class="selos">
+        <li>Acesso liberado na hora</li>
+        <li>7 dias de garantia incondicional</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ficha"><dl>
+    <div><dt>Vagas</dt><dd>40 <small>em 22 áreas</small></dd></div>
+    <div><dt>Prova</dt><dd>60 questões <small>só objetiva, 4 horas</small></dd></div>
+    <div><dt>Data</dt><dd>14/03/2027 <small>à tarde</small></dd></div>
+    <div><dt>Faltam</dt><dd><span data-dias>82</span> dias <small>até a prova</small></dd></div>
+  </dl></div>
+</section>
+
+<!-- ═════════ 1 · O EDITAL EM 1 MINUTO ═════════ -->
+<section id="edital">
+  <div class="wrap">
+    <h2>O edital do IFF em 1 minuto</h2>
+    <div class="edital">
+      <div>
+        <h3>As datas</h3>
+        <ol class="datas">
+          <li><div><b>15/12/2026 a 18/01/2027</b><span>Inscrições no site do Instituto AOCP. Taxa de R$ 170, com pagamento até 19/01/2027.</span></div></li>
+          <li class="prova"><div><b>14/03/2027</b><span>Prova objetiva, à tarde</span></div></li>
+          <li><div><b>15/03/2027</b><span>Gabarito preliminar</span></div></li>
+          <li><div><b>07/04/2027</b><span>Resultado da objetiva</span></div></li>
+          <li><div><b>13 a 16/04/2027</b><span>Prova didática: aula de 50 minutos, com tema sorteado entre os tópicos específicos do edital</span></div></li>
+          <li><div><b>18/06/2027</b><span>Resultado final</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3>A vaga</h3>
+        <table class="dados">
+          <tr><th scope="row">Cargo</th><td>Professor EBTT, 40 horas com Dedicação Exclusiva</td></tr>
+          <tr><th scope="row">Banca</th><td>Instituto AOCP</td></tr>
+          <tr><th scope="row">Local da prova</th><td>Campos dos Goytacazes/RJ, podendo incluir municípios da região</td></tr>
+          <tr><th scope="row">Mínimo na objetiva</th><td>25 dos 50 pontos</td></tr>
+          <tr><th scope="row">Etapas</th><td>Objetiva (50 pontos), didática (30, mínimo 15) e títulos (20, só classificam). Total: 100</td></tr>
+        </table>
+        <div class="sal">
+          <h3>Remuneração inicial, pela sua titulação</h3>
+          <table>
+            <tr><th scope="row">Doutorado</th><td>R$ 13.753,96</td></tr>
+            <tr><th scope="row">Mestrado</th><td>R$ 9.595,78</td></tr>
+            <tr><th scope="row">Especialização</th><td>R$ 7.676,63</td></tr>
+            <tr><th scope="row">Graduação</th><td>R$ 6.397,19</td></tr>
+          </table>
+        </div>
+        <p class="fonte">Fonte: Edital 52/2026, de 10/12/2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 2 · COMO A PROVA SOMA PONTOS ═════════ -->
+<section class="tinta" id="pontos">
+  <div class="wrap">
+    <h2>Metade das questões vale 60% dos pontos</h2>
+    <p class="ap">São 60 questões de 5 alternativas e 50 pontos. Os blocos não valem a mesma coisa, então o seu tempo também não pode ser dividido por igual.</p>
+    <div class="pontos">
+      <div class="barras" role="list" aria-label="Pontos de cada bloco da prova objetiva">
+        <div role="listitem"><div class="b-top"><b>Conhecimentos Específicos</b><strong>30 pontos</strong></div><div class="b-trilho"><i style="width:100%"></i></div><small>30 questões, 1 ponto cada</small></div>
+        <div role="listitem"><div class="b-top"><b>Conhecimentos Pedagógicos</b><strong>10 pontos</strong></div><div class="b-trilho"><i style="width:33.33%"></i></div><small>10 questões, 1 ponto cada</small></div>
+        <div role="listitem"><div class="b-top"><b>Língua Portuguesa</b><strong>5 pontos</strong></div><div class="b-trilho"><i style="width:16.67%"></i></div><small>10 questões, 0,5 ponto cada</small></div>
+        <div role="listitem"><div class="b-top"><b>Legislação</b><strong>5 pontos</strong></div><div class="b-trilho"><i style="width:16.67%"></i></div><small>10 questões, 0,5 ponto cada</small></div>
+      </div>
+      <div class="leitura">
+        <p class="g">80%</p>
+        <p><b>Específicos e pedagógicos somam 40 dos 50 pontos.</b> É por eles que o plano começa.</p>
+        <p>Uma questão de pedagógicos vale o mesmo que duas de Português ou de Legislação.</p>
+        <p>O tema da didática sai dos tópicos específicos: o que você estuda agora volta na próxima fase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 3 · O CRONOGRAMA (seção principal) ═════════ -->
+<section class="crono" id="cronograma">
+  <div class="wrap">
+    <h2>Um cronograma 100% alinhado ao edital, de hoje até a prova</h2>
+    <p class="ap">Cada dia já chega pronto: o que ler, quais questões resolver e o que revisar. Tudo do programa do IFF, no tempo de quem dá aula.</p>
+
+    <div class="conta">
+      <div><b data-dias>82</b>dias até a prova</div>
+      <span class="op">×</span>
+      <div><b>1 a 2 h</b>por dia</div>
+      <span class="op igual">=</span>
+      <div class="tot"><b data-horas>82 a 164 h</b>de estudo, na ordem do que mais pontua</div>
+    </div>
+
+    <div class="painel">
+      <h3>As 12 semanas até 14/03</h3>
+      <p>Exemplo de percurso a partir de 22/12/2026. Quem começa depois recebe o plano feito para os dias que faltam.</p>
+      <div class="faixa topo"><div class="rotf"></div>
+        <div class="sem etapas">
+          <span>Base<small>22/12 a 18/01<br>o que mais pesa primeiro</small></span>
+          <span>Avanço<small>19/01 a 15/02<br>os tópicos se completam</small></span>
+          <span>Prova<small>16/02 a 13/03<br>simulados e revisão</small></span>
+        </div>
+      </div>
+      <div id="faixas" role="img" aria-label="Doze semanas: Específicos com foco em quase todas, Pedagógicos alternando foco e estudo em paralelo, Português e Legislação distribuídos ao longo do período, Revisão Tática crescente e quatro simulados a partir da sexta semana, até a prova de 14 de março de 2027">
+        <div class="faixa"><div class="rotf">Específicos da sua área</div><div class="sem" data-f="ffffffffffmm"></div></div>
+        <div class="faixa"><div class="rotf">Pedagógicos</div><div class="sem" data-f="mfmfmfmfmmmm"></div></div>
+        <div class="faixa"><div class="rotf">Língua Portuguesa</div><div class="sem" data-f="pmpmpmpmpmpp"></div></div>
+        <div class="faixa"><div class="rotf">Legislação</div><div class="sem" data-f="mpmpmpmpmpmp"></div></div>
+        <div class="faixa"><div class="rotf">Revisão Tática</div><div class="sem" data-f="ppppmmmmmfff"></div></div>
+        <div class="faixa"><div class="rotf">Simulados</div><div class="sem" data-f="vvvvvsvsvssv"></div></div>
+      </div>
+      <div class="legenda"><span><i class="f"></i>foco da semana</span><span><i class="m"></i>em paralelo</span><span><i></i>manutenção</span><span><i class="s"></i>simulado</span></div>
+      <div class="chegada">14/03/2027<span>Prova do IFF: 60 questões, 4 horas</span></div>
+    </div>
+
+    <div class="duplo">
+      <div class="painel">
+        <h3>Um dia de estudo</h3>
+        <p>1 a 2 horas, em três passos sobre o mesmo tópico do edital.</p>
+        <ol class="dia">
+          <li><div><b>Material</b><p>Você lê o PDF do tópico, com a teoria recortada para o que a prova pede.</p></div></li>
+          <li><div><b>Questões</b><p>Resolve as questões daquele tópico e estuda o comentário de cada uma.</p></div></li>
+          <li><div><b>Revisão</b><p>Passa os flashcards que voltaram para hoje, antes de esquecer.</p></div></li>
+        </ol>
+      </div>
+      <div class="painel">
+        <h3>Exemplo de semana</h3>
+        <p>Com o peso dos blocos e folga no domingo.</p>
+        <ul class="semana">
+          <li class="e"><span class="d">Seg</span>Específicos<span class="h">1 h</span></li>
+          <li><span class="d">Ter</span>Pedagógicos<span class="h">1 h</span></li>
+          <li class="e"><span class="d">Qua</span>Específicos<span class="h">2 h</span></li>
+          <li><span class="d">Qui</span>Português e Legislação<span class="h">1 h</span></li>
+          <li class="e"><span class="d">Sex</span>Específicos<span class="h">1 h</span></li>
+          <li><span class="d">Sáb</span>Questões e Revisão Tática<span class="h">2 h</span></li>
+          <li class="l"><span class="d">Dom</span>Livre<span class="h"></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="telas">
+      <div>
+        <div class="recalc" id="recalc">
+          <p class="rc-t">Ajustar o cronograma</p>
+          <p>Vale para as tarefas que faltam, a partir de hoje. O que você já fez não muda.</p>
+          <div class="rc-l">
+            <p class="rc-n">Atualizar tarefas <span>Pendente</span></p>
+            <p aria-live="polite" data-rc>Reorganiza o que falta a partir de hoje.</p>
+            <button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span>Recalcular</span></button>
+          </div>
+          <ul class="rcs" aria-label="Exemplo de cronograma da semana">
+            <li><span class="dd">Seg</span><span class="tt"><i class="f">Ler</i><i class="f">Resolver</i></span><span class="hh">feito</span></li>
+            <li><span class="dd">Ter</span><span class="tt" data-v="reorganizado"><i class="x" data-p="4">Ler</i><i class="x" data-p="5">Resolver</i></span><span class="hh" data-a="2 h" data-d="">2 h</span></li>
+            <li><span class="dd">Qua</span><span class="tt" data-v="reorganizado"><i class="x" data-p="7">Ler</i><i class="x" data-p="6">Revisar</i></span><span class="hh" data-a="1 h 30" data-d="">1 h 30</span></li>
+            <li class="hj"><span class="dd">Qui</span><span class="tt"><i>Resolver</i></span><span class="hh" data-a="1 h" data-d="2 h">1 h</span></li>
+            <li><span class="dd">Sex</span><span class="tt"><i>Ler</i></span><span class="hh" data-a="1 h" data-d="2 h">1 h</span></li>
+            <li><span class="dd">Sáb</span><span class="tt"><i>Simulado</i></span><span class="hh" data-a="1 h 30" data-d="2 h">1 h 30</span></li>
+            <li><span class="dd">Dom</span><span class="tt" data-v="livre"></span><span class="hh" data-a="" data-d="1 h"></span></li>
+          </ul>
+          <p class="rc-x">Semana de exemplo, com duas tarefas atrasadas na terça e duas na quarta.</p>
+        </div>
+      </div>
+      <div>
+        <h3>A semana apertou? Recalcule com um clique</h3>
+        <p>Conselho de classe, prova para corrigir, filho doente. Você toca em recalcular e o Cronograma Inteligente redistribui o que falta nos dias que restam, sem perder a data da prova.</p>
+        <a class="cta" href="#investimento">Quero o meu cronograma</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 4 · O QUE VOCÊ RECEBE ═════════ -->
+<section class="cinza" id="recebe">
+  <div class="wrap">
+    <h2>O que você recebe na Missão IFF</h2>
+    <div class="pil">
+      <article class="p q">
+        <div class="p-t">
+          <h3>Questões Ultrasselecionadas</h3>
+          <ul>
+            <li><span><b>Questões dissecadas</b> e direcionadas ao edital, com gabarito comentado</span></li>
+            <li><span><b>Revisão Tática com Flashcards</b>, para não perder o que já estudou</span></li>
+            <li><span><b>Simulados direcionados</b> no formato da prova: 60 questões, 4 horas</span></li>
+          </ul>
+        </div>
+        <div class="q-telas" tabindex="0" role="group" aria-label="Telas da plataforma">
+          <figure><figcaption>Questão dissecada</figcaption><div class="tela"><img src="img/36-questao-dissecada-resposta.webp" alt="Questão respondida, com o gabarito comentado logo abaixo" width="1125" height="2436" loading="lazy"></div></figure>
+          <figure><figcaption>Revisão Tática</figcaption><div class="tela"><img src="img/15-revisao-cartao.webp" alt="Cartão da Revisão Tática com uma pergunta de certo ou errado" width="1125" height="2436" loading="lazy"></div></figure>
+          <figure><figcaption>Resultado do simulado</figcaption><div class="tela"><img src="img/s08-resultado.webp" alt="Resultado de um simulado, com acerto por disciplina" width="1125" height="2436" loading="lazy"></div></figure>
+        </div>
+      </article>
+      <article class="p">
+        <img src="img/materiais.webp" alt="Páginas dos Materiais Dissecados em PDF, com trechos marcados e figuras" width="1400" height="823" loading="lazy">
+        <div class="p-t">
+          <h3>Materiais Dissecados</h3>
+          <ul>
+            <li><span><b>PDF por tópico do edital</b></span></li>
+            <li><span>22 tópicos de Língua Portuguesa, 17 de Pedagógicos e 15 de Legislação</span></li>
+            <li><span>Os específicos da sua área</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="p">
+        <div class="cal"><div class="tela"><img src="img/painel.webp" alt="Painel com a tarefa de agora e o resto do dia" width="1125" height="1386" loading="lazy"></div></div>
+        <div class="p-t">
+          <h3>Planejamento Tático</h3>
+          <ul>
+            <li><span><b>Cronograma Inteligente</b> alinhado ao edital, até 14/03/2027</span></li>
+            <li><span>1 a 2 horas por dia, recalculado com um clique</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="p">
+        <img src="img/mentoria-ao-vivo.webp" alt="Prof. Manoel Machado em encontro ao vivo com alunos" width="1400" height="823" loading="lazy">
+        <div class="p-t">
+          <h3>Acompanhamento</h3>
+          <ul>
+            <li><span><b>2 aulas ao vivo</b> com o Mentor</span></li>
+            <li><span>Acesso liberado na hora, até a prova</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <p class="fonte">Telas da plataforma, com um plano de outro IF.</p>
+    <div class="prova-s" id="aprovados">
+      <h3>+500 aprovados pelo Dissecando Questões</h3>
+      <div class="deps" tabindex="0" role="group" aria-label="Mensagens de alunos aprovados">
+        <figure><img src="https://kqvwmmiguoqfuseabmtt.supabase.co/storage/v1/object/public/depoimentos/depoimento-print-2.jpg?v=2" alt="Mensagem de Fabrício, aprovado no concurso para docente do IFAP" width="800" height="1777" loading="lazy" style="object-position:50% 22%"><figcaption><b>Fabrício, IFAP</b>Aprovado para docente</figcaption></figure>
+        <figure><img src="https://kqvwmmiguoqfuseabmtt.supabase.co/storage/v1/object/public/depoimentos/depoimento-print-1.jpg" alt="Mensagem de Nádia: de 30 questões específicas, acertou 28" width="1080" height="1307" loading="lazy"><figcaption><b>Nádia, IFRN</b>28 acertos em 30 específicas</figcaption></figure>
+        <figure><img src="https://kqvwmmiguoqfuseabmtt.supabase.co/storage/v1/object/public/depoimentos/depoimento-print-8.jpg?v=2" alt="Mensagem de Ligiane com o resultado final: 3º lugar na ampla concorrência" width="800" height="1733" loading="lazy" style="object-position:50% 33%"><figcaption><b>Ligiane, IFPB</b>3º lugar na ampla concorrência</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ TUDO INCLUSO ═════════ -->
+<section class="tudo" id="tudo-incluso">
+  <div class="wrap">
+    <h2>Tudo o que você precisa para buscar a aprovação <em>já está incluso</em></h2>
+    <p class="td-p">Você não precisa comprar mais nada em paralelo. Para quem tem pouco tempo, tudo chega filtrado pelo edital e organizado por dia.</p>
+    <div class="td-g">
+      <div class="td-c td-n">
+        <h3>Pode riscar da lista</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Comprar apostila, videoaula ou outro curso</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Procurar questões em vários sites</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Separar o que cai do que não cai</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Montar e refazer o cronograma</span></li>
+        </ul>
+      </div>
+      <div class="td-c td-s">
+        <h3>Já está na sua Missão</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 7"/></svg><span>Material em PDF por tópico do edital</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 7"/></svg><span>Questões comentadas, direcionadas ao edital</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 7"/></svg><span>Simulados no formato da prova: 60 questões, 4 horas</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 7"/></svg><span>Revisões para não esquecer o que já estudou</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 7"/></svg><span>Cronograma de 1 a 2 horas por dia, até a prova</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 7"/></svg><span>2 aulas ao vivo com o Mentor</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="td-f">Abra a tarefa do dia, sente e estude.</p>
+  </div>
+</section>
+
+<!-- ═════════ 5 · ÁREAS E VAGAS ═════════ -->
+<section id="areas">
+  <div class="wrap">
+    <h2>As 22 áreas e quantos vão para a didática</h2>
+    <p class="ap">São 40 vagas. O número de convocados para a didática vale por área e por lista de concorrência.</p>
+    <div class="area-g">
+    <ul class="areas">
+      <li><b>Matemática</b><span class="v">7 <small>vagas</small></span><span class="dd">18 vão para a didática</span></li>
+      <li><b>Letras Inglês/Português</b><span class="v">4 <small>vagas</small></span><span class="dd">12 vão para a didática</span></li>
+      <li><b>Engenharia Mecânica</b><span class="v">3 <small>vagas</small></span><span class="dd">12 vão para a didática</span></li>
+      <li><b>Geografia</b><span class="v">3 <small>vagas</small></span><span class="dd">8 vão para a didática</span></li>
+      <li><b>Sociologia</b><span class="v">3 <small>vagas</small></span><span class="dd">12 vão para a didática</span></li>
+      <li><b>Administração</b><span class="v">2 <small>vagas</small></span><span class="dd">8 vão para a didática</span></li>
+      <li><b>Engenharia da Computação</b><span class="v">2 <small>vagas</small></span><span class="dd">8 vão para a didática</span></li>
+      <li><b>Física</b><span class="v">2 <small>vagas</small></span><span class="dd">8 vão para a didática</span></li>
+    </ul>
+    <div class="uma">
+      <h3>14 áreas com 1 vaga cada</h3>
+      <p>Em cada uma, 8 vão para a didática.</p>
+      <ul>
+        <li>Artes-Música</li>
+        <li>Artes-Teatro</li>
+        <li>Artes Visuais</li>
+        <li>Biologia</li>
+        <li>Construção Civil</li>
+        <li>Educação</li>
+        <li>Educação Física</li>
+        <li>Eletrônica</li>
+        <li>Eletrotécnica</li>
+        <li>Engenharia de Produção</li>
+        <li>História</li>
+        <li>Informática</li>
+        <li>Jogos Digitais</li>
+        <li>Química</li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 6 · INVESTIMENTO ═════════ -->
+<section class="tinta" id="investimento">
+  <div class="wrap">
+    <h2>Comece hoje e use todos os dias que faltam</h2>
+    <div class="ofertas">
+      <article class="of pri">
+        <img src="img/mockup-missao.webp" alt="Telas da plataforma e livros da Missão IFF: Mapa das Questões, Materiais Dissecados e Cronograma Inteligente" width="2000" height="1125" loading="lazy">
+        <div class="of-c">
+          <h3>Missão IFF</h3>
+          <p class="sub">Pós-edital do IFF, com acesso até a prova.</p>
+          <ul>
+            <li>Cronograma Inteligente 100% alinhado ao edital até 14/03/2027</li>
+            <li>Materiais Dissecados em PDF, por tópico: Português, Legislação, Pedagógicos e a sua área</li>
+            <li>Questões Ultrasselecionadas e dissecadas, direcionadas ao edital</li>
+            <li>Simulados no formato da prova: 60 questões, 4 horas</li>
+            <li>Revisão Tática com Flashcards</li>
+            <li>2 aulas ao vivo com o Mentor</li>
+          </ul>
+          <p class="val">12x de <b>R$ 49,70</b> ou R$ 497 no pix</p>
+          <!-- BOTÃO DE COMPRA (Missão IFF, único com data-dq-checkout). NÃO REMOVER o atributo data-dq-checkout. -->
+          <!-- PENDENTE: trocar pelo link do checkout Guru da Missão IFF -->
+          <a data-dq-checkout data-posicao="oferta-missao" href="https://wa.link/dq-consultor" target="_blank" rel="noopener" class="cta">Quero a Missão IFF</a>
+        </div>
+      </article>
+      <article class="of">
+        <img src="img/mockup-dossie.webp" alt="Telas da plataforma e livros do Dossiê IF" width="2000" height="1333" loading="lazy">
+        <div class="of-c">
+          <h3>Dossiê IF · 2 anos</h3>
+          <p class="sub">Os 4 pilares para o concurso de qualquer IF, por 2 anos.</p>
+          <ul>
+            <li>Questões Ultrasselecionadas, Materiais Dissecados, Planejamento Tático e Acompanhamento</li>
+            <li>Missão IFF completa incluída</li>
+            <li>Prova didática incluída</li>
+            <li>Mentoria Dissecando a Didática incluída no plano de 2 anos</li>
+          </ul>
+          <p class="val">12x de <b>R$ 99,70</b> ou R$ 997 no pix</p>
+          <a data-dq-dossie data-posicao="oferta-dossie" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener" class="cta">Quero o Dossiê IF</a>
+        </div>
+      </article>
+    </div>
+    <p class="gar7"><b>Garantia incondicional de 7 dias nas duas opções.</b> Se não for para você, é só pedir o reembolso nesse prazo, sem precisar explicar.</p>
+  </div>
+</section>
+
+<!-- ═════════ 7 · PERGUNTAS ═════════ -->
+<section id="perguntas">
+  <div class="wrap faq">
+    <h2>Antes de decidir</h2>
+    <div>
+      <details open>
+        <summary>Dá tempo, trabalhando o dia todo?</summary>
+        <p>O plano foi pensado para 1 a 2 horas por dia. Ele começa pelo que mais pontua e, quando um dia falha, você recalcula com um clique e segue até 14/03/2027.</p>
+      </details>
+      <details>
+        <summary>A prova do IFF tem dissertativa?</summary>
+        <p>Não. A prova escrita é só objetiva, com 60 questões. Por isso a Missão IFF é toda voltada para materiais, questões, simulados e revisão.</p>
+      </details>
+      <details>
+        <summary>E a prova didática?</summary>
+        <p>O tema é sorteado entre os tópicos específicos do próprio edital, então o conteúdo que você estuda para a objetiva volta na aula. O foco da Missão é a objetiva, a etapa que leva você até lá.</p>
+      </details>
+      <details>
+        <summary>Quando recebo o acesso e até quando ele vale?</summary>
+        <p>O acesso é liberado na hora e vale até a prova. Você tem 7 dias de garantia incondicional.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Dissecando Questões · Prof. Manoel Machado</p>
+    <div class="links">
+      <a href="https://wa.link/dq-consultor">Fale com a equipe</a>
+      <a href="../../politica-de-privacidade/">Política de privacidade</a>
+      <a href="../../termos-de-uso/">Termos de uso</a>
+    </div>
+  </div>
+</footer>
+
+<div class="fix" id="fix">
+  <span><b>Missão IFF</b>Prova em 14/03/2027</span>
+  <a class="cta" href="#investimento">Quero a Missão</a>
+</div>
+
+<!-- Visual da página: contador de dias, mapa das semanas e barra fixa do celular. -->
+<script>
+  (function () {
+    "use strict";
+    var DIA = 864e5, PROVA = Date.UTC(2027, 2, 14), INICIO = Date.UTC(2026, 11, 22), hoje;
+    try {
+      var p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-");
+      hoje = Date.UTC(+p[0], p[1] - 1, +p[2]);
+    } catch (e) { var n = new Date(); hoje = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+    var dias = Math.max(0, Math.round((PROVA - hoje) / DIA));
+    document.querySelectorAll("[data-dias]").forEach(function (el) { el.textContent = dias; });
+    document.querySelectorAll("[data-horas]").forEach(function (el) { el.textContent = dias + " a " + 2 * dias + " h"; });
+
+    var atual = Math.floor((hoje - INICIO) / DIA / 7), sim = 0;
+    document.querySelectorAll("#faixas [data-f]").forEach(function (f) {
+      f.getAttribute("data-f").split("").forEach(function (k, i) {
+        var s = document.createElement("span");
+        s.className = "c c" + k + (i === atual && atual > 0 ? " agora" : "");
+        if (k === "s") s.textContent = ++sim;
+        f.appendChild(s);
+      });
+    });
+
+    var fix = document.getElementById("fix"), of = document.getElementById("investimento"), hero = document.querySelector(".hero");
+    function on() {
+      var r = of.getBoundingClientRect();
+      fix.classList.toggle("on", scrollY > hero.offsetHeight && !(r.top < innerHeight && r.bottom > 0));
+    }
+    addEventListener("scroll", on, { passive: true }); on();
+  })();
+</script>
+
+<!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela
+     config do CRM (data-secao/data-slug) e anexa os UTMs do visitante.
+     data-secao/data-slug DEVEM bater com o cadastro da página no CRM. -->
+<script src="../../assets/js/checkout-links.js" data-secao="lps" data-slug="missao-iff"></script>
+
+<!-- NÃO REMOVER (contrato): InitiateCheckout no clique (padrão lps/dossie, lps/banco).
+     ÚNICA edição permitida neste bloco: o nome do produto. -->
+<script>
+  (function () {
+    "use strict";
+    function euuid(){
+      try{ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+      return 'e' + Date.now() + Math.random().toString(36).slice(2);
+    }
+    window.dataLayer = window.dataLayer || [];
+    var botoes = document.querySelectorAll('[data-dq-checkout]');
+    for (var i = 0; i < botoes.length; i++) {
+      botoes[i].addEventListener('click', function () {
+        try {
+          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Missão IFF - Pós-edital' });
+        } catch (e) {}
+        // o checkout-links.js já resolveu o href real (data-dq-checkout) — deixa o link seguir
+      });
+    }
+    var dossie = document.querySelectorAll('[data-dq-dossie]');
+    for (var j = 0; j < dossie.length; j++) {
+      dossie[j].addEventListener('click', function () {
+        try {
+          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Dossiê IF - 2 anos' });
+        } catch (e) {}
+      });
+    }
+    (function () {
+      var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"], q;
+      try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+      var todos = document.querySelectorAll('[data-dq-dossie],[data-dq-checkout]');
+      for (var k = 0; k < todos.length; k++) {
+        try {
+          var u = new URL(todos[k].getAttribute("href"));
+          for (var m = 0; m < keys.length; m++) { var v = q.get(keys[m]); if (v && !u.searchParams.has(keys[m])) u.searchParams.set(keys[m], v); }
+          todos[k].setAttribute("href", u.toString());
+        } catch (e) {}
+      }
+    })();
+  })();
+</script>
+<!-- Rastreio do clique de venda (fora do contrato): ViewContent ao abrir; no clique, dq_clique_checkout no dataLayer e
+     vendas_dossie_clicou no CRM (lead identificado), ambos com todos os detalhes. Mesmo padrão da lps/ifg-dissertativa.
+     Os UTMs, fbclid e gclid vêm da URL do visitante; posição é o botão clicado. -->
+<script>
+  (function () {
+    "use strict";
+    window.dataLayer = window.dataLayer || [];
+    var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+    function detalhes(el) {
+      var dossie = el.hasAttribute("data-dq-dossie");
+      var d = { secao: "lps", slug: "missao-iff", produto: dossie ? "dossie_if_2_anos" : "missao_iff_pos_edital", valor: dossie ? 997 : 497, currency: "BRL", pagina_url: location.pathname };
+      try { var q = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q.get(k) || ""; }); } catch (e) {}
+      return d;
+    }
+    try { window.dataLayer.push({ event: "ViewContent", content_name: "missao_iff_pos_edital" }); } catch (e) {}
+    var bs = document.querySelectorAll("[data-dq-checkout],[data-dq-dossie]");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener("click", function () {
+        try {
+          var d = detalhes(this);
+          d.event = "dq_clique_checkout";
+          d.posicao = this.getAttribute("data-posicao") || "";
+          d.destino = this.getAttribute("href") || "";
+          window.dataLayer.push(d);
+          // registro interno no CRM (só para lead já identificado pelo cookie): evento de clique, com os detalhes.
+          var m = document.cookie.match(/(?:^|; )dq_lead_id=([^;]*)/);
+          if (m && window.dqCookies && window.dqCookies.permitido()) {
+            var ex = { pagina: window.dqCookies.pagina() }; for (var k in d) { if (k !== "event" && d[k] !== "") ex[k] = d[k]; }
+            fetch("https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-track-evento", {
+              method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ lead_id: decodeURIComponent(m[1]), tipo: "vendas_dossie_clicou", dados_extra: ex })
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      });
+    }
+  })();
+</script>
+<script>
+  /* Demonstração do botão Recalcular: as tarefas atrasadas vão para os dias que faltam */
+  (function () {
+    var r = document.getElementById("recalc"), b = r.querySelector("button"), s = r.querySelector(".rcs");
+    var li = s.children, mov = [].slice.call(s.querySelectorAll("[data-p]"));
+    var casa = mov.map(function (m) { return m.parentNode; });
+    var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches || !s.animate;
+    function texto(ok) {
+      r.classList.toggle("ok", ok);
+      r.querySelector(".rc-n span").textContent = ok ? "Em dia" : "Pendente";
+      r.querySelector("[data-rc]").textContent = ok ? "Tarefas atualizadas. Seu plano cabe até a prova." : "Reorganiza o que falta a partir de hoje.";
+      b.querySelector("span").textContent = ok ? "Ver de novo" : "Recalcular";
+      b.disabled = false;
+    }
+    function horas(k) { s.querySelectorAll(".hh[data-a]").forEach(function (h) { h.textContent = h.getAttribute(k); }); }
+    function mover() {
+      var de = mov.map(function (m) { return m.getBoundingClientRect(); });
+      mov.forEach(function (m) { li[m.dataset.p - 1].querySelector(".tt").appendChild(m); m.className = "n"; });
+      horas("data-d");
+      if (calmo) return texto(true);
+      var fim = 0;
+      mov.forEach(function (m, i) {
+        var p = m.getBoundingClientRect(), x = de[i].left - p.left, y = de[i].top - p.top;
+        m.style.zIndex = 2;
+        var a = m.animate([{ transform: "translate(" + x + "px," + y + "px)" }, { transform: "translate(" + x / 2 + "px," + y / 2 + "px) scale(1.12)", offset: .5 }, { transform: "none" }], { duration: 750, delay: i * 220, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" });
+        a.onfinish = function () { m.style.zIndex = ""; if (++fim === mov.length) texto(true); };
+      });
+    }
+    b.addEventListener("click", function () {
+      if (r.classList.contains("ok")) {
+        mov.forEach(function (m, i) { casa[i].appendChild(m); m.className = "x"; });
+        horas("data-a"); return texto(false);
+      }
+      b.disabled = true; b.querySelector("span").textContent = "Reorganizando";
+      s.scrollIntoView({ block: "nearest", behavior: calmo ? "auto" : "smooth" });
+      setTimeout(mover, calmo ? 0 : 700);
+    });
+  })();
+</script>
+</body>
+</html>
