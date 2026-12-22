@@ -351,6 +351,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .fix .btn{min-height:48px;padding:10px 20px;font-size:16px}
 @media(min-width:900px){.fix{display:none}}
 </style>
+  <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->
+  <script src="/assets/js/dq-cookies.js"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -818,8 +820,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
           window.dataLayer.push(d);
           // registro interno no CRM (só para lead já identificado pelo cookie): evento de clique, com os detalhes.
           var m = document.cookie.match(/(?:^|; )dq_lead_id=([^;]*)/);
-          if (m) {
-            var ex = {}; for (var k in d) { if (k !== "event" && d[k] !== "") ex[k] = d[k]; }
+          if (m && window.dqCookies && window.dqCookies.permitido()) {
+            var ex = { pagina: window.dqCookies.pagina() }; for (var k in d) { if (k !== "event" && d[k] !== "") ex[k] = d[k]; }
             fetch("https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-track-evento", {
               method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ lead_id: decodeURIComponent(m[1]), tipo: "vendas_dossie_clicou", dados_extra: ex })

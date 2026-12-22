@@ -278,6 +278,8 @@
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+  <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->
+  <script src="/assets/js/dq-cookies.js"></script>
 </head>
 <body>
 
@@ -812,8 +814,8 @@
           window.dataLayer.push(d);
           // registro interno no CRM (só para lead já identificado pelo cookie): evento de clique, com os detalhes.
           var m = document.cookie.match(/(?:^|; )dq_lead_id=([^;]*)/);
-          if (m) {
-            var ex = {}; for (var k in d) { if (k !== "event" && d[k] !== "") ex[k] = d[k]; }
+          if (m && window.dqCookies && window.dqCookies.permitido()) {
+            var ex = { pagina: window.dqCookies.pagina() }; for (var k in d) { if (k !== "event" && d[k] !== "") ex[k] = d[k]; }
             fetch("https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-track-evento", {
               method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ lead_id: decodeURIComponent(m[1]), tipo: "vendas_dossie_clicou", dados_extra: ex })
