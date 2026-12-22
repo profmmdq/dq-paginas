@@ -64,11 +64,11 @@
   .rodape{text-align:center;padding:4px 0 36px;font-size:13px;color:#5a6572}
   @media (prefers-reduced-motion:reduce){.mc{transition:none}.mc:hover{transform:none}}
   .rodape a{color:inherit}
-  .intro{position:relative;overflow:hidden;background:var(--noite);color:#fff;border-radius:18px;text-align:left;padding:24px 20px 0;margin:6px 0 22px}
+  .intro{text-align:left;padding:6px 0 18px}
   .intro .sel{background:var(--laranja);color:var(--noite)}
-  .intro p{margin-inline:0;color:rgba(255,255,255,.88)}
-  .intro .prof{display:block;width:84%;max-width:330px;height:auto;margin:14px -34px 0 auto}
-  @media(min-width:900px){.intro{padding:0 0 0 48px;min-height:340px;display:flex;align-items:center}.intro .intro-t{max-width:560px;padding:44px 0}.intro .prof{position:absolute;right:-20px;bottom:0;width:auto;max-width:none;height:94%;margin:0}}
+  .intro h1{font-size:clamp(27px,7.8vw,52px);margin-top:12px}
+  .intro p{margin:8px 0 0}
+  @media(min-width:900px){.intro{padding:14px 0 30px}}
 </style>
 <!-- Rastreamento comum do DQ (cookies, sessão de UTM, preferências). NÃO REMOVER -->
 <script src="/assets/js/dq-cookies.js"></script>
@@ -81,12 +81,9 @@
   </div>
 
   <section class="intro">
-    <div class="intro-t">
     <span class="sel">Pós-edital · IFG, IFMG e IFF</span>
     <h1>Escolha a sua Missão IF</h1>
     <p>Preparação de pós-edital, 100% alinhada ao edital, com 1 a 2 horas por dia até a prova.</p>
-    </div>
-    <img class="prof" src="img/manoel-prof.webp" alt="Prof. Manoel Machado" width="1021" height="925">
   </section>
 
   <main class="cards">
@@ -157,5 +154,7 @@
   }
 })();
 </script>
+<!-- Botão flutuante da consultora: link de WhatsApp pronto, colado aqui -->
+<script src="../../assets/js/zap-flutuante.js" data-href="https://wa.link/dq-consultor"></script>
 </body>
 </html>
