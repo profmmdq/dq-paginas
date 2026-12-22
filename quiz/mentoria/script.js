@@ -132,7 +132,7 @@
   /* ─── Cookie ─── */
   function setLeadCookie(id) {
     if (!id) return;
-    if (!(window.dqCookies && window.dqCookies.permitido())) return; // só com aceite no aviso de cookies
+    if (!(window.dqCookies && window.dqCookies.permitido())) return; // não grava se o visitante desativou o rastreamento
     var dom = location.hostname.indexOf("dissecandoquestoes.com") !== -1 ? "; domain=.dissecandoquestoes.com" : "";
     document.cookie = "dq_lead_id=" + id + "; path=/; max-age=2592000; SameSite=Lax" + dom;
   }

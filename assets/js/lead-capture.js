@@ -1,5 +1,5 @@
 /*
- * lead-capture.js v3.2 — captura de leads das páginas externas (dq-paginas → CRM DQ).
+ * lead-capture.js v3.4 — captura de leads das páginas externas (dq-paginas → CRM DQ).
  *
  * v3 (M3 F18 — CAPI): o payload agora leva capi_event_id (gerado aqui e também
  * empurrado ao dataLayer como "Lead" para dedup browser×server quando a página
@@ -44,9 +44,10 @@
 
   var API_URL = "https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-pagina-externa";
 
-  // v3.2 — continuidade após o cadastro: carrega o aviso de preferências de cookies
-  // (dq-cookies.js, da mesma pasta deste script) e, COM ACEITE, grava o cookie do lead
-  // (dq_lead_id) devolvido pelo CRM. Sem aceite nada é gravado e o cadastro segue igual.
+  // v3.3 — continuidade após o cadastro: carrega o aviso de cookies (dq-cookies.js, da mesma
+  // pasta deste script) e grava o cookie do lead (dq_lead_id) devolvido pelo CRM, a menos que
+  // o visitante tenha desativado o rastreamento nas preferências (opt-out). O cadastro segue
+  // igual nos dois casos.
   (function carregarAvisoDeCookies() {
     if (window.dqCookies) return;
     try {
@@ -60,7 +61,12 @@
 
   function gravarCookieDoLead(leadId) {
     try {
-      if (window.dqCookies) window.dqCookies.gravarLead(leadId);
+      if (!leadId) return;
+      if (window.dqCookies) { window.dqCookies.gravarLead(leadId); return; }
+      // dq-cookies.js ainda não carregou: mesma regra, direto no cookie de preferência.
+      if (/(?:^|;\s*)dq_cookies=recusado/.test(document.cookie)) return;
+      var dom = window.location.hostname.indexOf("dissecandoquestoes.com") !== -1 ? "; domain=.dissecandoquestoes.com" : "";
+      document.cookie = "dq_lead_id=" + leadId + "; path=/; max-age=2592000; SameSite=Lax" + dom;
     } catch (e) { /* no-op */ }
   }
   var RESERVED = { nome: 1, whatsapp: 1, email: 1 };
@@ -282,6 +288,11 @@
       var eventId = newEventId();
       payload.capi_event_id = eventId;
       payload.pagina_url = window.location.href;
+      // Sessão de UTM (rastreamento comum): o CRM liga a sessão ao lead cadastrado.
+      try {
+        var sessaoUtm = window.dqCookies && window.dqCookies.sessaoUtm && window.dqCookies.sessaoUtm();
+        if (sessaoUtm) payload.utm_session_id = sessaoUtm;
+      } catch (e) { /* no-op */ }
       var fbclid = getFbclid();
       if (fbclid) payload.fbclid = fbclid;
       var fbp = getCookie("_fbp");
