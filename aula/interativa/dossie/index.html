@@ -381,6 +381,8 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+  <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->
+  <script src="/assets/js/dq-cookies.js"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -975,14 +977,14 @@
       }catch(e){}
       // rastreio interno (religa vendas_dossie_clicou, invisível)
       try{
-        var lid = readCookie('dq_lead_id');
+        var lid = (window.dqCookies ? window.dqCookies.leadId() : null);
         if(lid){
           var ctrl2 = ('AbortController' in window) ? new AbortController() : null;
           if(ctrl2) setTimeout(function(){ try{ctrl2.abort();}catch(e){} }, 20000);
           fetch(BASE+'/functions/v1/api-track-evento',{
             method:'POST',
             headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({lead_id:lid, tipo:'vendas_dossie_clicou'}),
+            body:JSON.stringify({dados_extra:{pagina:(window.dqCookies ? window.dqCookies.pagina() : null)}, lead_id:lid, tipo:'vendas_dossie_clicou'}),
             signal: ctrl2 ? ctrl2.signal : undefined
           }).catch(function(){});
         }
@@ -998,14 +1000,14 @@
 
   // ---- rastreio interno de visualização (se já identificado) ----
   try{
-    var leadId = readCookie('dq_lead_id');
+    var leadId = (window.dqCookies ? window.dqCookies.leadId() : null);
     if(leadId){
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
       if(ctrl) setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 20000);
       fetch(BASE+'/functions/v1/api-track-evento',{
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({lead_id:leadId, tipo:'vendas_dossie_visualizou'}),
+        body:JSON.stringify({dados_extra:{pagina:(window.dqCookies ? window.dqCookies.pagina() : null)}, lead_id:leadId, tipo:'vendas_dossie_visualizou'}),
         signal: ctrl ? ctrl.signal : undefined
       }).catch(function(){});
     }

@@ -241,6 +241,8 @@
     .price-card{margin-top:36px}
   }
 </style>
+  <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->
+  <script src="/assets/js/dq-cookies.js"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -691,12 +693,12 @@
   /* ---- track visualizou_pagina_banco (cookie dq_lead_id; fire-and-forget) ---- */
   try{
     var mCk = document.cookie.match(/(?:^|;\s*)dq_lead_id=([^;]+)/);
-    var leadId = mCk ? decodeURIComponent(mCk[1]) : null;
+    var leadId = (window.dqCookies && window.dqCookies.permitido() && mCk) ? decodeURIComponent(mCk[1]) : null;
     if(leadId){
       fetch("https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-track-evento",{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({lead_id:leadId,tipo:"visualizou_pagina_banco",campanha_id:null,canal:"pagina",origem:"crm"})
+        body:JSON.stringify({dados_extra:{pagina:(window.dqCookies ? window.dqCookies.pagina() : null)},lead_id:leadId,tipo:"visualizou_pagina_banco",campanha_id:null,canal:"pagina",origem:"crm"})
       }).catch(function(){});
     }
   }catch(e){}

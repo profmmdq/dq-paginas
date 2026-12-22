@@ -1,5 +1,5 @@
 /*
- * lead-capture.js v3 — captura de leads das páginas externas (dq-paginas → CRM DQ).
+ * lead-capture.js v3.2 — captura de leads das páginas externas (dq-paginas → CRM DQ).
  *
  * v3 (M3 F18 — CAPI): o payload agora leva capi_event_id (gerado aqui e também
  * empurrado ao dataLayer como "Lead" para dedup browser×server quando a página
@@ -43,6 +43,26 @@
   "use strict";
 
   var API_URL = "https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-pagina-externa";
+
+  // v3.2 — continuidade após o cadastro: carrega o aviso de preferências de cookies
+  // (dq-cookies.js, da mesma pasta deste script) e, COM ACEITE, grava o cookie do lead
+  // (dq_lead_id) devolvido pelo CRM. Sem aceite nada é gravado e o cadastro segue igual.
+  (function carregarAvisoDeCookies() {
+    if (window.dqCookies) return;
+    try {
+      var atual = document.currentScript && document.currentScript.src;
+      if (!atual || atual.indexOf("lead-capture.js") === -1) return;
+      var s = document.createElement("script");
+      s.src = atual.replace(/lead-capture\.js.*$/, "dq-cookies.js");
+      document.head.appendChild(s);
+    } catch (e) { /* aviso é opcional: nunca quebra o cadastro */ }
+  })();
+
+  function gravarCookieDoLead(leadId) {
+    try {
+      if (window.dqCookies) window.dqCookies.gravarLead(leadId);
+    } catch (e) { /* no-op */ }
+  }
   var RESERVED = { nome: 1, whatsapp: 1, email: 1 };
   // Bug-fix 02/jul: sem timeout, uma resposta lenta/pendurada do servidor deixava o
   // botão preso em "Enviando..." para sempre. Todo caminho (timeout incluso) DEVE
@@ -295,6 +315,7 @@
         .then(function (r) {
           if (timeoutId) clearTimeout(timeoutId);
           if (r.status === 200 && r.json && r.json.success) {
+            gravarCookieDoLead(r.json.lead_id);
             if (r.json.unlock) {
               setLoading(form, false);
               unlock(r.json);

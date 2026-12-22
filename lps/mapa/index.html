@@ -250,6 +250,8 @@
   }
   @media(max-width:899px){ .hero .compare.desk{display:none} .hero .grid2{display:block} }
 </style>
+  <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->
+  <script src="/assets/js/dq-cookies.js"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -670,11 +672,12 @@
   function readLeadId(){
     try{
       var m = document.cookie.match(/(?:^|;\s*)dq_lead_id=([^;]+)/);
-      return m ? decodeURIComponent(m[1]) : null;
+      return (m && window.dqCookies && window.dqCookies.permitido()) ? decodeURIComponent(m[1]) : null;
     }catch(e){ return null; }
   }
   function writeLeadId(id){
     try{
+      if (!(window.dqCookies && window.dqCookies.permitido())) return;
       var suffix = (location.hostname.indexOf('dissecandoquestoes.com')!==-1 ? '; domain=.dissecandoquestoes.com' : '');
       document.cookie = 'dq_lead_id='+id+'; path=/; max-age=2592000; SameSite=Lax'+suffix;
     }catch(e){}
