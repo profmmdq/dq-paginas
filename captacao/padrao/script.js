@@ -16,22 +16,13 @@
   var PAGINA = "captacao/padrao";
 
   // ------- botões de scroll para o form -------
-  function scrollToForm() {
-    // desktop tem o form dentro do hero; mobile no bloco abaixo — escolhe o visível
-    var desk = document.querySelector(".hero-desk .leadform");
-    var mob = document.querySelector(".mob-formblock .leadform");
-    var target = desk || mob;
-    if (mob && mob.offsetParent !== null) target = mob;
-    else if (desk && desk.offsetParent !== null) target = desk;
-    if (target) {
-      try {
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
-      } catch (e) {
-        target.scrollIntoView();
-      }
-    } else {
-      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
-    }
+  function scrollToForm(ev) {
+    var alvo = document.getElementById("cadastro");
+    if (!alvo) return; // sem o alvo, vale o href="#cadastro"
+    ev.preventDefault();
+    alvo.scrollIntoView({ block: "center" });
+    var nome = alvo.querySelector("input");
+    if (nome) nome.focus({ preventScroll: true });
   }
 
   // ------- init: liga os CTAs de scroll -------
