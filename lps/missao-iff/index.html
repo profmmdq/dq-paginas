@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- NÃO REMOVER -->
 
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W5TCMGSW');</script>
-<title>Missão IFF · Preparação para a prova objetiva do IFF · Dissecando Questões</title>
-<meta name="description" content="Edital 52/2026 do Instituto Federal Fluminense: 40 vagas e prova objetiva em 14/03/2027. Cronograma alinhado ao edital, materiais, questões, simulados e revisão em 1 a 2 horas por dia.">
+<title>Missão IFF · Professor EBTT e TAE · Dissecando Questões</title>
+<meta name="description" content="Concurso do Instituto Federal Fluminense: 40 vagas de Professor EBTT, com prova em 14/03/2027, e 91 de TAE, com prova em 04/04/2027. Cronograma alinhado ao edital, materiais, questões, simulados e revisão em 1 a 2 horas por dia.">
 <link rel="canonical" href="https://site.dissecandoquestoes.com/lps/missao-iff/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://site.dissecandoquestoes.com/lps/missao-iff/">
-<meta property="og:title" content="Missão IFF: 60 questões objetivas em 14/03/2027">
-<meta property="og:description" content="Cronograma 100% alinhado ao Edital 52/2026, com materiais, questões, simulados e revisão em 1 a 2 horas por dia.">
+<meta property="og:title" content="Missão IFF: pós-edital para Professor EBTT e TAE">
+<meta property="og:description" content="Cronograma 100% alinhado ao seu edital, com materiais, questões, simulados e revisão em 1 a 2 horas por dia.">
 <meta property="og:image" content="https://site.dissecandoquestoes.com/lps/missao-iff/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -112,6 +112,7 @@
   .sal{margin-top:28px}
   .sal td{text-align:right;font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;white-space:nowrap}
   .fonte{font-size:14px;margin-top:10px}
+  .tae-m{background:var(--if-claro);border-radius:14px;padding:20px;margin:34px 0 0;font-size:18px;line-height:1.45}
 
   /* pontos */
   .pontos{display:grid;gap:34px;margin-top:28px}
@@ -197,8 +198,6 @@
   .q-telas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 22px 24px}
   .q-telas figure{flex:0 0 232px;scroll-snap-align:center}
   .q-telas figcaption{font-size:15px;margin-bottom:8px;color:#fff;line-height:1.35}
-  .cal{background:var(--if-claro);padding:20px 20px 0;aspect-ratio:16/9.4;overflow:hidden}
-  .cal .tela{max-width:300px;margin:0 auto}
   .prova-s{margin-top:44px}
   .prova-s h3{font-size:clamp(24px,6vw,32px)}
   .deps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:18px -20px 0;padding:0 20px 8px}
@@ -370,6 +369,24 @@
   .td-s{background:#fff;color:var(--texto);border-color:#fff} .td-s h3{color:var(--if)} .td-s svg{color:var(--if)} .td-s li{font-weight:600}
   .tudo .td-f{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,6.6vw,38px);line-height:1.15;color:#fff;margin-top:30px;max-width:none;text-wrap:balance}
   @media(min-width:900px){.td-g{grid-template-columns:5fr 7fr;gap:22px;margin-top:34px}.td-c{padding:32px 30px}.tudo .td-f{text-align:center;margin-top:40px}}
+  /* ── carrossel das telas do cronograma ── */
+  .ct{min-width:0;max-width:100%}
+  .ct-f{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 22px 0;scroll-padding:0 22px}
+  .ct-f::-webkit-scrollbar{display:none}
+  .ct-f figure{flex:0 0 232px;margin:0;scroll-snap-align:start}
+  .ct-f figcaption{font-size:15px;line-height:1.35;font-weight:600;margin-bottom:8px}
+  .ct-t{background:#131f2c;border-radius:20px;padding:6px;overflow:hidden}
+  .ct-t img{display:block;width:100%;height:auto;border-radius:15px}
+  .ct-n{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px 22px}
+  .ct-n button{width:44px;height:44px;border-radius:50%;border:0;background:#131f2c;color:#fff;display:grid;place-items:center;cursor:pointer}
+  .ct-n svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .pct .ct-f{padding-top:0}
+  @media(min-width:900px){
+    .pil{grid-template-columns:repeat(2,1fr)}
+    .p.pct{grid-column:1/-1;display:grid;grid-template-columns:4fr 7fr;align-items:center}
+    .pct .p-t{padding:36px 10px 36px 36px}
+    .pct .ct{padding-top:32px}
+  }
 </style>
   <!-- Preferências de cookies: decide o cookie do lead e os eventos de visita. NÃO REMOVER -->
   <script src="/assets/js/dq-cookies.js"></script>
@@ -394,11 +411,11 @@
       <div class="placa"><img src="img/marca.webp" alt="Marca do Instituto Federal Fluminense" width="1178" height="315"></div>
     </div>
     <div class="hero-txt">
-      <p class="rot">Missão IFF · Pós-edital · Edital 52/2026</p>
+      <p class="rot">Missão IFF · Pós-edital · Professor EBTT e TAE</p>
       <p class="sigla" aria-hidden="true">IFF</p>
       <p class="nome">Instituto Federal Fluminense</p>
       <h1>Chegue competitivo às 60 questões com <span class="tarja">1 a 2 horas por dia</span></h1>
-      <p class="ap">A prova é só objetiva. A Missão distribui os dias que faltam pelo peso de cada bloco do edital, até 14/03/2027.</p>
+      <p class="ap">A prova escrita é só objetiva, para Professor e para TAE. A Missão distribui os dias que faltam pelo peso de cada bloco do seu edital.</p>
       <a class="cta" href="#investimento">Quero a Missão IFF</a>
       <ul class="selos">
         <li>Acesso liberado na hora</li>
@@ -407,17 +424,18 @@
     </div>
   </div>
   <div class="ficha"><dl>
-    <div><dt>Vagas</dt><dd>40 <small>em 22 áreas</small></dd></div>
+    <div><dt>Vagas</dt><dd>131 <small>40 de Professor, 91 de TAE</small></dd></div>
     <div><dt>Prova</dt><dd>60 questões <small>só objetiva, 4 horas</small></dd></div>
-    <div><dt>Data</dt><dd>14/03/2027 <small>à tarde</small></dd></div>
-    <div><dt>Faltam</dt><dd><span data-dias>82</span> dias <small>até a prova</small></dd></div>
+    <div><dt>Prova de Professor</dt><dd>14/03/2027 <small>faltam <span data-dias>82</span> dias</small></dd></div>
+    <div><dt>Prova de TAE</dt><dd>04/04/2027 <small>faltam <span data-dias-tae>103</span> dias</small></dd></div>
   </dl></div>
 </section>
 
 <!-- ═════════ 1 · O EDITAL EM 1 MINUTO ═════════ -->
 <section id="edital">
   <div class="wrap">
-    <h2>O edital do IFF em 1 minuto</h2>
+    <h2>Professor EBTT: o edital do IFF em 1 minuto</h2>
+    <p class="ap">Vai fazer para técnico-administrativo? <a href="#tae">Veja o edital de TAE</a>.</p>
     <div class="edital">
       <div>
         <h3>As datas</h3>
@@ -457,7 +475,7 @@
 <!-- ═════════ 2 · COMO A PROVA SOMA PONTOS ═════════ -->
 <section class="tinta" id="pontos">
   <div class="wrap">
-    <h2>Metade das questões vale 60% dos pontos</h2>
+    <h2>Professor: metade das questões vale 60% dos pontos</h2>
     <p class="ap">São 60 questões de 5 alternativas e 50 pontos. Os blocos não valem a mesma coisa, então o seu tempo também não pode ser dividido por igual.</p>
     <div class="pontos">
       <div class="barras" role="list" aria-label="Pontos de cada bloco da prova objetiva">
@@ -476,23 +494,92 @@
   </div>
 </section>
 
+<!-- ═════════ TAE (Edital 53/2026) ═════════ -->
+<section id="tae">
+  <div class="wrap">
+    <h2>TAE: 91 vagas, 19 cargos e uma só prova</h2>
+    <p class="ap">Não há dissertativa, didática nem títulos: a sua classificação sai da prova objetiva de 04/04/2027.</p>
+    <div class="edital">
+      <div>
+        <h3>As datas</h3>
+        <ol class="datas">
+          <li><div><b>15/12/2026 a 18/01/2027</b><span>Inscrições no site do Instituto AOCP. Taxa de R$ 95, com pagamento até 19/01/2027.</span></div></li>
+          <li class="prova"><div><b>04/04/2027</b><span>Prova objetiva, 4 horas: níveis C e D de manhã, nível E à tarde</span></div></li>
+          <li><div><b>05/04/2027</b><span>Gabarito preliminar</span></div></li>
+          <li><div><b>30/04/2027</b><span>Resultado definitivo da objetiva</span></div></li>
+          <li><div><b>18/06/2027</b><span>Resultado final</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3>A prova</h3>
+        <table class="dados">
+          <tr><th scope="row">Específicos do cargo</th><td>30 questões, 60 pontos</td></tr>
+          <tr><th scope="row">Língua Portuguesa</th><td>15 questões, 30 pontos</td></tr>
+          <tr><th scope="row">Legislação</th><td>15 questões, 30 pontos</td></tr>
+          <tr><th scope="row">Mínimo</th><td>60 dos 120 pontos</td></tr>
+          <tr><th scope="row">Locais</th><td>Campos dos Goytacazes, Itaperuna, Macaé e Cabo Frio, podendo incluir outros municípios</td></tr>
+        </table>
+        <div class="sal">
+          <h3>Vencimento básico inicial</h3>
+          <table>
+            <tr><th scope="row">Nível E (superior)</th><td>R$ 5.215,39</td></tr>
+            <tr><th scope="row">Nível D (médio ou técnico)</th><td>R$ 3.181,39</td></tr>
+            <tr><th scope="row">Nível C (médio)</th><td>R$ 2.607,70</td></tr>
+          </table>
+        </div>
+        <p class="fonte">Quem tem escolaridade acima da exigida pode receber mais, pelo Incentivo à Qualificação: de 15% a 75% do vencimento. Fonte: Edital 53/2026, de 14/12/2026.</p>
+      </div>
+    </div>
+    <div class="tae-m"><p><b>Português e Legislação são metade da prova</b> e têm o mesmo programa para os 19 cargos. A outra metade são os específicos do seu cargo.</p></div>
+    <div class="area-g">
+      <ul class="areas">
+          <li><b>Técnico em Educação: Administrativa</b><span class="v">26 <small>vagas</small></span><span class="dd">Nível D</span></li>
+          <li><b>Analista em Educação: Gestão Pública</b><span class="v">19 <small>vagas</small></span><span class="dd">Nível E</span></li>
+          <li><b>Contador</b><span class="v">5 <small>vagas</small></span><span class="dd">Nível E</span></li>
+          <li><b>Nutricionista</b><span class="v">5 <small>vagas</small></span><span class="dd">Nível E</span></li>
+          <li><b>Assistente de Aluno</b><span class="v">4 <small>vagas</small></span><span class="dd">Nível C</span></li>
+          <li><b>Bibliotecário-Documentalista</b><span class="v">4 <small>vagas</small></span><span class="dd">Nível E</span></li>
+          <li><b>Pedagogo</b><span class="v">4 <small>vagas</small></span><span class="dd">Nível E</span></li>
+          <li><b>Técnico de Tecnologia da Informação</b><span class="v">4 <small>vagas</small></span><span class="dd">Nível D</span></li>
+          <li><b>Assistente Social</b><span class="v">3 <small>vagas</small></span><span class="dd">Nível E</span></li>
+          <li><b>Psicólogo</b><span class="v">3 <small>vagas</small></span><span class="dd">Nível E</span></li>
+          <li><b>Técnico de Laboratório: Química</b><span class="v">3 <small>vagas</small></span><span class="dd">Nível D</span></li>
+          <li><b>Técnico em Educação: Física</b><span class="v">3 <small>vagas</small></span><span class="dd">Nível D</span></li>
+          <li><b>Técnico de Laboratório: Mecânica</b><span class="v">2 <small>vagas</small></span><span class="dd">Nível D</span></li>
+      </ul>
+      <div class="uma">
+        <h3>6 cargos com 1 vaga cada</h3>
+        <ul>
+            <li>Administrador</li>
+            <li>Economista</li>
+            <li>Médico Psiquiatra</li>
+            <li>Técnico de Laboratório: Alimentos/Agroindústria</li>
+            <li>Técnico de Laboratório: Eletrotécnica</li>
+            <li>Técnico em Assuntos Educacionais</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═════════ 3 · O CRONOGRAMA (seção principal) ═════════ -->
 <section class="crono" id="cronograma">
   <div class="wrap">
-    <h2>Um cronograma 100% alinhado ao edital, de hoje até a prova</h2>
-    <p class="ap">Cada dia já chega pronto: o que ler, quais questões resolver e o que revisar. Tudo do programa do IFF, no tempo de quem dá aula.</p>
+    <h2>Um cronograma 100% alinhado ao seu edital, de hoje até a prova</h2>
+    <p class="ap">Cada dia já chega pronto: o que ler, quais questões resolver e o que revisar. Tudo do programa do seu cargo no IFF, no tempo de quem trabalha o dia todo.</p>
 
     <div class="conta">
-      <div><b data-dias>82</b>dias até a prova</div>
+      <div><b data-dias>82</b>dias até a prova de Professor</div>
       <span class="op">×</span>
       <div><b>1 a 2 h</b>por dia</div>
       <span class="op igual">=</span>
       <div class="tot"><b data-horas>82 a 164 h</b>de estudo, na ordem do que mais pontua</div>
     </div>
+    <p class="ap" style="margin-bottom:22px">Para TAE, são <b><span data-dias-tae>103</span> dias</b> e <b data-horas-tae>103 a 206 h</b>, até 04/04/2027.</p>
 
     <div class="painel">
-      <h3>As 12 semanas até 14/03</h3>
-      <p>Exemplo de percurso a partir de 22/12/2026. Quem começa depois recebe o plano feito para os dias que faltam.</p>
+      <h3>Exemplo para Professor: as 12 semanas até 14/03</h3>
+      <p>Percurso a partir de 22/12/2026. Para TAE, o plano segue até 04/04, com Português, Legislação e os específicos do cargo. Quem começa depois recebe o plano feito para os dias que faltam.</p>
       <div class="faixa topo"><div class="rotf"></div>
         <div class="sem etapas">
           <span>Base<small>22/12 a 18/01<br>o que mais pesa primeiro</small></span>
@@ -509,7 +596,7 @@
         <div class="faixa"><div class="rotf">Simulados</div><div class="sem" data-f="vvvvvsvsvssv"></div></div>
       </div>
       <div class="legenda"><span><i class="f"></i>foco da semana</span><span><i class="m"></i>em paralelo</span><span><i></i>manutenção</span><span><i class="s"></i>simulado</span></div>
-      <div class="chegada">14/03/2027<span>Prova do IFF: 60 questões, 4 horas</span></div>
+      <div class="chegada">14/03/2027<span>Prova de Professor do IFF: 60 questões, 4 horas</span></div>
     </div>
 
     <div class="duplo">
@@ -588,24 +675,34 @@
           <figure><figcaption>Resultado do simulado</figcaption><div class="tela"><img src="img/s08-resultado.webp" alt="Resultado de um simulado, com acerto por disciplina" width="1125" height="2436" loading="lazy"></div></figure>
         </div>
       </article>
+      <article class="p pct">
+        <div class="p-t">
+          <h3>Planejamento Tático</h3>
+          <ul>
+            <li><span><b>Cronograma Inteligente</b> alinhado ao seu edital, até a sua prova</span></li>
+            <li><span>1 a 2 horas por dia, recalculado com um clique</span></li>
+          </ul>
+        </div>
+        <div class="ct">
+          <div class="ct-f" tabindex="0" role="group" aria-label="Telas do Cronograma Inteligente">
+            <figure><figcaption>A tarefa de agora</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-painel.webp" alt="Painel com a tarefa de agora e o resto do dia" width="750" height="1624" loading="lazy"></div></figure>
+            <figure><figcaption>O seu dia de estudo</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-dia.webp" alt="Cronograma do dia, com a semana no alto e a leitura de agora" width="750" height="1624" loading="lazy"></div></figure>
+            <figure><figcaption>As tarefas do dia</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-tarefas.webp" alt="Tarefas do dia: a leitura de agora e as questões que vêm depois" width="750" height="1624" loading="lazy"></div></figure>
+            <figure><figcaption>O mês inteiro</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-mes.webp" alt="Calendário do mês, com os dias feitos, em parte e a fazer" width="750" height="1624" loading="lazy"></div></figure>
+            <figure><figcaption>O seu progresso</figcaption><div class="ct-t"><img src="../../assets/img/plataforma/cronograma-progresso.webp" alt="Progresso do cronograma: questões, acerto, horas e dias em sequência" width="750" height="1624" loading="lazy"></div></figure>
+          </div>
+          <div class="ct-n"><button type="button" data-ct="-1" aria-label="Tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-ct="1" aria-label="Próxima tela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+        </div>
+      </article>
       <article class="p">
         <img src="img/materiais.webp" alt="Páginas dos Materiais Dissecados em PDF, com trechos marcados e figuras" width="1400" height="823" loading="lazy">
         <div class="p-t">
           <h3>Materiais Dissecados</h3>
           <ul>
             <li><span><b>PDF por tópico do edital</b></span></li>
-            <li><span>22 tópicos de Língua Portuguesa, 17 de Pedagógicos e 15 de Legislação</span></li>
-            <li><span>Os específicos da sua área</span></li>
-          </ul>
-        </div>
-      </article>
-      <article class="p">
-        <div class="cal"><div class="tela"><img src="img/painel.webp" alt="Painel com a tarefa de agora e o resto do dia" width="1125" height="1386" loading="lazy"></div></div>
-        <div class="p-t">
-          <h3>Planejamento Tático</h3>
-          <ul>
-            <li><span><b>Cronograma Inteligente</b> alinhado ao edital, até 14/03/2027</span></li>
-            <li><span>1 a 2 horas por dia, recalculado com um clique</span></li>
+            <li><span>22 tópicos de Língua Portuguesa e 15 de Legislação</span></li>
+            <li><span>17 tópicos de Pedagógicos, para Professor</span></li>
+            <li><span>Os específicos da sua área ou do seu cargo</span></li>
           </ul>
         </div>
       </article>
@@ -667,7 +764,7 @@
 <!-- ═════════ 5 · ÁREAS E VAGAS ═════════ -->
 <section id="areas">
   <div class="wrap">
-    <h2>As 22 áreas e quantos vão para a didática</h2>
+    <h2>Professor: as 22 áreas e quantos vão para a didática</h2>
     <p class="ap">São 40 vagas. O número de convocados para a didática vale por área e por lista de concorrência.</p>
     <div class="area-g">
     <ul class="areas">
@@ -713,10 +810,10 @@
         <img src="img/mockup-missao.webp" alt="Telas da plataforma e livros da Missão IFF: Mapa das Questões, Materiais Dissecados e Cronograma Inteligente" width="2000" height="1125" loading="lazy">
         <div class="of-c">
           <h3>Missão IFF</h3>
-          <p class="sub">Pós-edital do IFF, com acesso até a prova.</p>
+          <p class="sub">Pós-edital do IFF para Professor EBTT ou TAE, com acesso até a prova.</p>
           <ul>
-            <li>Cronograma Inteligente 100% alinhado ao edital até 14/03/2027</li>
-            <li>Materiais Dissecados em PDF, por tópico: Português, Legislação, Pedagógicos e a sua área</li>
+            <li>Cronograma Inteligente 100% alinhado ao seu edital: até 14/03 para Professor, até 04/04 para TAE</li>
+            <li>Materiais Dissecados em PDF, por tópico: Português, Legislação e os específicos da sua área ou do seu cargo, mais Pedagógicos para Professor</li>
             <li>Questões Ultrasselecionadas e dissecadas, direcionadas ao edital</li>
             <li>Simulados no formato da prova: 60 questões, 4 horas</li>
             <li>Revisão Tática com Flashcards</li>
@@ -754,15 +851,19 @@
     <div>
       <details open>
         <summary>Dá tempo, trabalhando o dia todo?</summary>
-        <p>O plano foi pensado para 1 a 2 horas por dia. Ele começa pelo que mais pontua e, quando um dia falha, você recalcula com um clique e segue até 14/03/2027.</p>
+        <p>O plano foi pensado para 1 a 2 horas por dia. Ele começa pelo que mais pontua e, quando um dia falha, você recalcula com um clique e segue até a data da sua prova.</p>
+      </details>
+      <details>
+        <summary>A Missão IFF serve para Professor e para TAE?</summary>
+        <p>Sim. Quem vai fazer para Professor segue o Edital 52/2026, com prova em 14/03/2027. Quem vai fazer para TAE segue o Edital 53/2026, com prova em 04/04/2027: Português, Legislação e os específicos do cargo.</p>
       </details>
       <details>
         <summary>A prova do IFF tem dissertativa?</summary>
-        <p>Não. A prova escrita é só objetiva, com 60 questões. Por isso a Missão IFF é toda voltada para materiais, questões, simulados e revisão.</p>
+        <p>Não, nem para Professor nem para TAE. A prova escrita é só objetiva, com 60 questões. Por isso a Missão IFF é toda voltada para materiais, questões, simulados e revisão.</p>
       </details>
       <details>
         <summary>E a prova didática?</summary>
-        <p>O tema é sorteado entre os tópicos específicos do próprio edital, então o conteúdo que você estuda para a objetiva volta na aula. O foco da Missão é a objetiva, a etapa que leva você até lá.</p>
+        <p>Ela é só para Professor. O tema é sorteado entre os tópicos específicos do próprio edital, então o conteúdo que você estuda para a objetiva volta na aula. O foco da Missão é a objetiva, a etapa que leva você até lá.</p>
       </details>
       <details>
         <summary>Quando recebo o acesso e até quando ele vale?</summary>
@@ -785,7 +886,7 @@
 </footer>
 
 <div class="fix" id="fix">
-  <span><b>Missão IFF</b>Prova em 14/03/2027</span>
+  <span><b>Missão IFF</b>Professor 14/03 · TAE 04/04</span>
   <a class="cta" href="#investimento">Quero a Missão</a>
 </div>
 
@@ -799,6 +900,9 @@
       hoje = Date.UTC(+p[0], p[1] - 1, +p[2]);
     } catch (e) { var n = new Date(); hoje = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
     var dias = Math.max(0, Math.round((PROVA - hoje) / DIA));
+    var diasTae = Math.max(0, Math.round((Date.UTC(2027, 3, 4) - hoje) / DIA));
+    document.querySelectorAll("[data-dias-tae]").forEach(function (el) { el.textContent = diasTae; });
+    document.querySelectorAll("[data-horas-tae]").forEach(function (el) { el.textContent = diasTae + " a " + 2 * diasTae + " h"; });
     document.querySelectorAll("[data-dias]").forEach(function (el) { el.textContent = dias; });
     document.querySelectorAll("[data-horas]").forEach(function (el) { el.textContent = dias + " a " + 2 * dias + " h"; });
 
@@ -946,5 +1050,27 @@
 </script>
 <!-- Botão flutuante da consultora: link de WhatsApp pronto, colado aqui -->
 <script src="../../assets/js/zap-flutuante.js" data-href="https://wa.link/dq-consultor"></script>
+<!-- Carrossel das telas do cronograma: passa sozinho enquanto está na tela e para quando a pessoa mexe. -->
+<script>
+  (function () {
+    document.querySelectorAll(".ct").forEach(function (c) {
+      var f = c.querySelector(".ct-f"), fig = f.children, vez, calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function ir(d) {
+        var passo = fig[1].offsetLeft - fig[0].offsetLeft, fim = f.scrollWidth - f.clientWidth, x = f.scrollLeft + d * passo;
+        if (d > 0 && f.scrollLeft >= fim - 4) x = 0;
+        if (d < 0 && f.scrollLeft <= 4) x = fim;
+        f.scrollTo({ left: x, behavior: calmo ? "auto" : "smooth" });
+      }
+      function parar() { clearInterval(vez); olho && olho.disconnect(); }
+      var olho = !calmo && "IntersectionObserver" in window && new IntersectionObserver(function (e) {
+        clearInterval(vez);
+        if (e[0].isIntersecting) vez = setInterval(function () { if (!c.matches(":hover")) ir(1); }, 3200);
+      }, { threshold: .5 });
+      if (olho) olho.observe(c);
+      ["pointerdown", "wheel", "keydown", "focusin"].forEach(function (n) { c.addEventListener(n, parar, { passive: true }); });
+      c.querySelectorAll("[data-ct]").forEach(function (b) { b.addEventListener("click", function () { parar(); ir(+b.dataset.ct); }); });
+    });
+  })();
+</script>
 </body>
 </html>
