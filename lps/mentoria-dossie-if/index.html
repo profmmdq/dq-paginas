@@ -703,8 +703,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <p class="parc" style="margin:0"><small>12x de</small> <big>R$&nbsp;124,70</big></p>
       <p class="avista">ou <b>R$ 1.247 à vista</b></p>
       <span class="pdia">Sai por R$ 623,50 por ano de preparação.</span>
-      <!-- Plano de 2 anos: por enquanto usa o mesmo checkout dos botões de 1 ano; trocar o href pelo checkout de 2 anos quando Manoel enviar o link (23/12/2026). -->
-      <a class="btn pri big" data-dq-checkout data-posicao="oferta-2-anos" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener">Quero o plano de 2 anos</a>
+      <!-- Plano de 2 anos: checkout próprio, fixo no HTML (23/12/2026). Usa data-dq-checkout-2anos, e não data-dq-checkout, para o checkout-links.js
+           não trocar este link pelo checkout de 1 ano cadastrado no CRM; o script "UTMs no checkout de 2 anos" repassa os UTMs do visitante. -->
+      <a class="btn pri big" data-dq-checkout-2anos data-posicao="oferta-2-anos" href="https://checkout.dissecandoquestoes.com.br/pl/dossie-if-professor-e-tae-2-anos" target="_blank" rel="noopener">Quero o plano de 2 anos</a>
     </div>
   </div>
   <div class="garantia of-gar"><span class="sl" aria-hidden="true">7<small>DIAS</small></span><p><b>Garantia incondicional de 7 dias nos dois planos.</b> Entre, use a plataforma e, se não for para você, devolvemos o valor.</p></div>
@@ -791,6 +792,21 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 
 
+<!-- UTMs no checkout de 2 anos: o botão de 2 anos fica fora do checkout-links.js (link fixo), então este trecho repassa
+     utm_*, fbclid e gclid da URL do visitante para ele, como o checkout-links.js faz nos outros botões. -->
+<script>
+  (function () {
+    try {
+      var keys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+      var atual = new URLSearchParams(location.search);
+      document.querySelectorAll("[data-dq-checkout-2anos]").forEach(function (a) {
+        var dest = new URL(a.getAttribute("href"));
+        keys.forEach(function (k) { var v = atual.get(k); if (v && !dest.searchParams.has(k)) dest.searchParams.set(k, v); });
+        a.setAttribute("href", dest.toString());
+      });
+    } catch (e) {}
+  })();
+</script>
 <!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela config do CRM
      (data-secao/data-slug) e anexa os UTMs. data-secao/data-slug DEVEM bater com o cadastro no CRM. -->
 <script src="../../assets/js/checkout-links.js" data-secao="lps" data-slug="mentoria-dossie-if"></script>
@@ -804,7 +820,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       return 'e' + Date.now() + Math.random().toString(36).slice(2);
     }
     window.dataLayer = window.dataLayer || [];
-    var botoes = document.querySelectorAll('[data-dq-checkout]');
+    var botoes = document.querySelectorAll('[data-dq-checkout],[data-dq-checkout-2anos]');
     for (var i = 0; i < botoes.length; i++) {
       botoes[i].addEventListener('click', function () {
         try {
@@ -827,13 +843,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       return d;
     }
     try { window.dataLayer.push({ event: "ViewContent", content_name: "dossie_if_1_ano" }); } catch (e) {}
-    var bs = document.querySelectorAll("[data-dq-checkout]");
+    var bs = document.querySelectorAll("[data-dq-checkout],[data-dq-checkout-2anos]");
     for (var i = 0; i < bs.length; i++) {
       bs[i].addEventListener("click", function () {
         try {
           var d = detalhes();
           d.event = "dq_clique_checkout";
           d.posicao = this.getAttribute("data-posicao") || "";
+          if (this.hasAttribute("data-dq-checkout-2anos")) d.valor = 1247;
           d.destino = this.getAttribute("href") || "";
           window.dataLayer.push(d);
           // registro interno no CRM (só para lead já identificado pelo cookie): evento de clique, com os detalhes.
