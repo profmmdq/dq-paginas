@@ -19,6 +19,10 @@
  * continuidade de sessão que já tem origem registrada. Visita sem origem de campanha não é
  * registrada, e nenhuma origem é fabricada.
  *
+ * Google Tag Manager: este arquivo também carrega o contêiner do GTM (Pixel da Meta, GA4 e a cópia
+ * de servidor dos eventos pelo CRM) em toda página, a não ser que a página já o traga no HTML ou o
+ * visitante tenha desativado o rastreamento. Página nova não precisa colar o trecho do GTM.
+ *
  * TODA página publicada carrega este arquivo (scripts/conferir-rastreio.mjs confere a cada PR).
  *
  * Uso nas páginas: window.dqCookies.permitido() | leadId() | gravarLead(id) | pagina() | sessaoUtm()
@@ -31,6 +35,7 @@
   var VALIDADE_LEAD = 60 * 60 * 24 * 30; // 30 dias
   var POLITICA = "/politica-de-privacidade/#cookies";
   var API_UTM = "https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-captura-utm";
+  var GTM_ID = "GTM-W5TCMGSW";
 
   function dominio() {
     return window.location.hostname.indexOf("dissecandoquestoes.com") !== -1
@@ -244,6 +249,26 @@
     window.fetch = comSessao;
   }
 
+  // ---- Google Tag Manager em toda página ----
+  // Carrega o contêiner uma vez só: a página que já traz o trecho do GTM no HTML não recebe outro.
+  // Quem desativou o rastreamento não carrega.
+  function carregarGtm() {
+    try {
+      if (!permitido()) return;
+      if (window.google_tag_manager && window.google_tag_manager[GTM_ID]) return;
+      if (document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) return;
+      window.dataLayer = window.dataLayer || [];
+      for (var i = 0; i < window.dataLayer.length; i++) {
+        if (window.dataLayer[i] && window.dataLayer[i].event === "gtm.js") return;
+      }
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      (document.head || document.documentElement).appendChild(s);
+    } catch (e) { /* a página segue sem o GTM */ }
+  }
+
   window.dqCookies = {
     preferencia: preferencia,
     permitido: permitido,
@@ -256,6 +281,7 @@
 
   registrarSessaoUtm();
   encaminharSessaoNosCadastros();
+  carregarGtm();
 
   if (document.body) iniciar();
   else document.addEventListener("DOMContentLoaded", iniciar);
