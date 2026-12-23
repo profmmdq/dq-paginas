@@ -1,0 +1,50 @@
+# Inventário das páginas do site (23/12/2026).
+#
+# A cada mudança na main, grava na branch `dados-links` o arquivo paginas.json: quais endereços estão no ar
+# e quais só levam para outro endereço, com o destino. A tela "Páginas e Links" do CRM lê esse arquivo, para
+# mostrar o estado real do site sem ninguém repetir no CRM o que já foi decidido aqui.
+#
+# A branch `dados-links` guarda só arquivos de dados (links.json e paginas.json). Ela não é publicada pelo
+# GitHub Pages e não recebe páginas: `main` continua recebendo mudança só por branch + PR.
+name: Inventário das páginas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Mesmo grupo da cópia de reserva dos links: os dois gravam na mesma branch e não podem rodar juntos.
+concurrency:
+  group: reserva-links
+  cancel-in-progress: false
+
+jobs:
+  inventariar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Montar o inventário
+        run: node scripts/inventario.mjs > "$RUNNER_TEMP/paginas.json"
+      - name: Gravar na branch dados-links
+        run: |
+          set -e
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir "$RUNNER_TEMP/copia" && cd "$RUNNER_TEMP/copia" && git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q --depth 1 "$REPO" dados-links; then
+            git checkout -q -b dados-links FETCH_HEAD
+          else
+            git checkout -q --orphan dados-links
+          fi
+          cp "$RUNNER_TEMP/paginas.json" paginas.json
+          git add paginas.json
+          git commit -q -m "Atualiza o inventário das páginas"
+          git push -q "$REPO" dados-links
+          echo "Inventário atualizado."
