@@ -755,13 +755,13 @@
       <article class="of">
         <img src="img/mockup-dossie.webp" alt="Telas da plataforma e livros do Dossiê IF" width="2000" height="1333" loading="lazy">
         <div class="of-c">
-          <h3>Dossiê IF · 2 anos</h3>
-          <p class="sub">Os 4 pilares para o concurso de qualquer IF, por 2 anos.</p>
+          <h3>Dossiê IF · 1 ano</h3>
+          <p class="sub">Os 4 pilares para o concurso de qualquer IF, por 1 ano.</p>
           <ul>
             <li>Questões Ultrasselecionadas, Materiais Dissecados, Planejamento Tático e Acompanhamento</li>
             <li>Missão IFMG completa incluída</li>
             <li>Prova didática incluída</li>
-            <li>Mentoria Dissecando a Didática incluída no plano de 2 anos</li>
+            <li>Mentoria Dissecando a Didática incluída</li>
           </ul>
           <p class="val">12x de <b>R$ 99,70</b> ou R$ 997 no pix</p>
           <a data-dq-dossie data-posicao="oferta-dossie" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener" class="cta">Quero o Dossiê IF</a>
@@ -913,7 +913,7 @@
     for (var j = 0; j < dossie.length; j++) {
       dossie[j].addEventListener('click', function () {
         try {
-          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Dossiê IF - 2 anos' });
+          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Dossiê IF - 1 ano' });
         } catch (e) {}
       });
     }
@@ -941,7 +941,7 @@
     var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
     function detalhes(el) {
       var dossie = el.hasAttribute("data-dq-dossie");
-      var d = { secao: "lps", slug: "missao-ifmg", produto: dossie ? "dossie_if_2_anos" : "missao_ifmg_pos_edital", valor: dossie ? 997 : 497, currency: "BRL", pagina_url: location.pathname };
+      var d = { secao: "lps", slug: "missao-ifmg", produto: dossie ? "dossie_if_1_ano" : "missao_ifmg_pos_edital", valor: dossie ? 997 : 497, currency: "BRL", pagina_url: location.pathname };
       try { var q = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q.get(k) || ""; }); } catch (e) {}
       return d;
     }

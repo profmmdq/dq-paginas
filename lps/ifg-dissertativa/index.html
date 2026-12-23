@@ -870,8 +870,8 @@
 <!-- ═════════ DOSSIÊ IF ═════════ -->
 <section class="escuro">
   <div class="wrap">
-    <p class="rotulo">Dossiê IF · Todos os IFs · 2 anos</p>
-    <h2>Quer ir além do IFG? O Dossiê IF cobre todos os IFs, por 2 anos</h2>
+    <p class="rotulo">Dossiê IF · Todos os IFs · 1 ano</p>
+    <h2>Quer ir além do IFG? O Dossiê IF cobre todos os IFs, por 1 ano</h2>
     <p>O Dossiê IF traz os 4 pilares para o concurso de qualquer IF e inclui a Missão IFG completa e a prova didática.</p>
     <img class="mock" src="img/mockup-dossie.webp" alt="Telas da plataforma e livros do Dossiê IF: painel, recursos, menu e Materiais Dissecados" width="2000" height="1333" loading="lazy">
     <div class="pilares">
@@ -977,14 +977,14 @@
         <a data-dq-checkout data-posicao="oferta-missao" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano" target="_blank" rel="noopener" class="cta">Quero a Missão IFG</a>
       </article>
       <article class="oferta oferta-2"><img class="of-m" src="img/mockup-dossie.webp" alt="Telas da plataforma e livros do Dossiê IF" width="2000" height="1333" loading="lazy">
-        <p class="n">Todos os IFs · 2 anos</p>
+        <p class="n">Todos os IFs · 1 ano</p>
         <h3>Dossiê IF</h3>
-        <p class="sub-of">Os 4 pilares para o concurso de qualquer IF, por 2 anos.</p>
+        <p class="sub-of">Os 4 pilares para o concurso de qualquer IF, por 1 ano.</p>
         <ul class="itens">
           <li>Questões Ultrasselecionadas, Materiais Dissecados, Planejamento Tático e Acompanhamento</li>
           <li>Missão IFG completa incluída</li>
           <li>Prova didática incluída</li>
-          <li>Mentoria Dissecando a Didática incluída no plano de 2 anos</li>
+          <li>Mentoria Dissecando a Didática incluída</li>
         </ul>
         <div class="preco"><small>12x de</small><b>R$ 99,70</b><span>ou R$ 997 no pix</span></div>
         <!-- Dossiê IF: link de compra próprio (o checkout-links.js aplica uma URL só aos botões data-dq-checkout,
@@ -1015,11 +1015,11 @@
     </details>
     <details>
       <summary>Qual a diferença entre a Missão IFG e o Dossiê IF?</summary>
-      <p>A Missão IFG é a preparação focada no IFG, para Professor ou TAE, com acesso até a sua prova. O Dossiê IF vale para todos os IFs, por 2 anos, e já inclui a Missão IFG completa e a prova didática.</p>
+      <p>A Missão IFG é a preparação focada no IFG, para Professor ou TAE, com acesso até a sua prova. O Dossiê IF vale para todos os IFs, por 1 ano, e já inclui a Missão IFG completa e a prova didática.</p>
     </details>
     <details>
       <summary>E a prova didática?</summary>
-      <p>O tema da didática sai da mesma lista de pontos da dissertativa, então o que você treina aqui já adianta a próxima fase. Para a didática em si, a Mentoria Dissecando a Didática é vendida à parte na Missão IFG e já vem incluída no Dossiê IF de 2 anos.</p>
+      <p>O tema da didática sai da mesma lista de pontos da dissertativa, então o que você treina aqui já adianta a próxima fase. Para a didática em si, a Mentoria Dissecando a Didática é vendida à parte na Missão IFG e já vem incluída no Dossiê IF.</p>
     </details>
   </div>
 </section>
@@ -1119,7 +1119,7 @@
     for (var j = 0; j < dossie.length; j++) {
       dossie[j].addEventListener('click', function () {
         try {
-          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Dossiê IF - 2 anos' });
+          window.dataLayer.push({ event: 'InitiateCheckout', event_id: euuid(), content_name: 'Dossiê IF - 1 ano' });
         } catch (e) {}
       });
     }
@@ -1135,7 +1135,7 @@
     var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
     function detalhes(el) {
       var dossie = el.hasAttribute("data-dq-dossie");
-      var d = { secao: "lps", slug: "ifg-dissertativa", produto: dossie ? "dossie_if_2_anos" : "missao_ifg_pos_edital", valor: dossie ? 997 : 497, currency: "BRL", pagina_url: location.pathname };
+      var d = { secao: "lps", slug: "ifg-dissertativa", produto: dossie ? "dossie_if_1_ano" : "missao_ifg_pos_edital", valor: dossie ? 997 : 497, currency: "BRL", pagina_url: location.pathname };
       try { var q = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q.get(k) || ""; }); } catch (e) {}
       return d;
     }
