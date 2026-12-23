@@ -24,6 +24,10 @@
  * checkout que não tem UTM, por ter navegado até a página de venda sem parâmetros, o link recebe essa
  * origem. Link que já tem UTM própria fica como está, e sem sessão nada é acrescentado.
  *
+ * Cadastros: todo cadastro ou identificação que a página envia ao CRM (qualquer função api-*, menos as de
+ * registro de visita e de evento) leva a sessão de UTM e, na volta, grava o cookie do lead. Não há lista de
+ * funções de cadastro para manter: formulário ou função nova já nasce coberto.
+ *
  * Google Tag Manager: este arquivo também carrega o contêiner do GTM (Pixel da Meta, GA4 e a cópia
  * de servidor dos eventos pelo CRM) em toda página, a não ser que a página já o traga no HTML ou o
  * visitante tenha desativado o rastreamento. Página nova não precisa colar o trecho do GTM.
@@ -278,18 +282,40 @@
     if (!avisoVisto() && controles.length === 0) mostrarAviso();
   }
 
-  // ---- sessão em todo formulário ----
-  // Qualquer cadastro enviado ao CRM por esta página leva a sessão de UTM aberta, sem depender de
-  // cada formulário lembrar de enviar: é ela que liga a origem da visita ao lead.
+  // ---- sessão e cookie do lead em todo cadastro ----
+  // Qualquer cadastro ou identificação enviado ao CRM por esta página leva a sessão de UTM aberta (é ela
+  // que liga a origem da visita ao lead) e, na volta, grava o cookie do lead que o CRM devolve. Nenhum
+  // formulário precisa lembrar de fazer isso.
+  // Vale para TODA função do CRM (api-*), sem lista de funções de cadastro: função nova já nasce coberta.
+  // Ficam de fora só as que não são cadastro (registro de visita e de evento).
+  var NAO_SAO_CADASTRO = { "api-captura-utm": true, "api-track-evento": true, "api-evento-meta": true };
+  var ID_DE_LEAD = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function ehCadastro(url, opcoes) {
+    if (!opcoes || typeof opcoes.body !== "string") return false;
+    var m = /\/functions\/v1\/(api-[a-z0-9-]+)(\?|$)/.exec(url);
+    return !!m && !NAO_SAO_CADASTRO[m[1]];
+  }
+
+  function gravarLeadDaResposta(resposta) {
+    try {
+      if (!resposta || !resposta.ok || typeof resposta.clone !== "function") return;
+      resposta.clone().json().then(function (dados) {
+        if (dados && typeof dados.lead_id === "string" && ID_DE_LEAD.test(dados.lead_id)) gravarLead(dados.lead_id);
+      }, function () { /* resposta sem JSON: nada a gravar */ });
+    } catch (e) { /* a página segue normalmente */ }
+  }
+
   function encaminharSessaoNosCadastros() {
     if (!window.fetch || window.fetch.dqSessao) return;
     var original = window.fetch;
     var comSessao = function (recurso, opcoes) {
+      var cadastro = false;
       try {
         var url = typeof recurso === "string" ? recurso : (recurso && recurso.url) || "";
-        var sessao = sessaoUtm();
-        if (sessao && opcoes && typeof opcoes.body === "string" &&
-            /\/functions\/v1\/api-(formulario|pagina-externa)(\?|$)/.test(url)) {
+        cadastro = ehCadastro(url, opcoes);
+        var sessao = cadastro ? sessaoUtm() : null;
+        if (sessao) {
           var corpo = JSON.parse(opcoes.body);
           if (corpo && typeof corpo === "object" && !Array.isArray(corpo) && !corpo.utm_session_id) {
             corpo.utm_session_id = sessao;
@@ -300,7 +326,11 @@
           }
         }
       } catch (e) { /* o cadastro segue como foi montado */ }
-      return original.call(this, recurso, opcoes);
+      var resposta = original.call(this, recurso, opcoes);
+      if (cadastro && resposta && typeof resposta.then === "function") {
+        resposta.then(gravarLeadDaResposta, function () { /* falha de rede é tratada pela página */ });
+      }
+      return resposta;
     };
     comSessao.dqSessao = true;
     window.fetch = comSessao;
