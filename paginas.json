@@ -1,0 +1,616 @@
+{
+ "gerado_em": "2026-12-23T18:47:56.423Z",
+ "commit": "d7991ea",
+ "paginas": [
+  {
+   "endereco": "aula",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/3-passos",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/45-dias",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/aula-3-passos",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/carreira-if",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/contracheque",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/contracheque/preview",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/interativa",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/interativa/dossie",
+   "tipo": "ativa",
+   "titulo": "Dossiê IF — O programa de preparação mais completo para os Institutos Federais",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/lnc-grupos2-dossie-if-2-anos"
+   ]
+  },
+  {
+   "endereco": "aula/julho",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/julho2",
+   "tipo": "ativa",
+   "titulo": "Aula liberada Vagas IF · O mapa das próximas oportunidades",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/pay/dossie-if"
+   ]
+  },
+  {
+   "endereco": "aula/oportunidade",
+   "tipo": "ativa",
+   "titulo": "Aula Oportunidade IF 2026/2027 — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "aula/panorama-vagas",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/plano-3-passos",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/plano3passos",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/webinar",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/webinar-carreira",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/webinar-carreira/ao-vivo",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/webinar-carreira/obrigado",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/webinar-carreira/sala-de-espera",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/webinar/ao-vivo",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/webinar/obrigado",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "aula/webinar/sala-de-espera",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "brinde/calculadora",
+   "tipo": "ativa",
+   "titulo": "Raio-X do salário IF · Manoel Machado",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/dissertativa-ifg",
+   "tipo": "ativa",
+   "titulo": "Conheça o sistema de estudo, escrita, correção e revisão de uma questão dissertativa do IFG com o Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/ifs-por-disciplina",
+   "tipo": "ativa",
+   "titulo": "IFs por Disciplina | Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/mapa",
+   "tipo": "ativa",
+   "titulo": "Libere seu Mapa das Questões — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/materiais",
+   "tipo": "ativa",
+   "titulo": "Mapa das Questões · Conhecimentos Pedagógicos — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/Newsletter",
+   "tipo": "ativa",
+   "titulo": "Newsletter DQ: edital novo no IFG e provas marcadas nos IFs",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/pesquisa",
+   "tipo": "ativa",
+   "titulo": "Seu brinde está aqui! — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/aula-completa",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "captacao/aula-quarta",
+   "tipo": "ativa",
+   "titulo": "Aula ao vivo do IF · toda quinta, às 20h · Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/black-posse-if",
+   "tipo": "ativa",
+   "titulo": "Black da Posse no IF · Grupo VIP: Mentoria Dossiê IF",
+   "formulario": true,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/pay/black-3-anos",
+    "https://checkout.dissecandoquestoes.com.br/pay/black-if-1-ano"
+   ]
+  },
+  {
+   "endereco": "captacao/black-posse-if/obrigado",
+   "tipo": "ativa",
+   "titulo": "Falta 1 passo: entre no grupo VIP da Black | Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/grupo",
+   "tipo": "ativa",
+   "titulo": "Grupo de Novidades IF · Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/metodo-plataforma",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "captacao/novo-dossie",
+   "tipo": "ativa",
+   "titulo": "Live de lançamento da Nova Plataforma 2027 IF | Prof. Manoel Machado",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/novo-dossie/obrigado",
+   "tipo": "ativa",
+   "titulo": "Falta só um passo | Lançamento da Nova Plataforma 2027 IF",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/padrao",
+   "tipo": "ativa",
+   "titulo": "Aula do Plano de 3 Passos para professores que querem o IF · Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/pc-guia-formacoes",
+   "tipo": "ativa",
+   "titulo": "Guia de Formações da Perícia Criminal | Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/pc-mapa-pre-edital",
+   "tipo": "ativa",
+   "titulo": "Mapa Pré-Edital da Perícia Criminal | Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/pc-plano-2h",
+   "tipo": "ativa",
+   "titulo": "Plano de 2h por dia | Perícia Criminal · Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/pc-vagas-pericia",
+   "tipo": "ativa",
+   "titulo": "Panorama de Vagas na Perícia Criminal 2026 | Dissecador de Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/radar",
+   "tipo": "ativa",
+   "titulo": "Vagas nos Institutos Federais 2026 · IFRJ · IFSC · Bahia · Minas — Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/seedf",
+   "tipo": "ativa",
+   "titulo": "Aulão SEEDF | Prof. Manoel Machado",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/teste",
+   "tipo": "ativa",
+   "titulo": "Teste de Formulário — DQ",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "captacao/teste/obrigado",
+   "tipo": "ativa",
+   "titulo": "Cadastro recebido — DQ",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/banco",
+   "tipo": "ativa",
+   "titulo": "Banco de Questões Ultraselecionadas IF — Dissecando Questões",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/trafegopaginabanco-if"
+   ]
+  },
+  {
+   "endereco": "lps/bio-dez",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": null
+  },
+  {
+   "endereco": "lps/bio-dqif",
+   "tipo": "ativa",
+   "titulo": "Prof. Manoel Machado · DQ IF",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/bio-dqif-b",
+   "tipo": "ativa",
+   "titulo": "Dissecando Questões | Instituto Federal | Links",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/bio-dqif/black",
+   "tipo": "ativa",
+   "titulo": "Dissecando Questões | Black da Posse no IF | Links",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/bio-dqpc",
+   "tipo": "ativa",
+   "titulo": "Perícia Criminal | Perito com Método — Links",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/black-ebtt",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "lps/black-tae",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "22/12/2026"
+  },
+  {
+   "endereco": "lps/dossie",
+   "tipo": "redirecionamento",
+   "destino": "lps/mentoria-dossie-if",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "lps/dossie-if-1-ano",
+   "tipo": "redirecionamento",
+   "destino": "lps/mentoria-dossie-if",
+   "desde": null
+  },
+  {
+   "endereco": "lps/dossie-licia",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "lps/dossiebio",
+   "tipo": "redirecionamento",
+   "destino": "lps/mentoria-dossie-if",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "lps/dossiepc",
+   "tipo": "ativa",
+   "titulo": "Dossiê Perícia Criminal · O método de quem já foi aprovado como perito",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/lnc-grupos2-dossie-if-2-anos"
+   ]
+  },
+  {
+   "endereco": "lps/expansaoif",
+   "tipo": "ativa",
+   "titulo": "Vagas nos Institutos Federais 2026 · Grupo de Novidades IF · Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/ifg-dissertativa",
+   "tipo": "ativa",
+   "titulo": "Missão IFG · Professor EBTT e TAE · Dissecando Questões",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano"
+   ]
+  },
+  {
+   "endereco": "lps/mapa",
+   "tipo": "ativa",
+   "titulo": "Mapa das Questões do IF — saiba onde focar seu estudo · Dissecando Questões",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/trafego-pagina-mapa-das-questoes"
+   ]
+  },
+  {
+   "endereco": "lps/mentoria-dossie-if",
+   "tipo": "ativa",
+   "titulo": "Mentoria Dossiê IF: sua vaga no IF não é de quem estuda mais. É de quem tem método.",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
+    "https://checkout.dissecandoquestoes.com.br/pl/dossie-if-professor-e-tae-2-anos"
+   ]
+  },
+  {
+   "endereco": "lps/missao-if",
+   "tipo": "ativa",
+   "titulo": "Escolha a sua Missão IF · IFG, IFMG e IFF · Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/missao-iff",
+   "tipo": "ativa",
+   "titulo": "Missão IFF · Professor EBTT e TAE · Dissecando Questões",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-iff-1-ano"
+   ]
+  },
+  {
+   "endereco": "lps/missao-ifmg",
+   "tipo": "ativa",
+   "titulo": "Missão IFMG · Pós-edital 1077/2026 · Dissecando Questões",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifmg-1-ano"
+   ]
+  },
+  {
+   "endereco": "lps/Radar-Editais",
+   "tipo": "ativa",
+   "titulo": "Radar de Editais IF · Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/vagasif",
+   "tipo": "ativa",
+   "titulo": "Radar das Vagas nos Institutos Federais 2026 — Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/vitalicio-alda",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "lps/vitalicio-alunos",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "lps/vitalicio-api",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "lps/vitalicio-grupos",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "lps/vitalicio-licia",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "obrigado/acesso",
+   "tipo": "ativa",
+   "titulo": "Mapa liberado — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "obrigado/dissertativa-ifg",
+   "tipo": "ativa",
+   "titulo": "Teste liberado — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "obrigado/padrao",
+   "tipo": "ativa",
+   "titulo": "Parabéns! Cadastro realizado — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "pesquisa/padrao",
+   "tipo": "ativa",
+   "titulo": "Diagnóstico Rápido — Oportunidade da Década para se tornar Professor do IF",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "politica-de-privacidade",
+   "tipo": "ativa",
+   "titulo": "Política de Privacidade | Dissecador de Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "quiz/dissecador",
+   "tipo": "ativa",
+   "titulo": "Teste Dissecador: sua preparação para EBTT e TAE tem direção? · Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "quiz/mentoria",
+   "tipo": "ativa",
+   "titulo": "Diagnóstico de Qualificação · O Conselho IF — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "quiz/padrao",
+   "tipo": "ativa",
+   "titulo": "Quiz — Dissecando Questões",
+   "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "quiz/pericia",
+   "tipo": "ativa",
+   "titulo": "Qual concurso de Perícia combina com você? | Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "termos-de-uso",
+   "tipo": "ativa",
+   "titulo": "Termos de Uso | Dissecador de Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "venda/banco",
+   "tipo": "redirecionamento",
+   "destino": "lps/banco",
+   "desde": null
+  },
+  {
+   "endereco": "venda/dossie",
+   "tipo": "redirecionamento",
+   "destino": "lps/mentoria-dossie-if",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "venda/dossie-institucional",
+   "tipo": "redirecionamento",
+   "destino": "lps/mentoria-dossie-if",
+   "desde": "23/12/2026"
+  },
+  {
+   "endereco": "venda/mapa",
+   "tipo": "redirecionamento",
+   "destino": "lps/mapa",
+   "desde": null
+  },
+  {
+   "endereco": "video/padrao",
+   "tipo": "ativa",
+   "titulo": "O Erro Silencioso que reprova até os professores mais experientes — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  }
+ ]
+}
