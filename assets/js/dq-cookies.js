@@ -19,13 +19,18 @@
  * continuidade de sessão que já tem origem registrada. Visita sem origem de campanha não é
  * registrada, e nenhuma origem é fabricada.
  *
+ * Origem no checkout: a última UTM com que a visita chegou nesta sessão fica guardada neste navegador
+ * (`dq_utm_origem`, presa à sessão de UTM e com a mesma duração). Quando a pessoa clica num link de
+ * checkout que não tem UTM, por ter navegado até a página de venda sem parâmetros, o link recebe essa
+ * origem. Link que já tem UTM própria fica como está, e sem sessão nada é acrescentado.
+ *
  * Google Tag Manager: este arquivo também carrega o contêiner do GTM (Pixel da Meta, GA4 e a cópia
  * de servidor dos eventos pelo CRM) em toda página, a não ser que a página já o traga no HTML ou o
  * visitante tenha desativado o rastreamento. Página nova não precisa colar o trecho do GTM.
  *
  * TODA página publicada carrega este arquivo (scripts/conferir-rastreio.mjs confere a cada PR).
  *
- * Uso nas páginas: window.dqCookies.permitido() | leadId() | gravarLead(id) | pagina() | sessaoUtm()
+ * Uso nas páginas: window.dqCookies.permitido() | leadId() | gravarLead(id) | pagina() | sessaoUtm() | origem()
  */
 (function () {
   "use strict";
@@ -36,6 +41,8 @@
   var POLITICA = "/politica-de-privacidade/#cookies";
   var API_UTM = "https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-captura-utm";
   var GTM_ID = "GTM-W5TCMGSW";
+  var CHAVE_ORIGEM = "dq_utm_origem";
+  var CAMPOS_UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
   function dominio() {
     return window.location.hostname.indexOf("dissecandoquestoes.com") !== -1
@@ -67,6 +74,7 @@
       document.cookie = "dq_lead_id=; path=/; max-age=0; SameSite=Lax";
       document.cookie = "dq_utm_session=; path=/; max-age=0; SameSite=Lax" + dominio();
       document.cookie = "dq_utm_session=; path=/; max-age=0; SameSite=Lax";
+      try { window.localStorage.removeItem(CHAVE_ORIGEM); } catch (e) { /* no-op */ }
     }
     try {
       window.dispatchEvent(new Event("dq:cookies"));
@@ -117,6 +125,7 @@
           : "s-" + Date.now() + "-" + Math.random().toString(16).slice(2);
         document.cookie = "dq_utm_session=" + sessao + "; path=/; max-age=86400; SameSite=Lax" + dominio();
       }
+      guardarOrigem(sessao, dados);
       dados.session_id = sessao;
       dados.lead_id = leadId();
       dados.pagina = pag;
@@ -130,6 +139,54 @@
         keepalive: true
       }).catch(function () {});
     } catch (e) { /* rastreamento nunca quebra a página */ }
+  }
+
+  // ---- origem da sessão no checkout ----
+  // Guarda a última UTM com que a visita chegou nesta sessão. Fica presa ao identificador da
+  // sessão: quando a sessão acaba, a origem guardada deixa de valer.
+  function guardarOrigem(sessao, dados) {
+    try {
+      if (!dados.utm_source) return;
+      var o = { s: sessao };
+      var campos = CAMPOS_UTM.concat(["fbclid"]);
+      for (var i = 0; i < campos.length; i++) {
+        if (dados[campos[i]]) o[campos[i]] = String(dados[campos[i]]).slice(0, 300);
+      }
+      window.localStorage.setItem(CHAVE_ORIGEM, JSON.stringify(o));
+    } catch (e) { /* sem armazenamento, o link segue como está */ }
+  }
+
+  function origem() {
+    try {
+      var sessao = sessaoUtm();
+      if (!sessao) return null;
+      var o = JSON.parse(window.localStorage.getItem(CHAVE_ORIGEM) || "null");
+      return o && o.s === sessao && o.utm_source ? o : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // No clique em link de checkout sem UTM, acrescenta a origem da sessão. Vale para qualquer página,
+  // inclusive as novas, sem depender de marcação no HTML. Link com UTM própria não é alterado.
+  function levarOrigemAoCheckout(ev) {
+    try {
+      var alvo = ev.target;
+      var a = alvo && alvo.closest ? alvo.closest("a[href]") : null;
+      if (!a || !/^checkout\.dissecandoquestoes\.com(\.br)?$/i.test(a.hostname || "")) return;
+      var o = origem();
+      if (!o) return;
+      var url = new URL(a.href);
+      var i;
+      for (i = 0; i < CAMPOS_UTM.length; i++) {
+        if (url.searchParams.get(CAMPOS_UTM[i])) return;
+      }
+      for (i = 0; i < CAMPOS_UTM.length; i++) {
+        if (o[CAMPOS_UTM[i]]) url.searchParams.set(CAMPOS_UTM[i], o[CAMPOS_UTM[i]]);
+      }
+      if (o.fbclid && !url.searchParams.get("fbclid")) url.searchParams.set("fbclid", o.fbclid);
+      a.href = url.toString();
+    } catch (e) { /* o link segue como está */ }
   }
 
   function avisoVisto() {
@@ -277,10 +334,14 @@
     gravarLead: gravarLead,
     pagina: pagina,
     sessaoUtm: sessaoUtm,
+    origem: origem,
   };
 
   registrarSessaoUtm();
   encaminharSessaoNosCadastros();
+  // Antes do clique (toque, botão do meio, abrir em nova aba) e no próprio clique (teclado).
+  document.addEventListener("pointerdown", levarOrigemAoCheckout, true);
+  document.addEventListener("click", levarOrigemAoCheckout, true);
   carregarGtm();
 
   if (document.body) iniciar();
