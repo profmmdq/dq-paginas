@@ -55,10 +55,10 @@
   "pagar-vitalicio-alda-dm": "https://checkout.dissecandoquestoes.com.br/pl/dossie-if-acesso-vitalicio-ebtt-e-tae?utm_source=instagram&utm_medium=comercial&utm_campaign=dezembro-2026&utm_term=alda",
   "pagar-vitalicio-licia": "https://checkout.dissecandoquestoes.com.br/pl/dossie-if-acesso-vitalicio-ebtt-e-tae?utm_source=whatsapp&utm_medium=comercial&utm_campaign=dezembro-2026&utm_term=licia",
   "pesquisa-api": "https://site.dissecandoquestoes.com/pesquisa/padrao/?utm_source=whatsapp&utm_medium=disparo-comercial&utm_campaign=dezembro-2026",
-  "pesquisa-dm": "https://site.dissecandoquestoes.com/pesquisa/padrao/?utm_source=instagram&utm_medium=dm&utm_campaign=dezembro-2026",
+  "pesquisa-dm": "https://site.dissecandoquestoes.com/pesquisa/padrao/?utm_source=instagram&utm_medium=automacao&utm_campaign=dezembro-2026",
   "pesquisa-grupo": "https://site.dissecandoquestoes.com/pesquisa/padrao/?utm_source=whatsapp&utm_medium=grupo&utm_campaign=dezembro-2026",
   "video-api": "https://site.dissecandoquestoes.com/video/padrao/?utm_source=whatsapp&utm_medium=disparo-comercial&utm_campaign=dezembro-2026",
-  "video-dm": "https://site.dissecandoquestoes.com/video/padrao/?utm_source=instagram&utm_medium=dm&utm_campaign=dezembro-2026",
+  "video-dm": "https://site.dissecandoquestoes.com/video/padrao/?utm_source=instagram&utm_medium=automacao&utm_campaign=dezembro-2026",
   "video-grupo": "https://site.dissecandoquestoes.com/video/padrao/?utm_source=whatsapp&utm_medium=grupo&utm_campaign=dezembro-2026"
  }
 }
