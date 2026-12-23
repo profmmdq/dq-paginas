@@ -1,0 +1,67 @@
+# Cópia de reserva dos links curtos (23/12/2026).
+#
+# Os links curtos (site.dissecandoquestoes.com/<nome>) são resolvidos pelo CRM na hora do clique (404.html).
+# Este workflow guarda, a cada 30 minutos, a lista de links na branch `dados-links` deste repositório. A
+# página 404.html só lê essa cópia quando o CRM não responde. Se o CRM estiver fora do ar na hora da cópia,
+# o passo falha e a última cópia boa continua valendo.
+#
+# A branch `dados-links` guarda só o arquivo links.json. Ela não é publicada pelo GitHub Pages e não recebe
+# páginas: `main` continua recebendo mudança só por branch + PR.
+name: Reserva dos links curtos
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reserva-links
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Buscar a lista de links no CRM
+        run: |
+          curl -fsS --max-time 30 --retry 2 \
+            "https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-pagina-externa?action=links" -o resposta.json
+          node -e '
+            const d = JSON.parse(require("fs").readFileSync("resposta.json", "utf8"));
+            if (!d || d.success !== true || typeof d.links !== "object" || d.links === null) {
+              console.error("Resposta inesperada do CRM; a cópia anterior continua valendo.");
+              process.exit(1);
+            }
+            const links = {};
+            for (const nome of Object.keys(d.links).sort()) {
+              if (/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(nome) && /^https:\/\//i.test(String(d.links[nome]))) {
+                links[nome] = d.links[nome];
+              }
+            }
+            require("fs").writeFileSync("links.json", JSON.stringify({ links }, null, 1) + "\n");
+            console.log(Object.keys(links).length + " links na cópia.");
+          '
+      - name: Gravar na branch dados-links
+        run: |
+          set -e
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir copia && cd copia && git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q --depth 1 "$REPO" dados-links; then
+            git checkout -q -b dados-links FETCH_HEAD
+          else
+            git checkout -q --orphan dados-links
+          fi
+          cp ../links.json links.json
+          git add links.json
+          if git diff --cached --quiet; then
+            echo "Sem mudança nos links."
+          else
+            git commit -q -m "Atualiza a cópia de reserva dos links curtos"
+            git push -q "$REPO" dados-links
+            echo "Cópia atualizada."
+          fi
