@@ -1,0 +1,41 @@
+{
+  "nome": "Ana",
+  "data": "24/12/2026",
+  "aceite": "aceita",
+  "ficha": [
+    {
+      "rotulo": "O que você quer",
+      "valor": "Professora de IF ou de universidade federal"
+    },
+    {
+      "rotulo": "Instituições em vista",
+      "valor": "IFRN, IFCE e UFPB"
+    },
+    {
+      "rotulo": "Tempo de estudo",
+      "valor": "2 a 4 horas por dia, todos os dias"
+    },
+    {
+      "rotulo": "O que você busca",
+      "valor": "Planejamento e cronograma"
+    }
+  ],
+  "abertura_do_diagnostico": "Você tem uma boa base de tempo. O que falta não é esforço, é direção.",
+  "gargalos": [
+    {
+      "titulo": "Falta um alvo principal",
+      "texto": "Fazendo as provas que aparecem, fica difícil saber o que estudar no dia."
+    },
+    {
+      "titulo": "Nenhum cronograma se sustenta",
+      "texto": "Sem alvo definido, o plano muda a cada edital e não chega ao fim."
+    },
+    {
+      "titulo": "A evolução não aparece",
+      "texto": "É daí que vem o desânimo: você estuda, mas não vê os acertos subirem."
+    }
+  ],
+  "primeiro_passo": "Escolher um concurso como principal e olhar as provas anteriores de docente na sua área. A partir delas, montar uma semana simples, com mais tempo em questões do que você tem hoje.",
+  "reuniao_inicial": "Nela eu quero entender o que não funcionou nas outras tentativas e definir o seu alvo com você.",
+  "preparacao": "Para o edital escolhido, com o planejamento e o cronograma que você disse que quer."
+}
