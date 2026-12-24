@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T20:44:25.138Z",
- "commit": "fb09496",
+ "gerado_em": "2026-12-24T20:51:45.732Z",
+ "commit": "b5e9783",
  "paginas": [
   {
    "endereco": "aula",
@@ -198,13 +198,13 @@
   {
    "endereco": "captacao/aula-quarta",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/black-posse-if",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
@@ -216,7 +216,7 @@
   {
    "endereco": "captacao/grupo",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
@@ -228,7 +228,7 @@
   {
    "endereco": "captacao/novo-dossie",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
@@ -274,13 +274,13 @@
   {
    "endereco": "captacao/radar",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/seedf",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
@@ -392,7 +392,7 @@
   {
    "endereco": "lps/expansaoif",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
@@ -553,20 +553,19 @@
   {
    "endereco": "quiz/dissecador",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
    "endereco": "quiz/mentoria",
-   "tipo": "ativa",
-   "titulo": "Diagnóstico de Qualificação · O Conselho IF — Dissecando Questões",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "grupo/noticias-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "quiz/padrao",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqif",
+   "destino": "grupo/noticias-dqif",
    "desde": "24/12/2026"
   },
   {
