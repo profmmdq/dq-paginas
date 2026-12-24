@@ -48,7 +48,7 @@
 | Alvo alterado | Verificação mínima |
 |---|---|
 | página de captação ou venda | abrir o HTML no navegador; blocos `NÃO REMOVER` intactos; `data-secao`/`data-slug` conferem com o cadastro no CRM; OG tags presentes |
-| molde `_TEMPLATE-*` | as três páginas de referência (`captacao/radar`, `lps/dossie`, `lps/mapa`) continuam iguais |
+| molde `_TEMPLATE-*` | as três páginas de referência (`brinde/ifs-por-disciplina`, `grupo/noticias-dqif`, `lps/mentoria-dossie-dqif`) continuam iguais |
 | página nova ou alterada | `node scripts/conferir-rastreio.mjs`: toda página ativa e todo molde carregam `assets/js/dq-cookies.js` (rastreamento comum); o GitHub Actions repete a conferência a cada PR |
 | qualquer mudança | `git diff --check` e revisão do diff antes do push |
 

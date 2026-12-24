@@ -1,144 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><!-- NÃO REMOVER (contrato CRM) -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- NÃO REMOVER (contrato CRM) -->
-<title>Vagas nos Institutos Federais 2026 · Grupo de Novidades IF · Dissecando Questões</title>
-<meta name="description" content="2.989 vagas autorizadas em 24 Institutos Federais que ainda não abriram edital, mais 24 novos campi. Deixe seu contato e entre no Grupo de Novidades IF para receber o radar do seu instituto.">
-<link rel="canonical" href="https://site.dissecandoquestoes.com/lps/expansaoif/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://site.dissecandoquestoes.com/lps/expansaoif/">
-<meta property="og:title" content="Vagas nos Institutos Federais 2026 — radar completo">
-<meta property="og:description" content="2.989 vagas autorizadas em 24 IFs que ainda não abriram edital. Deixe seu contato e entre no Grupo de Novidades IF.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
-  :root{ --navy:#0C3D64; --navy2:#16495C; --orange:#FF751F; --orange2:#FF8a42; --bege:#F1F3E6; --bege2:#F7F8EF; --green:#1f6b46; --ink:#22303c; --line:#e4e7d6; }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Hanken Grotesk',Arial,sans-serif;color:var(--ink);background:var(--bege);line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-  header.hero{background:linear-gradient(160deg,#0C3D64 0%,#0a324f 60%,#0e2c43 100%);color:#fff;padding:46px 0 56px;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
-  header.hero::before{content:"";position:absolute;right:-140px;top:-100px;width:380px;height:380px;border-radius:50%;background:rgba(255,117,31,.13)}
-  header.hero::after{content:"";position:absolute;left:-120px;bottom:-160px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.04)}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2;width:100%}
-  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 13px;border-radius:30px;font-size:12px;font-weight:600;letter-spacing:.03em}
-  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,117,31,.25)}
-  .hero h1{font-size:40px;font-weight:900;line-height:1.04;letter-spacing:-.02em;margin:16px 0 14px}
-  .hero h1 em{color:var(--orange2);font-style:normal}
-  .hero p.sub{font-size:16px;color:#d6e2ec;max-width:520px}
-  .news{margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--orange);border-radius:12px;padding:15px 17px}
-  .news .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange2)}
-  .news .t{font-size:15.5px;font-weight:800;color:#fff;margin:5px 0 9px;line-height:1.25}
-  .news .row{display:flex;gap:20px;flex-wrap:wrap}
-  .news .row .n{font-size:22px;font-weight:900;color:#fff;line-height:1}
-  .news .row .n small{display:block;font-size:9.5px;font-weight:700;color:#a8c0d2;text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
-  .card{background:#fff;border-radius:16px;padding:28px 26px;box-shadow:0 22px 60px rgba(0,0,0,.28)}
-  .card .lock{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
-  .card h2{color:var(--navy);font-size:21px;font-weight:800;line-height:1.15}
-  .card p.small{font-size:13.5px;color:#56606c;margin:8px 0 17px}
-  .field{margin-bottom:13px}
-  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--navy2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-  .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font-family:inherit;font-size:15px;color:var(--ink);background:var(--bege2);transition:border .15s,background .15s}
-  .field input:focus,.field select:focus{outline:none;border-color:var(--orange);background:#fff}
-  button.cta{width:100%;border:none;background:var(--orange);color:#fff;font-family:inherit;font-weight:800;font-size:16px;letter-spacing:.01em;padding:16px;border-radius:10px;cursor:pointer;margin-top:8px;transition:transform .08s,background .15s;box-shadow:0 8px 20px rgba(255,117,31,.35)}
-  button.cta:hover{background:#ff5e00}
-  button.cta:active{transform:scale(.99)}
-  .formnote{font-size:11.5px;color:#7a8169;text-align:center;margin-top:12px}
-  [data-dq-error]{display:none;font-size:14px;font-weight:600;border-radius:10px;padding:12px;margin-top:12px;background:#fde6da;color:#b3450a}
-  [data-dq-error].dq-visible{display:block}
-  footer{background:var(--navy2);color:#c4d5e1;text-align:center;padding:24px 0;font-size:12.5px}
-  footer b{color:#fff}
-  @media(max-width:820px){
-    header.hero{min-height:auto;padding:40px 0}
-    .hero-grid{grid-template-columns:1fr;gap:28px}
-    .hero h1{font-size:31px}
-  }
-h1,h2,h3,h4{font-family:'Bricolage Grotesque','Hanken Grotesk',system-ui,sans-serif}</style>
-  <!-- Rastreamento comum do DQ (cookies, sessão de UTM, preferências). NÃO REMOVER -->
-  <script src="/assets/js/dq-cookies.js"></script>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página movida — Dissecando Questões</title>
+<link rel="canonical" href="https://site.dissecandoquestoes.com/lps/bio-dqif/">
+<!-- Página desativada em 24/12/2026 (decisão do Manoel de 23/12/2026: as páginas do IF fora do mapa de endereços saem do ar). Leva para a bio do IF (lps/bio-dqif) mantendo os parâmetros do endereço (UTMs, fbclid)
+     e acrescenta redir_de=<página antiga>, que identifica de onde veio o redirecionamento. -->
+<script>(function(){var base="https://site.dissecandoquestoes.com/lps/bio-dqif/",de="lps/expansaoif";try{var q=location.search?location.search.slice(1).split("&"):[],p=[],i;for(i=0;i<q.length;i++){if(q[i]&&q[i].indexOf("redir_de=")!==0)p.push(q[i]);}p.push("redir_de="+encodeURIComponent(de));location.replace(base+"?"+p.join("&")+(location.hash||""));}catch(e){location.href=base+"?redir_de="+encodeURIComponent(de);}})();</script>
+<meta http-equiv="refresh" content="0;url=https://site.dissecandoquestoes.com/lps/bio-dqif/?redir_de=lps%2Fexpansaoif">
 </head>
 <body>
-
-<!-- ═══════════ ÁREA VISUAL (hero + notícia + form) — EDITE À VONTADE ═══════════ -->
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="badge"><span class="dot"></span> Para professores · Novo PAC · Expansão 2026</div>
-      <h1>São <em>2.989 vagas já autorizadas</em> em institutos que ainda não abriram edital. Uma delas pode ser a sua</h1>
-      <p class="sub">Vinte e quatro Institutos Federais receberam vagas pelas Portarias MEC nº 657/2026 e Conjunta MGI/MEC nº 41/2026 e ainda não publicaram edital. <b>Quatro deles já contrataram banca</b>, que é o último degrau antes da publicação. Deixe seu contato e entre no <b>Grupo de Novidades IF</b>, onde eu aviso cada movimentação do seu instituto no dia em que ela acontece.</p>
-
-      <div class="news">
-        <div class="k">● Notícia · MEC · 06/07/2026</div>
-        <div class="t">24 novos campi de IFs autorizados a funcionar</div>
-        <div class="row">
-          <div class="n">24<small>Novos campi</small></div>
-          <div class="n">12<small>Estados</small></div>
-          <div class="n">754<small>Unidades no país</small></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="lock">🔓 Para quem dá aula e quer parar de recomeçar</span>
-      <h2>Qual Instituto Federal vai ser o seu?</h2>
-      <p class="small">Se você já dá aula e ainda depende de contrato temporário, de processo seletivo de substituto ou de carga horária que muda a cada semestre, o radar mostra onde está a sua saída: as vagas de Professor EBTT e de TAE já autorizadas, instituto por instituto, e o que falta para cada edital sair.</p>
-      <p class="small">Escolha o seu instituto e eu te mostro o cenário dele agora.</p>
-
-      <!-- NÃO REMOVER (contrato CRM): dq-lead-form + data-secao + data-slug ligam ao lead-capture.js.
-           Final pós-cadastro = "Link externo" no CRM (https://wa.link/vagasif). -->
-      <form class="dq-lead-form" data-secao="lps" data-slug="expansaoif">
-        <div class="field">
-          <label for="instituto">Qual IF você quer conquistar?</label>
-          <!-- NÃO REMOVER: campo extra "instituto" (já cadastrado no CRM) -->
-          <select id="instituto" name="instituto" required>
-            <option value="Ver todos / ainda decidindo" selected>Quero ver todos / ainda decidindo</option>
-            <option value="IFRJ (RJ)">IFRJ — RJ</option>
-            <option value="IFSC (SC)">IFSC — SC</option>
-            <option value="IFBA (BA)">IFBA — BA</option>
-            <option value="IF Baiano (BA)">IF Baiano — BA</option>
-            <option value="IFMG (MG)">IFMG — MG</option>
-            <option value="IFNMG (MG)">IFNMG — MG</option>
-            <option value="IF Sudeste MG (MG)">IF Sudeste MG — MG</option>
-            <option value="IFSULDEMINAS (MG)">IFSULDEMINAS — MG</option>
-            <option value="IFTM (MG)">IFTM — MG</option>
-            <option value="CEFET-MG (MG)">CEFET-MG — MG</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="nome">Nome</label>
-          <!-- NÃO REMOVER: name="nome" obrigatório -->
-          <input type="text" id="nome" name="nome" placeholder="Seu nome" required autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="whatsapp">WhatsApp (com DDD)</label>
-          <!-- NÃO REMOVER: name="whatsapp" obrigatório -->
-          <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required autocomplete="tel" inputmode="numeric">
-        </div>
-        <!-- NÃO REMOVER: botão de envio (texto é livre) -->
-        <button type="submit" class="cta">QUERO VER O RADAR DO MEU IF →</button>
-        <div class="formnote">Você entra no Grupo de Novidades IF e passa a receber cada movimentação do seu instituto no dia em que ela acontece. Seus dados ficam só com a equipe Dissecando Questões.</div>
-        <!-- NÃO REMOVER: caixinha de erro do lead-capture.js -->
-        <div data-dq-error></div>
-      </form>
-    </div>
-  </div>
-</header>
-
-<footer>
-  <div class="wrap">
-    <b>Dissecando Questões</b> · Prof. Manoel Machado &nbsp;·&nbsp; @dissecadordequestoes<br>
-    Aula ao vivo toda quinta às 20h · Novas Vagas nos IFs: Professor &amp; TAE
-  </div>
-</footer>
-
-<!-- NÃO REMOVER (contrato CRM): motor da captação. Redireciona conforme o final
-     pós-cadastro cadastrado no CRM (aqui: Link externo = https://wa.link/vagasif). -->
-<script src="../../assets/js/lead-capture.js"></script>
+<p style="font-family:system-ui,sans-serif;text-align:center;margin-top:3rem">Esta página mudou de endereço. <a href="https://site.dissecandoquestoes.com/lps/bio-dqif/?redir_de=lps%2Fexpansaoif">Clique aqui se não for redirecionado</a>.</p>
 </body>
 </html>

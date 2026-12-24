@@ -38,7 +38,7 @@ Superior e Perícia Criminal.
 - Nunca tom genérico de infoproduto — professor falando com professor
 
 ## Estrutura (v2 — seções)
-URLs no formato **/{secao}/{pagina}/** (ex: `/captacao/radar/`).
+URLs no formato **/{secao}/{pagina}/** (ex: `/grupo/noticias-dqif/`).
 - **Seção** = primeiro nível da URL, criada na tela do CRM (botão "Seções"
   na aba Captação Externa). Seção é SÓ endereço — não herda comportamento.
   Acessar `/{secao}/` sozinho dá 404 (não criar index de seção).
@@ -68,7 +68,7 @@ da página (o `tipo_final` cadastrado no CRM — o **Kit da Página** no card da
 página já indica o template recomendado; em caso de dúvida, ele é a fonte):
 
 - **`_TEMPLATE-CAPTACAO/` → Gate.** Libera o conteúdo na hora, na própria
-  página (ex: `/captacao/radar/`). Contrato: `form.dq-lead-form`
+  página (ex: `/brinde/ifs-por-disciplina/`). Contrato: `form.dq-lead-form`
   (`data-secao`/`data-slug` + `nome`/`whatsapp`/`email` + extras),
   `lead-capture.js`, `[data-dq-error]` e o gate `#dataZone` / `dq:unlock`.
 - **`_TEMPLATE-CAPTACAO-REDIRECT/` → Redirect.** Após o cadastro leva pra
@@ -96,11 +96,10 @@ Regras dos moldes:
 - **Venda = Path A é o padrão.** O molde de venda roteia o checkout via
   `data-dq-checkout` + `/assets/js/checkout-links.js`: o `href` é um fallback
   PRONTO (fail-open, ainda leva os UTMs) e o CRM roteia por campanha quando há
-  config de checkout cadastrada. As LPs vivas em Path A são `lps/banco`,
-  `lps/dossie` e `lps/mapa` (as três com config de checkout no CRM).
-  `aula/oportunidade` ainda NÃO tem botão de compra nem config de checkout —
-  quando ganhar CTA de venda, adicionar `data-dq-checkout` + `checkout-links.js`
-  E cadastrar a config de checkout no CRM (passo pareado).
+  config de checkout cadastrada. A LP de referência em Path A é
+  `lps/mentoria-dossie-dqif` (com config de checkout no CRM). Página que ganhar
+  CTA de venda recebe `data-dq-checkout` + `checkout-links.js` E a config de
+  checkout cadastrada no CRM (passo pareado).
 - Passo a passo não-técnico da designer: **`MANUAL-DESIGNER.md`** na raiz.
 
 ## CTAs de WhatsApp (D3 — regra dura)
@@ -163,7 +162,7 @@ pushar. O CRM não tem campos de texto para páginas externas.
   com `data-secao` + `data-slug`: envia nome/whatsapp/email + campos
   extras + UTMs da URL pro CRM. A resposta decide o final:
   - **Conteúdo**: `{unlock:true}` → o script dispara o evento `dq:unlock`
-    no `document` (a página escuta e revela o conteúdo — ex: /captacao/radar/)
+    no `document` (a página escuta e revela o conteúdo — ex: /brinde/ifs-por-disciplina/)
     e revela elementos `[data-dq-gate]` automaticamente.
   - **Link externo / Obrigado / Brinde**: `{redirect}` → navegação.
   - Página desativada no CRM → mensagem amigável no próprio formulário.
@@ -180,4 +179,4 @@ pushar. O CRM não tem campos de texto para páginas externas.
   POST no link de acionamento da automação e a tag é aplicada dentro
   dela. Nunca colocar tag, link de acionamento ou segredo no repo.
 - Editar final/campos/campanha/automação = tela do CRM; editar copy = HTML.
-- Página de referência (gate de conteúdo + campo extra): `/captacao/radar/`.
+- Página de referência (gate de conteúdo + campo extra): `/brinde/ifs-por-disciplina/`.

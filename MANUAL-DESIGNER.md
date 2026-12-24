@@ -21,7 +21,7 @@ Escolha pelo que a página faz:
 
 - **Gate → `_TEMPLATE-CAPTACAO`** — página que **libera o conteúdo na hora**,
   ali mesmo, assim que a pessoa se cadastra (o conteúdo aparece na própria
-  página). Ex.: `/captacao/radar/`.
+  página). Ex.: `/brinde/ifs-por-disciplina/`.
 - **Redirect → `_TEMPLATE-CAPTACAO-REDIRECT`** — página que, depois do
   cadastro, **manda a pessoa pra outro lugar**: Obrigado, Link externo ou
   Brinde. Não revela nada na própria página; leva pra próxima.
@@ -41,8 +41,8 @@ e a página é a pasta de dentro. **Apague o `README.txt` da cópia** depois de
 ler (ele é do molde; se ficar na pasta, é publicado junto com a página).
 
 Exemplo: a partir de `_TEMPLATE-CAPTACAO`, para publicar em
-`site.dissecandoquestoes.com/captacao/radar/`, o arquivo final é
-`captacao/radar/index.html`.
+`site.dissecandoquestoes.com/brinde/ifs-por-disciplina/`, o arquivo final é
+`brinde/ifs-por-disciplina/index.html`.
 
 > A `secao` precisa existir no CRM antes (o Manoel cria no botão **Seções**).
 > Peça a ele se não tiver certeza.
