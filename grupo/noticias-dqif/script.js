@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // Página captacao/padrao — comportamento ESPECÍFICO da página:
+  // Página grupo/noticias-dqif (era captacao/padrao) — comportamento ESPECÍFICO da página:
   //   (1) scroll suave dos CTAs [data-scroll-form] até o formulário;
   //   (2) ping de visita (fire-and-forget).
   //
@@ -9,11 +9,11 @@
   // acionamento do UnniChat NÃO vivem mais aqui — migraram para o contrato v2
   // (form.dq-lead-form + /assets/js/lead-capture.js). O UnniChat agora é acionado
   // pelo SERVIDOR do CRM (não mais no browser). O final pós-cadastro é governado
-  // pela tela do CRM (tipo_final=link_externo → destino /obrigado/padrao/).
+  // pela tela do CRM (tipo_final=link_externo → destino /obrigado/padrao-dqif/).
 
   var SUPABASE_URL = "https://kqvwmmiguoqfuseabmtt.supabase.co";
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdndtbWlndW9xZnVzZWFibXR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1Mjc2MTAsImV4cCI6MjA4OTEwMzYxMH0.61Qh2PKIHXJDtWHXiG-l5-u3NSKYUu9q25om2ABzG2o";
-  var PAGINA = "captacao/padrao";
+  var PAGINA = "grupo/noticias-dqif";
 
   // ------- botões de scroll para o form -------
   function scrollToForm(ev) {
