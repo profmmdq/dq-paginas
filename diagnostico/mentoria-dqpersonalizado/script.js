@@ -8,7 +8,7 @@
 
   var SB = "https://kqvwmmiguoqfuseabmtt.supabase.co";
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdndtbWlndW9xZnVzZWFibXR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1Mjc2MTAsImV4cCI6MjA4OTEwMzYxMH0.61Qh2PKIHXJDtWHXiG-l5-u3NSKYUu9q25om2ABzG2o";
-  var PAGINA = "quiz/mentoria-dqpersonalizado";
+  var PAGINA = "diagnostico/mentoria-dqpersonalizado";
   var RASCUNHO = "dq_diagnostico_personalizado";
 
   var ANCORA =
