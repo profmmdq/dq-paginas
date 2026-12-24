@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T17:05:43.130Z",
- "commit": "8a6f772",
+ "gerado_em": "2026-12-24T17:24:22.469Z",
+ "commit": "27afd2f",
  "paginas": [
   {
    "endereco": "aula",
@@ -374,13 +374,13 @@
   {
    "endereco": "lps/dossie",
    "tipo": "redirecionamento",
-   "destino": "lps/mentoria-dossie-if",
+   "destino": "lps/mentoria-dossie-dqif",
    "desde": "23/12/2026"
   },
   {
    "endereco": "lps/dossie-if-1-ano",
    "tipo": "redirecionamento",
-   "destino": "lps/mentoria-dossie-if",
+   "destino": "lps/mentoria-dossie-dqif",
    "desde": null
   },
   {
@@ -392,7 +392,7 @@
   {
    "endereco": "lps/dossiebio",
    "tipo": "redirecionamento",
-   "destino": "lps/mentoria-dossie-if",
+   "destino": "lps/mentoria-dossie-dqif",
    "desde": "23/12/2026"
   },
   {
@@ -428,7 +428,7 @@
    ]
   },
   {
-   "endereco": "lps/mentoria-dossie-if",
+   "endereco": "lps/mentoria-dossie-dqif",
    "tipo": "ativa",
    "titulo": "Mentoria Dossiê IF: sua vaga no IF não é de quem estuda mais. É de quem tem método.",
    "formulario": false,
@@ -436,6 +436,12 @@
     "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
     "https://checkout.dissecandoquestoes.com.br/pl/dossie-if-professor-e-tae-2-anos"
    ]
+  },
+  {
+   "endereco": "lps/mentoria-dossie-if",
+   "tipo": "redirecionamento",
+   "destino": "lps/mentoria-dossie-dqif",
+   "desde": null
   },
   {
    "endereco": "lps/missao-if",
@@ -524,6 +530,12 @@
   },
   {
    "endereco": "obrigado/padrao",
+   "tipo": "redirecionamento",
+   "destino": "obrigado/padrao-dqif",
+   "desde": null
+  },
+  {
+   "endereco": "obrigado/padrao-dqif",
    "tipo": "ativa",
    "titulo": "Parabéns! Cadastro realizado — Dissecando Questões",
    "formulario": false,
@@ -594,13 +606,13 @@
   {
    "endereco": "venda/dossie",
    "tipo": "redirecionamento",
-   "destino": "lps/mentoria-dossie-if",
+   "destino": "lps/mentoria-dossie-dqif",
    "desde": "23/12/2026"
   },
   {
    "endereco": "venda/dossie-institucional",
    "tipo": "redirecionamento",
-   "destino": "lps/mentoria-dossie-if",
+   "destino": "lps/mentoria-dossie-dqif",
    "desde": "23/12/2026"
   },
   {
@@ -611,6 +623,12 @@
   },
   {
    "endereco": "video/padrao",
+   "tipo": "redirecionamento",
+   "destino": "video/padrao-dqif",
+   "desde": null
+  },
+  {
+   "endereco": "video/padrao-dqif",
    "tipo": "ativa",
    "titulo": "O Erro Silencioso que reprova até os professores mais experientes — Dissecando Questões",
    "formulario": false,
