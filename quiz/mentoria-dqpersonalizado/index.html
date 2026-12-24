@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W5TCMGSW');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Estratégico · Mentoria Individual | Dissecando Questões</title>
+<meta name="description" content="Responda o diagnóstico em cerca de 7 minutos e receba uma leitura honesta do seu momento de preparação para o concurso que você escolheu.">
+<link rel="canonical" href="https://site.dissecandoquestoes.com/quiz/mentoria-dqpersonalizado/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://site.dissecandoquestoes.com/quiz/mentoria-dqpersonalizado/">
+<meta property="og:title" content="Diagnóstico Estratégico · Mentoria Individual">
+<meta property="og:description" content="Responda o diagnóstico em cerca de 7 minutos e receba uma leitura honesta do seu momento de preparação para o concurso que você escolheu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --profunda:#2e1a33; --ameixa:#5b2a5e; --malva:#8e6a93; --malva-clara:#c9b3cd;
+  --linha:#dccfd9; --marfim:#f8f3ec; --papel:#fffdf9; --ocre:#c9973a; --laranja:#f67828;
+  --claro:#edf2f5; --erro:#a3261f;
+  --serif:'Fraunces',Georgia,serif; --sans:'Figtree',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--marfim);color:var(--profunda);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+em{font-style:italic;font-weight:500;color:var(--ameixa)}
+.rotulo{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ameixa)}
+
+.topo{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--linha)}
+.topo .rotulo:last-child{text-align:right}
+
+.palco{max-width:1080px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.palco.so{grid-template-columns:minmax(0,680px);justify-content:center}
+main{min-width:0}
+
+/* abertura */
+.abertura h1{font-size:clamp(40px,6.2vw,68px);margin:18px 0 22px}
+.abertura p{max-width:58ch;margin:0 0 16px}
+.recebe{border-top:1px solid var(--profunda);margin:34px 0 8px}
+.recebe div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.recebe b{font-family:var(--serif);font-weight:600;font-size:19px}
+.recebe span{color:var(--ameixa)}
+.tempo{font-size:14px;color:var(--ameixa);margin-top:14px}
+
+/* passos */
+.passos{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 30px}
+.passos li{flex:1;min-width:0}
+.passos button{width:100%;background:none;border:0;border-top:3px solid var(--linha);padding:9px 0 0;text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--malva);cursor:default;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.passos button.feito{border-color:var(--malva);color:var(--ameixa);cursor:pointer}
+.passos button.atual{border-color:var(--profunda);color:var(--profunda)}
+.passos button.feito:hover{color:var(--profunda)}
+
+.secao h2{font-size:clamp(30px,4.2vw,44px);margin:6px 0 10px}
+.secao .lead{color:var(--ameixa);max-width:56ch;margin:0 0 30px}
+
+.q{border:0;padding:0;margin:0 0 30px;min-width:0}
+.q[hidden]{display:none}
+.q legend,.q>label.t{display:block;padding:0;font-weight:600;font-size:18px;margin-bottom:4px}
+.q .dica{font-size:14.5px;color:var(--ameixa);margin:0 0 10px}
+.q .opc{font-weight:400;font-size:13px;color:var(--malva);margin-left:6px}
+.campo{width:100%;background:var(--papel);border:1px solid var(--malva-clara);border-radius:6px;padding:13px 14px;margin-top:6px}
+textarea.campo{min-height:110px;resize:vertical}
+.campo:focus-visible,.op input:focus-visible+span,.nota input:focus-visible+span,.bt:focus-visible,.passos button:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+
+.ops{display:grid;gap:8px;margin-top:8px}
+.ops.col2{grid-template-columns:1fr 1fr}
+.op{position:relative;display:block;cursor:pointer}
+.op input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;gap:12px;min-height:48px;padding:11px 14px;background:var(--papel);border:1px solid var(--linha);border-radius:6px;transition:background .15s,border-color .15s,color .15s}
+.op span::before{content:"";flex:none;width:16px;height:16px;border:1.5px solid var(--malva);border-radius:50%;background:var(--papel)}
+.op.multi span::before{border-radius:3px}
+.op:hover span{border-color:var(--malva)}
+.op input:checked+span{background:var(--profunda);border-color:var(--profunda);color:var(--claro)}
+.op input:checked+span::before{border-color:var(--claro);background:var(--claro);box-shadow:inset 0 0 0 3px var(--profunda)}
+.op input:disabled+span{opacity:.45;cursor:not-allowed}
+
+.escala{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-top:10px}
+.nota{position:relative;cursor:pointer}
+.nota input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.nota span{display:grid;place-items:center;height:46px;background:var(--papel);border:1px solid var(--linha);border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.nota input:checked+span{background:var(--profunda);border-color:var(--profunda);color:var(--claro)}
+.pontas{display:flex;justify-content:space-between;font-size:13px;color:var(--ameixa);margin-top:6px}
+
+.erro{color:var(--erro);font-size:14px;font-weight:600;margin:8px 0 0}
+.q.falta .campo,.q.falta .op span,.q.falta .nota span{border-color:var(--erro)}
+
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;padding-top:24px;border-top:1px solid var(--linha)}
+.bt{border:0;border-radius:6px;padding:15px 26px;font-weight:700;cursor:pointer;background:var(--profunda);color:var(--claro)}
+.bt:hover{background:var(--ameixa)}
+.bt.cta{background:var(--laranja);color:var(--profunda);font-size:18px;padding:17px 30px}
+.bt.cta:hover{background:#ff8a3f}
+.bt.volta{background:none;color:var(--ameixa);padding:15px 4px;font-weight:600}
+.bt.volta:hover{background:none;color:var(--profunda)}
+
+/* ficha */
+.ficha{position:sticky;top:24px;background:var(--papel);border:1px solid var(--profunda);padding:22px 22px 8px;box-shadow:0 14px 30px -22px rgba(46,26,51,.5)}
+.ficha h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:4px 0 14px}
+.ancora{background:var(--profunda);color:var(--claro);padding:26px 26px 24px;margin:0 0 22px;border-radius:6px}
+.ancora .rotulo{color:var(--malva-clara)}
+.ancora p{margin:8px 0 0;max-width:52ch}
+.ancora .soma{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.ancora .soma small{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--malva-clara);margin-left:6px}
+.ancora .pct{border-top:1px solid rgba(237,242,245,.25);margin-top:18px;padding-top:16px}
+.ancora .pct b{color:var(--ocre);font-weight:700}
+.ficha dl{margin:0}
+.ficha div{padding:7px 0;border-top:1px solid var(--linha)}
+.ficha dt{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--malva)}
+.ficha dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere;min-height:1.5em}
+.ficha dd.vazio{color:var(--malva-clara);font-weight:400}
+
+.fim h1{font-size:clamp(36px,5.4vw,56px);margin:16px 0 18px}
+.fim p{max-width:56ch}
+.fim .ficha{position:static;margin-top:30px;max-width:460px}
+.aviso{border-left:3px solid var(--ocre);padding:4px 0 4px 14px;font-size:15px;color:var(--ameixa);margin:22px 0}
+
+@media (max-width:860px){
+  .palco{grid-template-columns:minmax(0,1fr);gap:36px;padding:28px 18px 72px}
+  .ficha{position:static}
+  .passos button{font-size:0;padding-top:0}
+  .duas,.ops.col2{grid-template-columns:1fr}
+  .recebe div{grid-template-columns:1fr;gap:2px}
+  .escala{grid-template-columns:repeat(6,1fr)}
+  .topo{padding:14px 18px}
+  .topo .rotulo:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.erro-envio{color:var(--erro);font-weight:600;margin:16px 0 0}
+.bt:disabled{opacity:.6;cursor:wait}
+main:focus{outline:none}
+.passos button:disabled{cursor:default}
+[hidden]{display:none!important}
+</style>
+  <!-- Rastreamento comum do DQ (cookies, sessão de UTM, preferências). NÃO REMOVER -->
+  <script src="/assets/js/dq-cookies.js"></script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- EDITE À VONTADE: textos do cabeçalho -->
+<header class="topo">
+  <span class="rotulo">Dissecando Questões</span>
+  <span class="rotulo">Preparação personalizada para concursos</span>
+</header>
+
+<!-- NÃO REMOVER: o script monta as seções do diagnóstico dentro de #main e a ficha dentro de #lado -->
+<div class="palco so" id="palco">
+  <main id="main" tabindex="-1"></main>
+  <aside id="lado" hidden></aside>
+</div>
+
+<!-- EDITE À VONTADE: texto da tela de abertura. O botão com data-comecar é contrato: NÃO REMOVER -->
+<template id="abertura">
+  <div class="abertura">
+    <span class="rotulo">Diagnóstico estratégico · Mentoria individual</span>
+    <h1>Antes do plano, o retrato honesto do <em>seu</em> momento.</h1>
+    <p>Aqui é o Manoel. Este formulário é a porta de entrada do Conselho, a mentoria individual para quem quer ser aprovado em um concurso específico e precisa de direção, não de mais conteúdo.</p>
+    <p>Você responde com franqueza, sem certo ou errado. Com as respostas eu enxergo sua rotina, suas escolhas e onde os acertos estão travando.</p>
+    <div class="recebe">
+      <div><b>O diagnóstico</b><span>Uma leitura do seu momento de preparação, com os gargalos que mais pesam e o que fazer primeiro.</span></div>
+      <div><b>A resposta</b><span>Se a mentoria individual faz sentido para você agora, ou qual caminho combina mais com o seu momento.</span></div>
+      <div><b>O sigilo</b><span>Suas respostas são usadas só nesta avaliação.</span></div>
+    </div>
+    <div class="nav"><span class="tempo">6 partes · cerca de 7 minutos</span><button type="button" class="bt cta" data-comecar>Começar o diagnóstico</button></div>
+  </div>
+</template>
+
+<!-- NÃO REMOVER: perguntas, ficha e envio ao CRM -->
+<script src="./script.js"></script>
+</body>
+</html>
