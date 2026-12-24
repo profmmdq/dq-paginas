@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T17:24:22.469Z",
- "commit": "27afd2f",
+ "gerado_em": "2026-12-24T17:27:43.560Z",
+ "commit": "04a0b68",
  "paginas": [
   {
    "endereco": "aula",
@@ -317,6 +317,13 @@
    "checkout": []
   },
   {
+   "endereco": "diagnostico/mentoria-dqpersonalizado",
+   "tipo": "ativa",
+   "titulo": "Diagnóstico Estratégico · Mentoria Individual | Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
    "endereco": "lps/banco",
    "tipo": "ativa",
    "titulo": "Banco de Questões Ultraselecionadas IF — Dissecando Questões",
@@ -566,13 +573,6 @@
    "endereco": "quiz/mentoria",
    "tipo": "ativa",
    "titulo": "Diagnóstico de Qualificação · O Conselho IF — Dissecando Questões",
-   "formulario": false,
-   "checkout": []
-  },
-  {
-   "endereco": "quiz/mentoria-dqpersonalizado",
-   "tipo": "ativa",
-   "titulo": "Diagnóstico Estratégico · Mentoria Individual | Dissecando Questões",
    "formulario": false,
    "checkout": []
   },
