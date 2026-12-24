@@ -116,7 +116,33 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 .assina{display:flex;align-items:center;gap:18px}
 .assina img{width:76px;height:76px;object-fit:cover;object-position:center 12%;border-radius:6px;background:var(--linha);flex:none}
 
+/* dados para o pagamento */
+.dados{display:grid;gap:18px;margin-top:22px}
+.dados label{display:block;font-weight:600}
+.dados .campo{display:block;width:100%;font:inherit;color:inherit;background:var(--papel);border:1px solid var(--malva-clara);border-radius:6px;padding:13px 14px;margin-top:6px}
+.dados .campo:focus-visible,.dados .op input:focus-visible+span,.dados button:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
+.dados .duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dados fieldset{border:0;padding:0;margin:0;min-width:0}
+.dados legend{padding:0;font-weight:600;margin-bottom:8px}
+.dados .ops{display:grid;gap:8px}
+.dados .op{position:relative;display:block;cursor:pointer;font-weight:400}
+.dados .op input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.dados .op span{display:flex;align-items:center;gap:12px;min-height:48px;padding:11px 14px;background:var(--papel);border:1px solid var(--linha);border-radius:6px}
+.dados .op span::before{content:"";flex:none;width:16px;height:16px;border:1.5px solid var(--malva);border-radius:50%;background:var(--papel)}
+.dados .op input:checked+span{background:var(--profunda);border-color:var(--profunda);color:var(--claro)}
+.dados .op input:checked+span::before{border-color:var(--claro);background:var(--claro);box-shadow:inset 0 0 0 3px var(--profunda)}
+.dados button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;background:var(--laranja);color:var(--profunda);padding:17px 30px;border-radius:6px}
+.dados button:disabled{opacity:.6;cursor:wait}
+.dados [data-dq-error]{display:none;color:#a3261f;font-weight:600}
+.dados [data-dq-error].dq-visible{display:block}
+.dados .nota{font-size:14.5px;color:var(--ameixa);font-weight:400}
+.recebido{border-left:3px solid var(--ocre);padding:6px 0 6px 16px;margin-top:22px}
+.recebido b{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
+.falar{display:block;margin-top:10px;font-size:15px;color:var(--ameixa)}
+.falar a{color:var(--ameixa);font-weight:600}
+
 @media (max-width:640px){
+  .dados .duas{grid-template-columns:1fr}
   .abre{grid-template-columns:1fr}
   .abre .foto{display:none}
   .cards{grid-template-columns:1fr}
@@ -234,11 +260,59 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
     </div>
     <div class="fecho">
       <small>Garantia incondicional de 7 dias.</small>
-      <!-- NÃO REMOVER (contrato) o atributo data-dq-checkout: é por ele que o checkout-links.js troca o
-           href pelo checkout cadastrado no CRM. O href abaixo é o link pronto usado enquanto não há
-           checkout cadastrado: hoje leva ao WhatsApp. -->
-      <a data-dq-checkout href="https://wa.me/5521999634117" class="bt" target="_blank" rel="noopener">Quero entrar na mentoria</a>
+      <a class="bt" href="#dados">Quero entrar na mentoria</a>
     </div>
+  </section>
+
+  <!-- Dados para o pagamento. Final "Conteúdo" no CRM: depois do envio, o aviso abaixo aparece. -->
+  <section id="dados">
+    <span class="rotulo">Para gerar o seu link de pagamento</span>
+    <h2>Seus <em>dados</em></h2>
+    <p>Com eles eu gero a sua cobrança e envio o link de pagamento no seu WhatsApp.</p>
+
+    <!-- NÃO REMOVER (contrato CRM): a classe dq-lead-form + data-secao + data-slug ligam este form ao
+         lead-capture.js. Os campos cpf e forma_pagamento são campos extras cadastrados na página no CRM:
+         os valores das opções precisam ser iguais aos do cadastro. -->
+    <form class="dq-lead-form dados" data-secao="lps" data-slug="mentoria-conselho-dqpersonalizado" id="formDados">
+      <!-- NÃO REMOVER (contrato CRM): name="nome" e name="whatsapp" são obrigatórios -->
+      <label>Nome completo
+        <input class="campo" type="text" name="nome" placeholder="Como está no seu documento" required autocomplete="name">
+      </label>
+      <div class="duas">
+        <label>CPF
+          <input class="campo" type="text" name="cpf" id="cpf" placeholder="000.000.000-00" required inputmode="numeric" autocomplete="off" maxlength="14">
+        </label>
+        <label>WhatsApp com DDD
+          <input class="campo" type="tel" name="whatsapp" placeholder="(00) 00000-0000" required autocomplete="tel" inputmode="numeric">
+        </label>
+      </div>
+      <label>E-mail
+        <input class="campo" type="email" name="email" placeholder="seu@email.com" required autocomplete="email">
+      </label>
+      <fieldset>
+        <legend>Como você prefere pagar?</legend>
+        <div class="ops">
+          <label class="op"><input type="radio" name="forma_pagamento" value="À vista" required><span>R$ 2.499 à vista</span></label>
+          <label class="op"><input type="radio" name="forma_pagamento" value="12x no cartão"><span>12x de R$ 249,90 no cartão</span></label>
+          <label class="op"><input type="radio" name="forma_pagamento" value="Recorrente mensal"><span>R$ 350 por mês no recorrente</span></label>
+        </div>
+      </fieldset>
+      <span class="nota">Seus dados são usados só para gerar a cobrança e liberar o seu acesso.</span>
+      <!-- NÃO REMOVER (contrato CRM): o botão de envio -->
+      <button type="submit">Enviar meus dados</button>
+      <!-- NÃO REMOVER (contrato CRM): onde o lead-capture.js escreve as mensagens de erro -->
+      <div data-dq-error></div>
+    </form>
+
+    <!-- NÃO REMOVER (contrato CRM): aparece depois do envio (final = Conteúdo) -->
+    <div id="dataZone" class="recebido" style="display:none">
+      <b>Dados recebidos.</b>
+      Vou gerar a sua cobrança e enviar o link de pagamento no seu WhatsApp.
+    </div>
+
+    <!-- NÃO REMOVER (contrato) o atributo data-dq-checkout: quando houver checkout cadastrado no CRM,
+         o checkout-links.js troca este href. Hoje ele leva ao WhatsApp. -->
+    <span class="falar">Prefere falar comigo antes? <a data-dq-checkout href="https://wa.me/5521999634117" target="_blank" rel="noopener">Chamar no WhatsApp</a></span>
   </section>
 
   <div class="assina">
@@ -289,6 +363,48 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
       .catch(function () { /* código inválido ou sem rede: fica a página do produto */ });
   })();
 </script>
+
+<!-- NÃO REMOVER: máscara e conferência do CPF antes do envio, e o aviso depois dele. -->
+<script>
+  (function () {
+    "use strict";
+    var form = document.getElementById("formDados"), cpf = document.getElementById("cpf");
+    if (!form || !cpf) return;
+    function digitos(v) { return (v || "").replace(/\D/g, "").slice(0, 11); }
+    function mascara(d) {
+      if (d.length > 9) return d.slice(0, 3) + "." + d.slice(3, 6) + "." + d.slice(6, 9) + "-" + d.slice(9);
+      if (d.length > 6) return d.slice(0, 3) + "." + d.slice(3, 6) + "." + d.slice(6);
+      if (d.length > 3) return d.slice(0, 3) + "." + d.slice(3);
+      return d;
+    }
+    function cpfValido(d) {
+      if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+      for (var t = 9; t < 11; t++) {
+        var soma = 0;
+        for (var i = 0; i < t; i++) soma += Number(d[i]) * (t + 1 - i);
+        if (((soma * 10) % 11) % 10 !== Number(d[t])) return false;
+      }
+      return true;
+    }
+    cpf.addEventListener("input", function () { cpf.value = mascara(digitos(cpf.value)); cpf.setCustomValidity(""); });
+    // Roda antes do lead-capture.js: CPF inválido não é enviado.
+    // Registrado no document, em captura e antes do lead-capture.js, que escuta no mesmo ponto.
+    document.addEventListener("submit", function (e) {
+      if (e.target !== form || cpfValido(digitos(cpf.value))) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      cpf.setCustomValidity("Confira o CPF: o número não é válido.");
+      cpf.reportValidity();
+    }, true);
+    document.addEventListener("dq:unlock", function () {
+      form.style.display = "none";
+      var zona = document.getElementById("dataZone");
+      if (zona) { zona.style.display = "block"; if (zona.scrollIntoView) zona.scrollIntoView({ block: "center" }); }
+    });
+  })();
+</script>
+
+<!-- NÃO REMOVER (contrato CRM): o motor da captação. -->
+<script src="../../assets/js/lead-capture.js"></script>
 
 <!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela config do CRM
      (data-secao/data-slug) e anexa os UTMs do visitante. -->
