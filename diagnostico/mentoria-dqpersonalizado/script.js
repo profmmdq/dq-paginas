@@ -212,8 +212,8 @@
       var primeiro = texto(S.a.nome).trim().split(/\s+/)[0];
       palco.className = "palco so"; lado.hidden = true;
       main.innerHTML = '<div class="fim"><span class="rotulo">Diagnóstico recebido</span>' +
-        "<h1>Pronto" + (primeiro ? ", " + esc(primeiro) : "") + ". Agora é <em>comigo</em>.</h1>" +
-        "<p>Suas respostas chegaram. A equipe vai chamar você no WhatsApp informado para a conversa de diagnóstico, que já começa pelo que você respondeu aqui.</p>" +
+        "<h1>Pronto" + (primeiro ? ", " + esc(primeiro) : "") + ". Suas respostas <em>chegaram</em>.</h1>" +
+        "<p>Você vai receber, pela nossa equipe, um retorno com o diagnóstico do próprio Prof. Manoel, no WhatsApp informado.</p>" +
         fichaHTML() + "</div>";
     } else if (S.step === 0) {
       palco.className = "palco so"; lado.hidden = true;
