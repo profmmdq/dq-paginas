@@ -136,6 +136,11 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 .dados [data-dq-error]{display:none;color:#a3261f;font-weight:600}
 .dados [data-dq-error].dq-visible{display:block}
 .dados .nota{font-size:14.5px;color:var(--ameixa);font-weight:400}
+.dados .aceite-termos{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-weight:400;font-size:15px;color:var(--ameixa);cursor:pointer}
+.dados .aceite-termos input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--profunda);cursor:pointer}
+.dados .aceite-termos a{color:var(--ameixa);font-weight:600}
+.rodape{margin-top:28px;font-size:14px;color:var(--ameixa)}
+.rodape a{color:var(--ameixa)}
 .recebido{border-left:3px solid var(--ocre);padding:6px 0 6px 16px;margin-top:22px}
 .recebido b{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
 .falar{display:block;margin-top:10px;font-size:15px;color:var(--ameixa)}
@@ -297,7 +302,12 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
           <label class="op"><input type="radio" name="forma_pagamento" value="Recorrente mensal"><span>R$ 350 por mês no recorrente</span></label>
         </div>
       </fieldset>
-      <span class="nota">Seus dados são usados só para gerar a cobrança e liberar o seu acesso.</span>
+      <!-- Aceite dos termos (LGPD). O campo aceite_termos é um campo extra cadastrado na página no CRM:
+           o aceite fica registrado no evento do cadastro, com a data e a hora. NÃO REMOVER. -->
+      <label class="aceite-termos">
+        <input type="checkbox" name="aceite_termos" value="sim" required>
+        <span>Li e aceito os <a href="../../termos-de-uso/" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="../../politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>, e autorizo o uso do meu nome, CPF, WhatsApp e e-mail para gerar a cobrança e liberar o meu acesso.</span>
+      </label>
       <!-- NÃO REMOVER (contrato CRM): o botão de envio -->
       <button type="submit">Enviar meus dados</button>
       <!-- NÃO REMOVER (contrato CRM): onde o lead-capture.js escreve as mensagens de erro -->
@@ -322,6 +332,9 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
       <span>Dissecando Questões · Preparação personalizada para concursos</span>
     </div>
   </div>
+
+  <!-- EDITE À VONTADE: rodapé com os termos -->
+  <p class="rodape"><a href="../../termos-de-uso/" target="_blank" rel="noopener">Termos de Uso</a> · <a href="../../politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a></p>
 
 </main>
 
