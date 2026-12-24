@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T19:42:45.728Z",
- "commit": "fd6e122",
+ "gerado_em": "2026-12-24T20:44:25.138Z",
+ "commit": "fb09496",
  "paginas": [
   {
    "endereco": "aula",
@@ -52,12 +52,9 @@
   },
   {
    "endereco": "aula/interativa/dossie",
-   "tipo": "ativa",
-   "titulo": "Dossiê IF — O programa de preparação mais completo para os Institutos Federais",
-   "formulario": false,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/checkout/lnc-grupos2-dossie-if-2-anos"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "aula/julho",
@@ -67,19 +64,15 @@
   },
   {
    "endereco": "aula/julho2",
-   "tipo": "ativa",
-   "titulo": "Aula liberada Vagas IF · O mapa das próximas oportunidades",
-   "formulario": false,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/pay/dossie-if"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "aula/oportunidade",
-   "tipo": "ativa",
-   "titulo": "Aula Oportunidade IF 2026/2027 — Dissecando Questões",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "aula/panorama-vagas",
@@ -204,34 +197,27 @@
   },
   {
    "endereco": "captacao/aula-quarta",
-   "tipo": "ativa",
-   "titulo": "Aula ao vivo do IF · toda quinta, às 20h · Dissecando Questões",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/black-posse-if",
-   "tipo": "ativa",
-   "titulo": "Black da Posse no IF · Grupo VIP: Mentoria Dossiê IF",
-   "formulario": true,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/pay/black-3-anos",
-    "https://checkout.dissecandoquestoes.com.br/pay/black-if-1-ano"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/black-posse-if/obrigado",
-   "tipo": "ativa",
-   "titulo": "Falta 1 passo: entre no grupo VIP da Black | Dissecando Questões",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/grupo",
-   "tipo": "ativa",
-   "titulo": "Grupo de Novidades IF · Dissecando Questões",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/metodo-plataforma",
@@ -241,17 +227,15 @@
   },
   {
    "endereco": "captacao/novo-dossie",
-   "tipo": "ativa",
-   "titulo": "Live de lançamento da Nova Plataforma 2027 IF | Prof. Manoel Machado",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/novo-dossie/obrigado",
-   "tipo": "ativa",
-   "titulo": "Falta só um passo | Lançamento da Nova Plataforma 2027 IF",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/padrao",
@@ -289,31 +273,27 @@
   },
   {
    "endereco": "captacao/radar",
-   "tipo": "ativa",
-   "titulo": "Vagas nos Institutos Federais 2026 · IFRJ · IFSC · Bahia · Minas — Dissecando Questões",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/seedf",
-   "tipo": "ativa",
-   "titulo": "Aulão SEEDF | Prof. Manoel Machado",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/teste",
-   "tipo": "ativa",
-   "titulo": "Teste de Formulário — DQ",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "captacao/teste/obrigado",
-   "tipo": "ativa",
-   "titulo": "Cadastro recebido — DQ",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "diagnostico/mentoria-dqpersonalizado",
@@ -331,12 +311,9 @@
   },
   {
    "endereco": "lps/banco",
-   "tipo": "ativa",
-   "titulo": "Banco de Questões Ultraselecionadas IF — Dissecando Questões",
-   "formulario": false,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/checkout/trafegopaginabanco-if"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "lps/bio-dez",
@@ -353,17 +330,15 @@
   },
   {
    "endereco": "lps/bio-dqif-b",
-   "tipo": "ativa",
-   "titulo": "Dissecando Questões | Instituto Federal | Links",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "lps/bio-dqif/black",
-   "tipo": "ativa",
-   "titulo": "Dissecando Questões | Black da Posse no IF | Links",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "lps/bio-dqpc",
@@ -416,10 +391,9 @@
   },
   {
    "endereco": "lps/expansaoif",
-   "tipo": "ativa",
-   "titulo": "Vagas nos Institutos Federais 2026 · Grupo de Novidades IF · Dissecando Questões",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "lps/ifg-dissertativa",
@@ -433,12 +407,9 @@
   },
   {
    "endereco": "lps/mapa",
-   "tipo": "ativa",
-   "titulo": "Mapa das Questões do IF — saiba onde focar seu estudo · Dissecando Questões",
-   "formulario": false,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/checkout/trafego-pagina-mapa-das-questoes"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "lps/mentoria-conselho-dqpersonalizado",
@@ -492,17 +463,15 @@
   },
   {
    "endereco": "lps/Radar-Editais",
-   "tipo": "ativa",
-   "titulo": "Radar de Editais IF · Dissecando Questões",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "lps/vagasif",
-   "tipo": "ativa",
-   "titulo": "Radar das Vagas nos Institutos Federais 2026 — Dissecando Questões",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "lps/vitalicio-alda",
@@ -583,10 +552,9 @@
   },
   {
    "endereco": "quiz/dissecador",
-   "tipo": "ativa",
-   "titulo": "Teste Dissecador: sua preparação para EBTT e TAE tem direção? · Dissecando Questões",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "quiz/mentoria",
@@ -597,10 +565,9 @@
   },
   {
    "endereco": "quiz/padrao",
-   "tipo": "ativa",
-   "titulo": "Quiz — Dissecando Questões",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqif",
+   "desde": "24/12/2026"
   },
   {
    "endereco": "quiz/pericia",
@@ -619,7 +586,7 @@
   {
    "endereco": "venda/banco",
    "tipo": "redirecionamento",
-   "destino": "lps/banco",
+   "destino": "lps/bio-dqif",
    "desde": null
   },
   {
@@ -637,7 +604,7 @@
   {
    "endereco": "venda/mapa",
    "tipo": "redirecionamento",
-   "destino": "lps/mapa",
+   "destino": "lps/bio-dqif",
    "desde": null
   },
   {
