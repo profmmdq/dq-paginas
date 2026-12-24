@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T18:45:50.114Z",
- "commit": "3ba9dca",
+ "gerado_em": "2026-12-24T19:07:29.157Z",
+ "commit": "2631ba5",
  "paginas": [
   {
    "endereco": "aula",
@@ -439,6 +439,13 @@
    "checkout": [
     "https://checkout.dissecandoquestoes.com.br/checkout/trafego-pagina-mapa-das-questoes"
    ]
+  },
+  {
+   "endereco": "lps/mentoria-conselho-dqpersonalizado",
+   "tipo": "ativa",
+   "titulo": "Mentoria Individual O Conselho | Dissecando Questões",
+   "formulario": false,
+   "checkout": []
   },
   {
    "endereco": "lps/mentoria-dossie-dqif",
