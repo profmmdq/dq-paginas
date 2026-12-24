@@ -119,7 +119,9 @@ for (const nome of nomes) {
   if (html !== null && !previa.imagem) avisos.push(`${nome}: o destino não tem imagem de prévia (og:image).`);
   const novo = pagina(base, nome, previa);
   const arquivo = join(pasta, "index.html");
-  if (existsSync(arquivo) && readFileSync(arquivo, "utf8") === novo) continue;
+  // Compara sem olhar o fim de linha: no Windows o git pode entregar os arquivos com CRLF.
+  const lf = (t) => t.replace(/\r\n/g, "\n");
+  if (existsSync(arquivo) && lf(readFileSync(arquivo, "utf8")) === lf(novo)) continue;
   mudancas.push(`${existsSync(arquivo) ? "atualiza" : "cria"}  ${nome}/`);
   if (!conferir) { mkdirSync(pasta, { recursive: true }); writeFileSync(arquivo, novo); }
 }
