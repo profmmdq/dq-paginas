@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T18:45:34.976Z",
- "commit": "5165299",
+ "gerado_em": "2026-12-24T18:45:50.114Z",
+ "commit": "3ba9dca",
  "paginas": [
   {
    "endereco": "aula",
@@ -255,10 +255,9 @@
   },
   {
    "endereco": "captacao/padrao",
-   "tipo": "ativa",
-   "titulo": "Aula do Plano de 3 Passos para professores que querem o IF · Dissecando Questões",
-   "formulario": true,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "grupo/noticias-dqif",
+   "desde": null
   },
   {
    "endereco": "captacao/pc-guia-formacoes",
@@ -321,6 +320,13 @@
    "tipo": "ativa",
    "titulo": "Diagnóstico Estratégico · Mentoria Individual | Dissecando Questões",
    "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "grupo/noticias-dqif",
+   "tipo": "ativa",
+   "titulo": "Aula do Plano de 3 Passos para professores que querem o IF · Dissecando Questões",
+   "formulario": true,
    "checkout": []
   },
   {
@@ -550,6 +556,12 @@
   },
   {
    "endereco": "pesquisa/padrao",
+   "tipo": "redirecionamento",
+   "destino": "pesquisa/padrao-dqif",
+   "desde": null
+  },
+  {
+   "endereco": "pesquisa/padrao-dqif",
    "tipo": "ativa",
    "titulo": "Diagnóstico Rápido — Oportunidade da Década para se tornar Professor do IF",
    "formulario": false,
