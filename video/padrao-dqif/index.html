@@ -164,7 +164,7 @@
 
   /* ---- CTA: aponta para a pesquisa, preservando os params ---- */
   try {
-    var ctaUrl = "https://app.dissecandoquestoes.com/pesquisa/padrao" + window.location.search;
+    var ctaUrl = "https://site.dissecandoquestoes.com/pesquisa/padrao-dqif/" + window.location.search;
     var ctas = document.querySelectorAll("[data-dq-cta]");
     for (var i = 0; i < ctas.length; i++) { ctas[i].setAttribute("href", ctaUrl); }
   } catch (e) {}

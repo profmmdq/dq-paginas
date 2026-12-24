@@ -7,7 +7,7 @@
 
   var SUPA = "https://kqvwmmiguoqfuseabmtt.supabase.co";
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdndtbWlndW9xZnVzZWFibXR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1Mjc2MTAsImV4cCI6MjA4OTEwMzYxMH0.61Qh2PKIHXJDtWHXiG-l5-u3NSKYUu9q25om2ABzG2o";
-  var PAGINA = "pesquisa/padrao";
+  var PAGINA = "pesquisa/padrao-dqif";
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -539,7 +539,7 @@
       })
       .then(function (res) {
         try { setLeadCookie(res && res.lead_id); } catch (e) {}
-        try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "SurveyCompleted", content_name: PAGINA }); } catch (e) {}
+        try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "SurveyCompleted", content_name: "pesquisa/padrao" }); } catch (e) {}
         redirectToBrinde(normalizedWa);
       })
       .catch(function () {
