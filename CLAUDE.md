@@ -46,6 +46,12 @@ URLs no formato **/{secao}/{pagina}/** (ex: `/captacao/radar/`).
 - Página de obrigado (quando o final é "obrigado"): subpasta própria
   `/{secao}/{pagina}/obrigado/index.html` com copy estática (convenção —
   o CRM redireciona pra ela; não há override).
+- **Links curtos** (`/<nome>`, ex.: `/diagnostico-equipe`): cada um tem uma pasta de topo com
+  `index.html` GERADA por `node scripts/gerar-links-curtos.mjs` (marca `<meta name="dq-link-curto">`).
+  Ela existe só para o link mostrar título, descrição e imagem do destino no WhatsApp; o
+  encaminhamento é o mesmo do `404.html`. Não editar à mão nem tratar como seção. Criou link
+  curto no CRM ou mudou a prévia de um destino: rodar o script e subir por PR (o link novo já
+  funciona antes disso, só sem a prévia).
 - Slugs de topo RESERVADOS (não criar seção com esses nomes): `assets`,
   `iscas` (aposentada), `templates`.
 - CSS é inline por página (dentro do `<style>` de cada `index.html`);
