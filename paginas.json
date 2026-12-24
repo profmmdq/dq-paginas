@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T16:52:43.516Z",
- "commit": "9247754",
+ "gerado_em": "2026-12-24T17:05:43.130Z",
+ "commit": "8a6f772",
  "paginas": [
   {
    "endereco": "aula",
@@ -554,6 +554,13 @@
    "endereco": "quiz/mentoria",
    "tipo": "ativa",
    "titulo": "Diagnóstico de Qualificação · O Conselho IF — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "quiz/mentoria-dqpersonalizado",
+   "tipo": "ativa",
+   "titulo": "Diagnóstico Estratégico · Mentoria Individual | Dissecando Questões",
    "formulario": false,
    "checkout": []
   },
