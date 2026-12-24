@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T20:51:45.732Z",
- "commit": "b5e9783",
+ "gerado_em": "2026-12-24T20:57:59.385Z",
+ "commit": "533b949",
  "paginas": [
   {
    "endereco": "aula",
@@ -397,13 +397,9 @@
   },
   {
    "endereco": "lps/ifg-dissertativa",
-   "tipo": "ativa",
-   "titulo": "Missão IFG · Professor EBTT e TAE · Dissecando Questões",
-   "formulario": false,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
-    "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "lps/missao-ifg",
+   "desde": null
   },
   {
    "endereco": "lps/mapa",
@@ -449,6 +445,16 @@
    "checkout": [
     "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
     "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-iff-1-ano"
+   ]
+  },
+  {
+   "endereco": "lps/missao-ifg",
+   "tipo": "ativa",
+   "titulo": "Missão IFG · Professor EBTT e TAE · Dissecando Questões",
+   "formulario": false,
+   "checkout": [
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
+    "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano"
    ]
   },
   {
