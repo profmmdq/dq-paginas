@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T20:57:59.385Z",
- "commit": "533b949",
+ "gerado_em": "2026-12-24T22:34:47.266Z",
+ "commit": "74ed457",
  "paginas": [
   {
    "endereco": "aula",
@@ -310,6 +310,13 @@
    "checkout": []
   },
   {
+   "endereco": "grupo/noticias-dqpericia",
+   "tipo": "ativa",
+   "titulo": "Grupo de Novidades · DQ Perícia",
+   "formulario": false,
+   "checkout": []
+  },
+  {
    "endereco": "lps/banco",
    "tipo": "redirecionamento",
    "destino": "lps/bio-dqif",
@@ -342,8 +349,21 @@
   },
   {
    "endereco": "lps/bio-dqpc",
+   "tipo": "redirecionamento",
+   "destino": "lps/bio-dqpericia",
+   "desde": null
+  },
+  {
+   "endereco": "lps/bio-dqpericia",
    "tipo": "ativa",
    "titulo": "Perícia Criminal | Perito com Método — Links",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "lps/bio-dqpersonalizado",
+   "tipo": "ativa",
+   "titulo": "Bio · DQ Concursos Personalizado",
    "formulario": false,
    "checkout": []
   },
@@ -386,7 +406,7 @@
   {
    "endereco": "lps/dossiepc",
    "tipo": "redirecionamento",
-   "destino": "lps/bio-dqpc",
+   "destino": "lps/bio-dqpericia",
    "desde": "24/12/2026"
   },
   {
@@ -423,6 +443,13 @@
     "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
     "https://checkout.dissecandoquestoes.com.br/pl/dossie-if-professor-e-tae-2-anos"
    ]
+  },
+  {
+   "endereco": "lps/mentoria-dossie-dqpericia",
+   "tipo": "ativa",
+   "titulo": "Mentoria Dossiê · DQ Perícia",
+   "formulario": false,
+   "checkout": []
   },
   {
    "endereco": "lps/mentoria-dossie-if",
@@ -537,6 +564,13 @@
    "checkout": []
   },
   {
+   "endereco": "obrigado/padrao-dqpericia",
+   "tipo": "ativa",
+   "titulo": "Obrigado · DQ Perícia",
+   "formulario": false,
+   "checkout": []
+  },
+  {
    "endereco": "pesquisa/padrao",
    "tipo": "redirecionamento",
    "destino": "pesquisa/padrao-dqif",
@@ -546,6 +580,13 @@
    "endereco": "pesquisa/padrao-dqif",
    "tipo": "ativa",
    "titulo": "Diagnóstico Rápido — Oportunidade da Década para se tornar Professor do IF",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "pesquisa/padrao-dqpericia",
+   "tipo": "ativa",
+   "titulo": "Pesquisa · DQ Perícia",
    "formulario": false,
    "checkout": []
   },
@@ -622,6 +663,20 @@
    "endereco": "video/padrao-dqif",
    "tipo": "ativa",
    "titulo": "O Erro Silencioso que reprova até os professores mais experientes — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "video/padrao-dqpericia",
+   "tipo": "ativa",
+   "titulo": "Vídeo · DQ Perícia",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "video/padrao-dqpersonalizado",
+   "tipo": "ativa",
+   "titulo": "Vídeo · DQ Concursos Personalizado",
    "formulario": false,
    "checkout": []
   }
