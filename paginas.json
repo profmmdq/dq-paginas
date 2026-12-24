@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-24T19:07:29.157Z",
- "commit": "2631ba5",
+ "gerado_em": "2026-12-24T19:16:23.185Z",
+ "commit": "743a605",
  "paginas": [
   {
    "endereco": "aula",
@@ -444,7 +444,7 @@
    "endereco": "lps/mentoria-conselho-dqpersonalizado",
    "tipo": "ativa",
    "titulo": "Mentoria Individual O Conselho | Dissecando Questões",
-   "formulario": false,
+   "formulario": true,
    "checkout": []
   },
   {
