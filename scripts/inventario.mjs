@@ -22,7 +22,9 @@ function pastasComPagina(dir, saida = []) {
     const caminho = join(dir, nome);
     if (!statSync(caminho).isDirectory()) continue;
     try {
-      if (statSync(join(caminho, "index.html")).isFile()) saida.push(caminho);
+      // Página de link curto (scripts/gerar-links-curtos.mjs) não é página do site: o CRM já lista os links.
+      const pagina = join(caminho, "index.html");
+      if (statSync(pagina).isFile() && !readFileSync(pagina, "utf8").includes('name="dq-link-curto"')) saida.push(caminho);
     } catch { /* pasta sem página */ }
     pastasComPagina(caminho, saida);
   }
