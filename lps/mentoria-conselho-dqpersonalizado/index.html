@@ -173,7 +173,8 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 
 <!-- Página do Conselho (vertical Personalizado). Sem ?p= na URL, é a página do produto.
      Com ?p=<código>, vira a proposta personalizada de quem passou pelo diagnóstico: o script do fim
-     lê ./propostas/<código>.json e preenche o nome, a ficha e o diagnóstico. -->
+     busca a proposta e preenche o nome, a ficha e o diagnóstico. A proposta vem do CRM, gerada pela
+     leitura do diagnóstico; as primeiras, feitas à mão, ficam em ./propostas/<código>.json. -->
 <header class="topo">
   <span class="rotulo">Dissecando Questões</span>
   <span class="rotulo">Preparação personalizada para concursos</span>
@@ -213,7 +214,7 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 
   <div class="aceite so-proposta" hidden>
     <span class="rotulo">Resultado da seleção</span>
-    <h2>Você foi <em id="aceite">aceita</em> na Mentoria Individual O Conselho.</h2>
+    <h2 id="tituloAceite">Seu ingresso na Mentoria Individual O Conselho foi <em>aprovado</em>.</h2>
     <p>Com esse perfil, a mentoria individual faz sentido para você agora. Abaixo está o que você recebe e como seguimos.</p>
   </div>
 
@@ -338,7 +339,8 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 
 </main>
 
-<!-- NÃO REMOVER: proposta personalizada. Lê ./propostas/<código>.json quando a URL traz ?p=<código>. -->
+<!-- NÃO REMOVER: proposta personalizada. Quando a URL traz ?p=<código>, busca a proposta: primeiro em
+     ./propostas/<código>.json (as feitas à mão) e, se não houver, no CRM (fn_proposta_publica). -->
 <script>
   (function () {
     "use strict";
@@ -346,8 +348,18 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
     if (!/^[a-z0-9-]{6,40}$/.test(cod)) return;
     function $(id) { return document.getElementById(id); }
     function el(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
+    var SB = "https://kqvwmmiguoqfuseabmtt.supabase.co";
+    var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdndtbWlndW9xZnVzZWFibXR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1Mjc2MTAsImV4cCI6MjA4OTEwMzYxMH0.61Qh2PKIHXJDtWHXiG-l5-u3NSKYUu9q25om2ABzG2o";
+    function doCrm() {
+      return fetch(SB + "/rest/v1/rpc/fn_proposta_publica", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON },
+        body: JSON.stringify({ p_codigo: cod })
+      }).then(function (r) { if (!r.ok) throw new Error("sem proposta"); return r.json(); });
+    }
     fetch("propostas/" + cod + ".json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("sem proposta"); return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error("sem arquivo"); return r.json(); })
+      .catch(doCrm)
       .then(function (d) {
         if (!d || !d.nome) return;
         // Proposta de uma pessoa: fora dos buscadores.
@@ -367,7 +379,12 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
           var p = el("p"); p.appendChild(el("b", x.titulo)); p.appendChild(el("span", x.texto)); w.appendChild(p); g.appendChild(w);
         });
         $("primeiroPasso").textContent = d.primeiro_passo || "";
-        if (d.aceite) $("aceite").textContent = d.aceite;
+        // Proposta feita à mão pode trazer "aceita" ou "aceito"; sem isso, vale a frase neutra da página.
+        if (d.aceite) {
+          var t = $("tituloAceite"); t.textContent = "";
+          t.appendChild(document.createTextNode("Você foi ")); t.appendChild(el("em", d.aceite));
+          t.appendChild(document.createTextNode(" na Mentoria Individual O Conselho."));
+        }
         if (d.reuniao_inicial) $("passoReuniao").textContent = d.reuniao_inicial;
         if (d.preparacao) $("passoPreparacao").textContent = d.preparacao;
         var blocos = document.querySelectorAll(".so-proposta");
