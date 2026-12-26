@@ -15,7 +15,7 @@
     '<div class="ancora"><span class="rotulo">Antes da última pergunta</span>' +
     "<p>A remuneração média dos cargos públicos fica entre R$ 8 mil e R$ 20 mil por mês. Somando os 12 salários, o 13º e as férias, isso representa:</p>" +
     '<p class="soma">R$ 106 mil a R$ 266 mil<small>por ano</small></p>' +
-    '<p class="pct">O investimento na mentoria, de R$ 2.499, equivale a <b>entre 0,9% e 2,3%</b> do que você recebe só no primeiro ano de cargo.</p></div>';
+    '<p class="pct">O investimento na mentoria, de R$ 2.997, equivale a <b>entre 1,1% e 2,8%</b> do que você recebe só no primeiro ano de cargo.</p></div>';
 
   var SECOES = [
     { id: "voce", nome: "Você", titulo: "Primeiro, <em>quem</em> é você", lead: "Só o necessário para eu saber com quem estou falando e como responder.",
@@ -64,7 +64,7 @@
         { id: "resultado", t: "area", p: "Ao final da mentoria, o que você quer conseguir fazer que hoje não consegue?", dica: "Ex.: usar bem o pouco tempo que tenho, revisar sem me perder, chegar a 85% de acertos na minha banca." },
         { id: "tentou", t: "area", p: "O que você já tentou e não funcionou?", opc: "opcional" },
         { id: "compromisso", t: "escala", p: "De 0 a 10, qual é o seu compromisso com essa aprovação nos próximos 12 meses?", pontas: ["Estou só sondando", "É a minha prioridade"] },
-        { id: "investimento", t: "radio", antes: ANCORA, p: "O Conselho · Mentoria Individual dura 12 meses. Se você tiver o perfil, como prefere investir?", ops: ["R$ 2.499 à vista", "12x de R$ 249,90 no cartão", "R$ 350 por mês no recorrente, sem comprometer o limite do cartão", "Quero entender melhor antes de decidir", "Agora não é o momento para investir"] },
+        { id: "investimento", t: "radio", antes: ANCORA, p: "O Conselho · Mentoria Individual dura 12 meses. Se você tiver o perfil, como prefere investir?", ops: ["R$ 2.997 à vista", "12x de R$ 299,70 no cartão", "R$ 350 por mês no recorrente, sem comprometer o limite do cartão", "Quero entender melhor antes de decidir", "Agora não é o momento para investir"] },
         { id: "origem", t: "radio", col2: 1, p: "Como você chegou até aqui?", ops: ["Anúncio", "Instagram", "YouTube", "WhatsApp", "Indicação", "Já sou ou fui aluno do Dissecando Questões"] }
       ] }
   ];
