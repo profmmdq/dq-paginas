@@ -65,16 +65,17 @@ footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 footer a{text-underline-offset:4px}
 .mentor{background:#111;color:#edf2f5}
 .mentor figure{width:min(100%,480px);margin:auto}
-.mentor .retrato{display:block;position:relative;mask-image:radial-gradient(ellipse 54% 58% at 50% 48%,#000 50%,transparent 94%),linear-gradient(transparent,#000 8%);mask-composite:intersect}
+.mentor .retrato{display:block;position:relative;mask-image:radial-gradient(ellipse 65% 65% at 50% 48%,#000 54%,transparent 84%),linear-gradient(transparent,#000 10% 83%,transparent),linear-gradient(90deg,transparent,#000 20% 83%,transparent);mask-composite:intersect}
 .retrato img,.face img{width:100%;height:auto}
-/* A posição acompanha o brasão nas duas versões da mesma foto. */
+/* Cada máscara acompanha a posição da insígnia em seu retrato. */
 .retrato::after,.face::after{
  content:"";position:absolute;inset:0;pointer-events:none;
  background:var(--foto) center/100% 100% no-repeat;
  filter:blur(clamp(1.3px,.2vw,2px));
  mask-image:radial-gradient(ellipse 11% 11% at 73% 88%,#000 77%,transparent);
 }
-.retrato{--foto:url(foto-perfil-pericia.jpg)}
+.retrato{--foto:url(img/perito-mesa.jpg)}
+.retrato::after{mask-image:radial-gradient(ellipse 5.6% 7.6% at 53% 80.5%,#000 70%,transparent)}
 .face{--foto:url(img/busto-perito.webp);overflow:hidden}
 .mentor strong{display:block;font-size:23px;line-height:1.2}
 .stats{display:flex;gap:22px;margin-top:20px;border-top:1px solid #b0bcc5;padding-top:16px;font-size:15px}
@@ -229,7 +230,7 @@ details[open] p{animation:abrir .2s var(--ease)}
 </div></section>
 <section class="band mentor dark"><div class="wrap row">
 <figure data-in>
-  <span class="retrato"><img loading="lazy" src="foto-perfil-pericia.jpg" width="1080" height="1080" alt="Prof. Manoel Machado com a camisa de perito criminal"></span>
+  <span class="retrato"><img loading="lazy" src="img/perito-mesa.jpg" width="1120" height="960" alt="Manoel Machado à mesa com o distintivo de perito criminal"></span>
   <figcaption>Manoel Machado, ex-perito criminal.</figcaption>
 </figure>
 <div><span class="tag">Seu professor</span><h2>Prof. Manoel Machado</h2><p>Fui perito criminal e hoje dou aulas para quem está se preparando para a carreira. Nas aulas, mostro como ler o edital e transformar as questões da banca em prioridades de estudo.</p>
