@@ -1,17 +1,284 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow">
-<title>Pesquisa · DQ Perícia</title>
+<meta charset="UTF-8"><!-- NÃO REMOVER (contrato CRM) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- NÃO REMOVER (contrato CRM) -->
+<title>Pesquisa de preparação · DQ Perícia</title>
+<meta name="description" content="Responda à pesquisa e receba o mini-guia gratuito com um plano de estudo de 1 a 2 horas por dia para a Perícia.">
 <link rel="canonical" href="https://site.dissecandoquestoes.com/pesquisa/padrao-dqpericia/">
-<!-- Página criada VAZIA em 24/12/2026, por ordem do Manoel, para o endereço, o cadastro no CRM e os links
-     curtos já existirem. Não tem conteúdo nem formulário ainda.
-     Quando o conteúdo vier: as perguntas da pesquisa da Perícia precisam estar cadastradas no CRM antes; a página envia o endereço dela para a resposta entrar na vertical certa. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://site.dissecandoquestoes.com/pesquisa/padrao-dqpericia/">
+<meta property="og:title" content="Pesquisa de preparação · DQ Perícia">
+<meta property="og:description" content="Responda à pesquisa e receba o mini-guia gratuito com um plano de estudo de 1 a 2 horas por dia para a Perícia.">
+<meta property="og:image" content="https://site.dissecandoquestoes.com/pesquisa/padrao-dqpericia/og.jpg">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="./simbolo.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Hanken+Grotesk:wght@400;500;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{
+  --preto: #111111;
+  --cinza: #edf2f5;
+  --acao: #f67828;
+  --acao-hover: #f89a5e;
+  --texto-escuro-2: #a3a6a9;
+  --linha-escuro: rgba(237,242,245,.18);
+  --fonte-tela-titulo: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  --fonte-tela-corpo: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-tela-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--preto);color:var(--cinza);font:18px/1.48 var(--fonte-tela-corpo)}
+.wrap{width:min(1120px,90%);margin:auto}
+header,footer,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.key,figcaption{font:500 12px/1.5 var(--fonte-tela-mono);letter-spacing:.05em;text-transform:uppercase}
+header{padding:24px 0;border-bottom:1px solid var(--linha-escuro)}
+header img{width:48px;height:48px}
+header:after{content:"";height:12px;width:65px;background:repeating-linear-gradient(-55deg,var(--acao) 0 5px,transparent 5px 9px)}
+footer{padding:32px 0 96px;color:var(--texto-escuro-2);border-top:1px solid var(--linha-escuro);font-size:12px}
+.hero{display:grid;align-items:center;gap:32px;padding:32px 0 64px}
+.key{justify-content:start}
+.key:before{content:"";width:28px;height:3px;background:var(--acao)}
+h1,h2,h3{font:800 clamp(44px,7.1vw,90px)/.96 var(--fonte-tela-titulo);font-variation-settings:"wdth" 75;letter-spacing:-.035em;text-transform:uppercase;margin:24px 0;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:clamp(32px,5vw,58px)}
+h3{font-size:28px}
+p{max-width:56ch;margin:16px 0 24px}
+a{color:inherit}
+.cta,button[type=submit]{display:inline-block;background:var(--acao);color:var(--preto);padding:16px 24px;font:800 18px var(--fonte-tela-corpo);text-decoration:none;border:0;border-radius:8px;cursor:pointer;text-align:center}
+.cta:hover,button[type=submit]:hover{background:var(--acao-hover)}
+:focus-visible{outline:3px solid var(--acao-hover);outline-offset:4px}
+.paper{background:var(--cinza);color:var(--preto);padding:clamp(24px,4vw,48px);border-top:6px solid var(--acao);border-radius:2px}
+.paper h2{font-size:36px;margin:0 0 24px}
+figure{margin:0}
+figure img{display:block;width:100%}
+figcaption{padding:12px 0;color:var(--texto-escuro-2)}
+@media(min-width:850px){
+.hero{grid-template-columns:1.2fr 1fr;gap:6%;min-height:68vh;padding:64px 0}
+.hero>div>p{font-size:21px}
+}
+
+
+/* O retrato original se funde ao fundo sem moldura. */
+.abertura{position:relative;isolation:isolate;overflow:clip}
+.retrato{
+  position:absolute;z-index:-1;pointer-events:none;
+  width:70%;height:auto;right:-14%;top:0;
+  --laterais:linear-gradient(90deg,transparent,black 32% 67%,transparent);
+  --vertical:linear-gradient(transparent,black 10% 62%,transparent var(--fim,86%));
+  -webkit-mask-image:var(--laterais),var(--vertical);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--laterais),var(--vertical);
+  mask-composite:intersect;
+}
+.manchete{min-height:52vw;display:flex;flex-direction:column;justify-content:center}
+.manchete .key{max-width:60%;font-size:12px}
+.manchete .key:before{display:none}
+.abertura h1{font-size:clamp(30px,8vw,66px);max-width:55%;margin:12px 0;text-wrap:initial}
+@media(min-width:550px) and (max-width:849px){
+  .abertura .retrato{width:60%;right:-8%}
+  .manchete{min-height:42vw}
+  .abertura p{max-width:65%}
+}
+
+@media(min-width:850px){
+  .abertura{min-height:clamp(520px,50vw,680px)}
+  .retrato{width:58%;right:-3%;--fim:100%;top:50%;transform:translateY(-50%)}
+  .manchete{min-height:0}
+  .manchete .key{max-width:none;font-size:12px}
+  .manchete .key:before{display:block}
+  .abertura h1{font-size:clamp(62px,6.6vw,86px);max-width:100%;margin:24px 0}
+}
+/* Reserva espaço real para o aviso comum, inclusive com teclado e zoom. */
+@media(max-width:849px){
+  body:has(> [aria-label="Aviso de cookies"]){display:flex;flex-direction:column}
+  body>[aria-label="Aviso de cookies"]{position:static!important;order:-1}
+  body>header,body>.wrap>header{padding-block:12px}
+  input,textarea,select,button{scroll-margin-block:12px}
+
+  .hero{gap:16px;padding:20px 0 28px}
+  .hero h1{margin:12px 0}
+  .hero p{margin:10px 0;font-size:16px}
+  .paper{padding:18px}
+  .paper h2{font-size:30px;margin-bottom:12px}
+  header img{width:38px;height:38px}
+}
+
+
+[hidden],.hidden{display:none!important}
+.abertura{gap:0;align-content:center}
+@media(min-width:850px){
+  .abertura{grid-template-columns:55% 45%}
+  .abertura h1{font-size:clamp(52px,6vw,76px)}
+}
+
+#flowScreen,#guia{max-width:700px;padding:32px 0 96px}
+.flow-head,.pill,.back{font:500 14px var(--fonte-tela-mono)}
+.flow-head{display:flex;justify-content:space-between}
+.progress-track{height:4px;background:var(--grafite);margin:12px 0 32px}
+.progress-fill{height:100%;background:var(--acao);transition:width .2s}
+.pill{color:var(--texto-escuro-2)}
+.qtitle,#guia h2{font-size:clamp(32px,4vw,48px);margin:12px 0 24px}
+button,input,select,textarea{font:inherit}
+input,select,textarea,.opt,.btn-continue,.back{width:100%;padding:16px;border:0;border-radius:8px;color:var(--preto);background:var(--cinza);font-size:17px}
+button{cursor:pointer}
+.opt{display:flex;text-align:left;justify-content:space-between;align-items:center}
+.opt.on,.btn-continue{background:var(--acao);font-weight:700}
+.opt:hover,.btn-continue:hover{background:var(--acao-hover)}
+.check{width:20px;flex:none;visibility:hidden}
+.on .check{visibility:visible}
+.chev{width:18px;vertical-align:middle}
+.back{display:inline-block;color:inherit;width:auto;background:none;margin-top:16px;padding-left:0}
+.stack,.area-grid,.phone-wrap,.stack-tight{display:grid;gap:12px}
+.phone-wrap{grid-template-columns:auto 1fr;align-items:center}
+.phone-inp,.area-field,select{min-width:0}
+.sel-wrap{margin-top:4px}
+.chevdown,.outro-wrap{display:none}
+.outro-wrap.open{display:block}
+.field-err{border-left:4px solid var(--acao);padding-left:12px}
+textarea{resize:vertical}
+#introScreen small{display:block;margin-top:16px;font-size:16px}
+#guia ol{padding-left:24px}
+#guia li{margin-bottom:16px}
+@media print{
+  body{color:black;background:white}
+  body>header,footer,body>[aria-label="Aviso de cookies"],#guia button{display:none!important}
+  #guia{max-width:none;padding:0}
+}
+</style>
 <!-- Rastreamento comum do DQ (cookies, sessão de UTM, preferências). NÃO REMOVER -->
-<script src="/assets/js/dq-cookies.js"></script>
+  <script src="/assets/js/dq-cookies.js"></script>
 </head>
 <body>
+<header class="wrap"><img src="./simbolo.svg" alt="Dissecando Questões"> DQ Perícia</header>
+<main>
+
+<section class="wrap hero abertura" id="introScreen">
+  <div class="chamada">
+    <img class="retrato" src="./foto-perfil-pericia.jpg" width="1080" height="1080" fetchpriority="high" alt="Prof. Manoel Machado, ex-perito criminal">
+    <div class="manchete">
+      <span class="key">Diagnóstico rápido</span>
+      <h1>Como você estuda para a Perícia?</h1>
+    </div>
+
+    <p>Conte como é sua rotina e o que dificulta sua preparação. Suas respostas ajudam a equipe da DQ a conhecer quem está estudando para a Perícia.</p>
+    <p>Ao final, receba de presente o <strong>mini-guia com o plano de 1 a 2 horas por dia</strong> para organizar o estudo, resolver questões e revisar os erros.</p>
+    <button type="button" class="cta" id="startBtn">Começar diagnóstico</button>
+    <small>Usamos seu WhatsApp para vincular as respostas ao seu cadastro.</small>
+  </div>
+</section>
+<section id="flowScreen" class="wrap hidden">
+
+  <div class="flow-head">
+    <div class="flow-logo">DQ Perícia</div>
+    <span class="flow-count" id="stepCount" aria-live="polite"></span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="flow-body">
+    <!-- DATA PANEL -->
+    <div class="panel hidden" id="panelData">
+      <div class="pill pri"><span>Dados pessoais</span></div>
+      <h2 class="qtitle" id="dataLabel"></h2>
+      <div class="stack">
+        <div id="dataInputHolder"></div>
+        <p class="field-err hidden" id="dataError"></p>
+        <button class="btn-continue hidden" id="dataContinue">Continuar <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- AREA PANEL -->
+    <div class="panel hidden" id="panelArea">
+      <div class="pill pri"><span>Área de Formação</span></div>
+      <h2 class="qtitle">Qual é a sua área de formação?</h2>
+      <div class="stack">
+        <button class="cta hidden" id="retryAreas">Recarregar áreas</button>
+        <div class="area-grid">
+          <div class="area-field">
+            <label for="selGrande">Área de Formação</label>
+            <div class="sel-wrap">
+              <select class="sel" id="selGrande">
+                <option value="" disabled selected>Selecione sua área</option>
+              </select>
+              <svg class="chevdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="area-field">
+            <label for="selSub">Subárea</label>
+            <div class="sel-wrap">
+              <select class="sel" id="selSub" disabled>
+                <option value="" disabled selected>Selecione a área primeiro</option>
+              </select>
+              <svg class="chevdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="outro-wrap" id="outroWrap">
+          <div class="outro-inner">
+            <label for="areaOutro">Especifique sua área</label>
+            <input type="text" class="inp" id="areaOutro" placeholder="Digite sua área de formação">
+          </div>
+        </div>
+
+        <p class="field-err hidden" id="areaError"></p>
+        <button class="btn-continue hidden" id="areaContinue">Continuar <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- QUESTIONS PANEL -->
+    <div class="panel hidden" id="panelQuestions">
+      <div class="pill sec"><span id="qPill"></span></div>
+      <h2 class="qtitle sm" id="qLabel"></h2>
+      <div id="qBody"></div>
+    </div>
+
+    <!-- COMPLETED -->
+    <div class="completed hidden" id="panelDone">
+      <p role="status" id="status">Enviando respostas…</p>
+      <button id="retry" class="cta hidden">Tentar novamente</button>
+    </div>
+  </div>
+
+  <div class="flow-foot" id="backHolder">
+    <button class="back" id="backBtn">
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Voltar
+    </button>
+  </div>
+</section>
+
+
+<!-- Plano da DQ Perícia adaptado de captacao/pc-plano-2h. -->
+<section class="wrap hidden" id="guia">
+  <span class="key">Mini-guia · DQ Perícia</span>
+  <h2 tabindex="-1">Seu plano de 1 a 2 horas por dia</h2>
+  <p>Escolha um tema que aparece com frequência nas provas do seu cargo. Separe as questões da banca e o material daquele assunto antes de começar.</p>
+  <ol>
+    <li><strong>10 min · Defina a meta.</strong> Escreva qual dúvida quer resolver no estudo de hoje.</li>
+    <li><strong>40 min · Estude o tema.</strong> Leia o material e anote os pontos que a banca costuma cobrar.</li>
+    <li><strong>45 min · Resolva questões.</strong> Ao corrigir, identifique o que fez você escolher cada alternativa errada.</li>
+    <li><strong>15 min · Revise.</strong> Tente lembrar a resposta antes de virar cada flashcard. Separe os erros para amanhã.</li>
+    <li><strong>10 min · Registre o progresso.</strong> Anote os erros, o que precisa rever e o tema do próximo bloco.</li>
+  </ol>
+  <h3>Como organizar a semana</h3>
+  <p>De segunda a sexta, faça um bloco por dia. No sábado, resolva um simulado e corrija os erros. Reserve o domingo para descansar.</p>
+  <p>Com uma hora livre, reserve 5 minutos para a meta, 15 para a leitura, 25 para as questões, 10 para a revisão e 5 para registrar os erros.</p>
+  <button class="cta" id="imprimir">Imprimir ou salvar em PDF</button>
+</section>
+</main>
+<footer class="wrap"><span>@pericia.dissecadordequestoes</span> Prof. Manoel Machado</footer>
+
+<script src="./script.js"></script>
+<script>
+  // Mesma RPC e chave pública anon do grupo IF. Respeita a preferência de rastreio.
+  if (window.dqCookies?.permitido()) {
+    var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxdndtbWlndW9xZnVzZWFibXR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1Mjc2MTAsImV4cCI6MjA4OTEwMzYxMH0.61Qh2PKIHXJDtWHXiG-l5-u3NSKYUu9q25om2ABzG2o";
+    fetch("https://kqvwmmiguoqfuseabmtt.supabase.co/rest/v1/rpc/fn_registrar_visita", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON },
+      body: JSON.stringify({ p_pagina: dqCookies.pagina() })
+    }).catch(() => {});
+  }
+</script>
 </body>
 </html>
