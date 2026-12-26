@@ -38,12 +38,15 @@ function etiqueta(html, atributo, nome) {
 
 function previaDe(html) {
   const titulo = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1];
+  // A bio pode indicar um retrato quadrado sem trocar o card horizontal da página.
+  const retrato = etiqueta(html, "name", "dq-imagem-link-curto");
+  const lado = etiqueta(html, "name", "dq-lado-link-curto");
   return {
     titulo: etiqueta(html, "property", "og:title") || (titulo ? decodificar(titulo.replace(/\s+/g, " ").trim()) : null),
     descricao: etiqueta(html, "property", "og:description") || etiqueta(html, "name", "description"),
-    imagem: etiqueta(html, "property", "og:image"),
-    largura: etiqueta(html, "property", "og:image:width"),
-    altura: etiqueta(html, "property", "og:image:height"),
+    imagem: retrato || etiqueta(html, "property", "og:image"),
+    largura: retrato ? lado : etiqueta(html, "property", "og:image:width"),
+    altura: retrato ? lado : etiqueta(html, "property", "og:image:height"),
   };
 }
 
