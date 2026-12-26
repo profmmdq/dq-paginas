@@ -162,6 +162,15 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
   .topo .rotulo:last-child{display:none}
   .aceite{padding:28px 22px}
 }
+/* acesso ao diagnóstico (só na página do produto, sem ?p=) */
+.abre-diag{margin-top:28px}
+.abre-diag small{display:block;margin-top:12px;font-size:15px;color:var(--ameixa)}
+.diag{background:var(--profunda);color:var(--claro);border-radius:6px;padding:36px 32px}
+.diag .rotulo{color:var(--malva-clara)}
+.diag h2{color:var(--claro)}
+.diag h2 em{color:var(--ocre)}
+.diag p{max-width:54ch;color:var(--malva-clara);margin-bottom:24px}
+@media (max-width:640px){.diag{padding:28px 22px}}
 [hidden]{display:none!important}
 .so-proposta[hidden]+section{margin-top:56px}
 </style>
@@ -195,6 +204,13 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
       <span>Por <b>Prof. Manoel Machado</b></span>
       <span>Em <b id="paraData"></b></span>
     </div>
+  </div>
+
+  <!-- NÃO REMOVER: acesso ao diagnóstico. O lead da bio e da automação chega ao formulário por aqui.
+       Some na proposta personalizada (?p=), porque quem a recebe já respondeu. Texto: EDITE À VONTADE. -->
+  <div class="abre-diag so-produto">
+    <a class="bt" data-diagnostico href="/diagnostico/mentoria-dqpersonalizado/">Fazer meu diagnóstico</a>
+    <small>É o primeiro passo da mentoria. São 6 partes e leva cerca de 7 minutos.</small>
   </div>
 
   <!-- NÃO REMOVER: blocos da proposta personalizada (ficha, diagnóstico e aceite). Só aparecem com ?p=. -->
@@ -253,6 +269,14 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
       <li><p><b>Sua preparação é montada</b><span id="passoPreparacao">Para o edital escolhido, a partir da sua rotina.</span></p></li>
       <li><p><b>Seguimos juntos por 12 meses</b><span>Reuniões, WhatsApp e a plataforma, até a prova.</span></p></li>
     </ol>
+  </section>
+
+  <!-- NÃO REMOVER: segundo acesso ao diagnóstico (mesma regra do primeiro). Texto: EDITE À VONTADE. -->
+  <section class="diag so-produto">
+    <span class="rotulo">O primeiro passo</span>
+    <h2>Comece pelo <em>diagnóstico</em></h2>
+    <p>Você me conta a sua rotina, o concurso que quer e onde está travando. Com as suas respostas, eu digo se a mentoria individual faz sentido agora ou se outro caminho serve melhor.</p>
+    <a class="bt" data-diagnostico href="/diagnostico/mentoria-dqpersonalizado/">Fazer meu diagnóstico</a>
   </section>
 
   <!-- EDITE À VONTADE: investimento -->
@@ -337,6 +361,22 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 
 </main>
 
+<!-- NÃO REMOVER: leva ao diagnóstico as UTMs com que o lead chegou (bio, automação, anúncio). -->
+<script>
+  (function () {
+    "use strict";
+    var entrada = new URLSearchParams(location.search);
+    var links = document.querySelectorAll("[data-diagnostico]");
+    for (var i = 0; i < links.length; i++) {
+      var destino = new URL(links[i].href);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+        if (entrada.get(k)) destino.searchParams.set(k, entrada.get(k));
+      });
+      links[i].href = destino.href;
+    }
+  })();
+</script>
+
 <!-- NÃO REMOVER: proposta personalizada. Quando a URL traz ?p=<código>, busca a proposta: primeiro em
      ./propostas/<código>.json (as feitas à mão) e, se não houver, no CRM (fn_proposta_publica). -->
 <script>
@@ -387,6 +427,8 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
         if (d.preparacao) $("passoPreparacao").textContent = d.preparacao;
         var blocos = document.querySelectorAll(".so-proposta");
         for (var i = 0; i < blocos.length; i++) blocos[i].hidden = false;
+        var produto = document.querySelectorAll(".so-produto");
+        for (var j = 0; j < produto.length; j++) produto[j].hidden = true;
       })
       .catch(function () { /* código inválido ou sem rede: fica a página do produto */ });
   })();
