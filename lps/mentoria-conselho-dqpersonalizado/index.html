@@ -180,7 +180,7 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<!-- Página do Conselho (vertical Personalizado). Sem ?p= na URL, é a página do produto.
+<!-- Página do Conselho (vertical Personalizado). Sem ?p= na URL, é a página do produto, sem preço e sem pagamento.
      Com ?p=<código>, vira a proposta personalizada de quem passou pelo diagnóstico: o script do fim
      busca a proposta e preenche o nome, a ficha e o diagnóstico. A proposta vem do CRM, gerada pela
      leitura do diagnóstico; as primeiras, feitas à mão, ficam em ./propostas/<código>.json. -->
@@ -279,8 +279,9 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
     <a class="bt" data-diagnostico href="/diagnostico/mentoria-dqpersonalizado/">Fazer meu diagnóstico</a>
   </section>
 
-  <!-- EDITE À VONTADE: investimento -->
-  <section>
+  <!-- Preço e pagamento: só na proposta personalizada (?p=). NÃO REMOVER a classe so-proposta nem o hidden.
+       O texto é livre. -->
+  <section class="so-proposta" hidden>
     <span class="rotulo">Investimento</span>
     <h2>Como você <em>entra</em></h2>
     <div class="formas">
@@ -294,7 +295,7 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
   </section>
 
   <!-- Dados para o pagamento. Final "Conteúdo" no CRM: depois do envio, o aviso abaixo aparece. -->
-  <section id="dados">
+  <section id="dados" class="so-proposta" hidden>
     <span class="rotulo">Para gerar o seu link de pagamento</span>
     <h2>Seus <em>dados</em></h2>
     <p>Com eles eu gero a sua cobrança e envio o link de pagamento no seu WhatsApp.</p>
