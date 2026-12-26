@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-26T02:17:44.822Z",
- "commit": "d29e358",
+ "gerado_em": "2026-12-26T02:18:05.388Z",
+ "commit": "e899c45",
  "paginas": [
   {
    "endereco": "aula",
@@ -363,7 +363,7 @@
   {
    "endereco": "lps/bio-dqpersonalizado",
    "tipo": "ativa",
-   "titulo": "Bio · DQ Concursos Personalizado",
+   "titulo": "Prof. Manoel Machado · Mentoria Individual O Conselho",
    "formulario": false,
    "checkout": []
   },
@@ -676,7 +676,7 @@
   {
    "endereco": "video/padrao-dqpersonalizado",
    "tipo": "ativa",
-   "titulo": "Vídeo · DQ Concursos Personalizado",
+   "titulo": "Depois do diagnóstico · Mentoria Individual O Conselho",
    "formulario": false,
    "checkout": []
   }
