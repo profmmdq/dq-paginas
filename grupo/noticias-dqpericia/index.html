@@ -63,14 +63,25 @@ p{max-width:62ch;text-wrap:pretty}
 .close h2{max-width:22ch;margin:auto}
 footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:24px 0 64px;border-top:1px solid #4a4e52;color:#edf2f5;font-size:14px}
 footer a{text-underline-offset:4px}
-.mentor{background:#edf2f5;color:#111}
-.mentor img{width:min(100%,390px);margin:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 26%;border-radius:12px}
+.mentor{background:#111;color:#edf2f5}
+.mentor figure{width:min(100%,480px);margin:auto}
+.mentor .retrato{display:block;position:relative;mask-image:radial-gradient(ellipse 54% 58% at 50% 48%,#000 50%,transparent 94%),linear-gradient(transparent,#000 8%);mask-composite:intersect}
+.retrato img,.face img{width:100%;height:auto}
+/* A posição acompanha o brasão nas duas versões da mesma foto. */
+.retrato::after,.face::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:var(--foto) center/100% 100% no-repeat;
+ filter:blur(clamp(1.3px,.2vw,2px));
+ mask-image:radial-gradient(ellipse 11% 11% at 73% 88%,#000 77%,transparent);
+}
+.retrato{--foto:url(foto-perfil-pericia.jpg)}
+.face{--foto:url(img/busto-perito.webp);overflow:hidden}
 .mentor strong{display:block;font-size:23px;line-height:1.2}
 .stats{display:flex;gap:22px;margin-top:20px;border-top:1px solid #b0bcc5;padding-top:16px;font-size:15px}
 .stats b{display:block;font:800 32px/1.14 var(--head)}
 @media(min-width:830px){.row{grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}.mentor .row{grid-template-columns:2fr 3fr}}
-@media(max-width:600px){body{font-size:17px}header{min-height:59px}.primary{width:100%}footer{justify-content:center;font-size:13px}.mentor img{aspect-ratio:1.22}.tag{font-size:11px}}
-.mentor figcaption{font-size:14px;margin:10px auto 0;max-width:390px;color:#4a4e52}
+@media(max-width:600px){body{font-size:17px}header{min-height:59px}.primary{width:100%}footer{justify-content:center;font-size:13px}.tag{font-size:11px}}
+.mentor figcaption{font-size:14px;text-align:center;color:#edf2f5}
 .abre{display:grid;gap:22px;align-items:center;padding-block:25px 38px}
 .intro{position:relative;isolation:isolate}
 .intro h1{font-size:clamp(33px,8.6vw,60px);max-width:68%;text-wrap:initial}
@@ -170,7 +181,7 @@ details[open] p{animation:abrir .2s var(--ease)}
 <div class="intro"><span class="tag">Grupo de WhatsApp</span>
 <h1>Concursos da Perícia no seu <mark>radar</mark></h1>
 <p>Receba notícias dos editais nos estados e convites para as aulas do Prof. Manoel Machado.</p>
-<img class="face" src="img/busto-perito.webp" alt="Prof. Manoel Machado" fetchpriority="high"></div>
+<span class="face"><img src="img/busto-perito.webp" alt="Prof. Manoel Machado" fetchpriority="high"></span></div>
 <div id="convite" class="ficha white"><h2>Receba o convite</h2>
 <!-- NÃO REMOVER (contrato CRM) — a classe dq-lead-form + data-secao + data-slug
        são o que liga este form ao lead-capture.js. Sem os três, o submit é
@@ -216,8 +227,11 @@ details[open] p{animation:abrir .2s var(--ease)}
 <details><summary>Quais etapas preciso preparar?</summary><p>Confira o quadro de provas e o que elimina ou classifica. Marque as etapas que exigem treino além da prova objetiva.</p></details>
 <details><summary>Que datas devo anotar?</summary><p>Separe o prazo de inscrição, a data limite para pagar a taxa e o dia da prova. Confira também as retificações publicadas pela banca.</p></details></div>
 </div></section>
-<section class="band mentor"><div class="wrap row">
-<figure data-in><img loading="lazy" src="img/manoel-pericia.webp" alt="Manoel Machado na época em que era perito criminal"><figcaption>Manoel Machado, quando atuava como perito criminal.</figcaption></figure>
+<section class="band mentor dark"><div class="wrap row">
+<figure data-in>
+  <span class="retrato"><img loading="lazy" src="foto-perfil-pericia.jpg" width="1080" height="1080" alt="Prof. Manoel Machado com a camisa de perito criminal"></span>
+  <figcaption>Manoel Machado, ex-perito criminal.</figcaption>
+</figure>
 <div><span class="tag">Seu professor</span><h2>Prof. Manoel Machado</h2><p>Fui perito criminal e hoje dou aulas para quem está se preparando para a carreira. Nas aulas, mostro como ler o edital e transformar as questões da banca em prioridades de estudo.</p>
 <div class="stats"><span><b>+6.000</b>alunos na carreira do professor</span><span><b>+500</b>aprovados pelo Dissecando Questões</span></div>
 </div></div></section>

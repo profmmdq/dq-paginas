@@ -63,14 +63,25 @@ p{max-width:62ch;text-wrap:pretty}
 .close h2{max-width:22ch;margin:auto}
 footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:24px 0 64px;border-top:1px solid #4a4e52;color:#edf2f5;font-size:14px}
 footer a{text-underline-offset:4px}
-.mentor{background:#edf2f5;color:#111}
-.mentor img{width:min(100%,390px);margin:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 26%;border-radius:12px}
+.mentor{background:#111;color:#edf2f5}
+.mentor figure{width:min(100%,480px);margin:auto}
+.mentor .retrato{display:block;position:relative;mask-image:radial-gradient(ellipse 54% 58% at 50% 48%,#000 50%,transparent 94%),linear-gradient(transparent,#000 8%);mask-composite:intersect}
+.retrato img,.face img{width:100%;height:auto}
+/* A posição acompanha o brasão nas duas versões da mesma foto. */
+.retrato::after,.face::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:var(--foto) center/100% 100% no-repeat;
+ filter:blur(clamp(1.3px,.2vw,2px));
+ mask-image:radial-gradient(ellipse 11% 11% at 73% 88%,#000 77%,transparent);
+}
+.retrato{--foto:url(foto-perfil-pericia.jpg)}
+.face{--foto:url(img/busto-perito.webp);overflow:hidden}
 .mentor strong{display:block;font-size:23px;line-height:1.2}
 .stats{display:flex;gap:22px;margin-top:20px;border-top:1px solid #b0bcc5;padding-top:16px;font-size:15px}
 .stats b{display:block;font:800 32px/1.14 var(--head)}
 @media(min-width:830px){.row{grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}.mentor .row{grid-template-columns:2fr 3fr}}
-@media(max-width:600px){body{font-size:17px}header{min-height:59px}.primary{width:100%}footer{justify-content:center;font-size:13px}.mentor img{aspect-ratio:1.22}.tag{font-size:11px}}
-.mentor figcaption{font-size:14px;margin:10px auto 0;max-width:390px;color:#4a4e52}
+@media(max-width:600px){body{font-size:17px}header{min-height:59px}.primary{width:100%}footer{justify-content:center;font-size:13px}.tag{font-size:11px}}
+.mentor figcaption{font-size:14px;text-align:center;color:#edf2f5}
 .rig{position:relative;aspect-ratio:2.03;isolation:isolate;overflow:hidden;background:#111 url(img/forense.webp) center 56%/cover}
 .rig:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#1119,transparent 70%)}
 .rig img{position:absolute;object-fit:cover;object-position:top;border:3px solid #111;box-shadow:0 0 0 1px #9fa3a6,0 8px 14px #0006;background:#fff;border-radius:6px}
@@ -260,7 +271,7 @@ body:has(#ampliar[open]){overflow:hidden}
 <header class="wrap"><span class="logo"><img src="./simbolo.svg" alt=""> DQ Perícia</span><a class="link" href="#planos">Ver planos</a></header>
 <main>
 <section class="hero dark cover"><div class="wrap">
-<img class="face" fetchpriority="high" src="img/busto-perito.webp" alt="Prof. Manoel Machado, ex-perito criminal">
+<span class="face"><img fetchpriority="high" src="img/busto-perito.webp" alt="Prof. Manoel Machado, ex-perito criminal"></span>
 <div class="words"><span class="tag">Mentoria Dossiê Perícia</span>
 <h1>Uma hora para estudar. Por onde <mark>começar?</mark></h1>
 <p>Na Mentoria Dossiê Perícia, as provas anteriores mostram o que mais cai para o seu cargo. Você abre o cronograma e vê quais questões resolver e o que revisar.</p>
@@ -502,8 +513,11 @@ body:has(#ampliar[open]){overflow:hidden}
         <tr><td>Decidir sozinho o que mudar depois de um simulado.</td><td>Levar o resultado ao encontro com o especialista.</td></tr>
       </tbody>
     </table><a href="#planos" class="primary">Comparar os planos <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
-<section class="band mentor"><div class="wrap row">
-<figure data-in><img loading="lazy" src="img/manoel-pericia.webp" alt="Manoel Machado na época em que era perito criminal"><figcaption>Manoel Machado, quando atuava como perito criminal.</figcaption></figure>
+<section class="band mentor dark"><div class="wrap row">
+<figure data-in>
+  <span class="retrato"><img loading="lazy" src="foto-perfil-pericia.jpg" width="1080" height="1080" alt="Prof. Manoel Machado com a camisa de perito criminal"></span>
+  <figcaption>Manoel Machado, ex-perito criminal.</figcaption>
+</figure>
 <div><span class="tag">Seu professor</span><h2>Prof. Manoel Machado</h2><p>Fui perito criminal e sei quanto tempo se perde tentando decidir o que estudar. Na mentoria, você pode levar suas dúvidas aos encontros ao vivo e ajustar a preparação com base nos seus resultados.</p>
 <div class="stats"><span><b>+6.000</b>alunos na carreira do professor</span><span><b>+500</b>aprovados pelo Dissecando Questões</span></div>
 </div></div></section>
