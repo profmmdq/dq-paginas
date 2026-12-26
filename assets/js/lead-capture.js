@@ -1,5 +1,5 @@
 /*
- * lead-capture.js v3.4 — captura de leads das páginas externas (dq-paginas → CRM DQ).
+ * lead-capture.js v3.5 — captura de leads das páginas externas (dq-paginas → CRM DQ).
  *
  * v3 (M3 F18 — CAPI): o payload agora leva capi_event_id (gerado aqui e também
  * empurrado ao dataLayer como "Lead" para dedup browser×server quando a página
@@ -297,14 +297,6 @@
       if (fbclid) payload.fbclid = fbclid;
       var fbp = getCookie("_fbp");
       if (fbp) payload.fbp = fbp;
-      // Se a página tem GTM/Pixel, o push abaixo dispara o Lead client-side com o
-      // MESMO event_id do server (dedup no Meta). Sem GTM: no-op inofensivo.
-      try {
-        if (window.dataLayer && window.dataLayer.push) {
-          window.dataLayer.push({ event: "Lead", event_id: eventId });
-        }
-      } catch (e) { /* no-op */ }
-
       setLoading(form, true);
 
       var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -327,6 +319,14 @@
           if (timeoutId) clearTimeout(timeoutId);
           if (r.status === 200 && r.json && r.json.success) {
             gravarCookieDoLead(r.json.lead_id);
+            // Só contar a conversão confirmada, antes de revelar o conteúdo ou navegar.
+            // O mesmo identificador enviado à CAPI permite deduplicar no Meta.
+            try {
+              if (r.json.success === true && r.json.lead_id && !r.json.repetido &&
+                  (!window.dqCookies || window.dqCookies.permitido()) && window.dataLayer) {
+                window.dataLayer.push({ event: "Lead", event_id: eventId });
+              }
+            } catch (e) { /* falha de medição não impede a entrega */ }
             if (r.json.unlock) {
               setLoading(form, false);
               unlock(r.json);
