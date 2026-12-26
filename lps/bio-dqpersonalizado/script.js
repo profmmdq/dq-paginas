@@ -10,8 +10,8 @@ if (window.dqCookies?.permitido()) {
   }).catch(() => {});
 }
 
-// Levar somente as UTMs que o diagnóstico lê. O link do WhatsApp permanece intacto.
-const link = document.getElementById("diagnostico");
+// Levar as UTMs para a página do Conselho, que as repassa ao diagnóstico. O link do WhatsApp permanece intacto.
+const link = document.getElementById("conselho");
 const destino = new URL(link.href);
 const entrada = new URLSearchParams(location.search);
 for (const chave of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
