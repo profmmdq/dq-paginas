@@ -18,32 +18,71 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Fraunces:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
 <style>
+
 *{box-sizing:border-box}
-body{margin:0;background:#f8f3ec;color:#2e1a33;font:400 18px/1.45 Figtree,sans-serif}
-main{max-width:540px;margin:auto;padding:32px 6% 24px;text-align:center}
-.foto{display:block;width:116px;height:116px;object-fit:cover;margin:auto;border-radius:50%;outline:1px dashed #8e6a93;outline-offset:5px}
-.nome{margin:22px 0 12px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:#5b2a5e}
-h1{font:600 clamp(36px,8vw,49px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
-em{display:block;color:#5b2a5e}
-p{margin:16px auto 0;max-width:36ch;text-wrap:pretty}
-nav{display:grid;gap:12px;margin-top:24px}
-nav a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:18px 20px;border-radius:14px;border:1px solid #5b2a5e;font-weight:700;text-decoration:none;color:#2e1a33}
-nav a:first-child{background:#2e1a33;color:#edf2f5;border-color:#2e1a33}
-nav a:hover{background:#5b2a5e;color:#edf2f5}
-a:focus-visible{outline:3px solid #8e6a93;outline-offset:4px}
-svg{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:2}
-nav a:first-child svg{stroke:#f67828}
-footer{text-align:center;padding:0 0 112px}
-footer img{display:block;width:98px;margin:0 auto 16px}
-footer a{font-size:14px;color:#5b2a5e;text-underline-offset:4px}
-@media(min-width:760px){
-  main{display:grid;grid-template-columns:1fr 1.35fr;gap:6%;max-width:1100px;align-items:center;text-align:left;padding:8vh 5% 48px}
-  .foto{width:100%;height:auto;aspect-ratio:4/5;border-radius:180px 180px 14px 14px;outline-offset:8px}
-  .nome{margin:0 0 18px}
-  h1{font-size:clamp(42px,5vw,64px)}
-  p{margin-left:0;font-size:20px}
-  nav{max-width:460px}
-}
+:root{--ink:#111;--orange:#f67828;--paper:#edf2f5;--ease:cubic-bezier(.22,1,.36,1);--head:'Bricolage Grotesque',sans-serif;--body:'Hanken Grotesk',sans-serif}
+body{margin:0;font:400 18px/1.48 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote{margin:0}h1,h2,h3{font:800 1em/1.04 var(--head);font-stretch:75%;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.027em;text-wrap:balance}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}a,button{touch-action:manipulation}
+:focus-visible{outline:3px solid #a04e1a;outline-offset:4px;box-shadow:0 0 0 4px white}
+::selection{background:var(--orange);color:#111}
+mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em;background:var(--orange);color:#111}
+.tag{display:flex;align-items:center;gap:9px;text-transform:uppercase;font:500 12px/1.45 'Geist Mono',monospace;letter-spacing:.07em}
+.tag:before{content:'';background:var(--orange);width:19px;height:3px;flex:none}
+.go,.primary{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:16px;line-height:1.2;min-height:48px;padding:12px 18px;border-radius:8px;background:var(--orange);color:#111;text-decoration:none;border:0}
+.go svg,.primary svg{flex:none;transition:transform .2s var(--ease)}
+a:hover .go svg,.primary:hover svg{transform:translateX(4px)}
+a:active .go,.primary:active{transform:scale(.98)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+[data-in].seen{animation:show .28s var(--ease) both}
+@keyframes show{from{transform:translateY(11px);opacity:.4}}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{padding:24px 14px 48px;background:var(--paper)}
+main,footer{max-width:462px;margin:auto}
+header{text-align:center;margin-bottom:19px}
+header>img{width:84px;aspect-ratio:1;margin:0 auto 12px;border:3px solid var(--orange);border-radius:50%;object-fit:cover}
+h1{font-size:25px}
+.handle{font:500 13px/1.5 'Geist Mono',monospace;color:#4a4e52;margin:5px 0}
+header p:last-child{font-size:17px;font-weight:700;line-height:1.32;padding:3px 5px}
+nav{display:grid;gap:16px}
+.card{background:white;display:block;border-radius:16px;padding:13px;color:var(--ink);text-decoration:none;box-shadow:0 7px 20px #1111;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.feature{background:var(--ink);color:white}
+.art,.rig{overflow:hidden;border-radius:9px;margin-bottom:16px}
+.art img{width:100%;height:100%;object-fit:cover}
+h2{font-size:clamp(26px,7.7vw,33px);margin:7px 0}
+.card p{line-height:1.38;font-size:16px;text-wrap:pretty}
+.go{margin-top:14px;width:100%;min-height:45px}
+.second .go{background:#111;color:white}
+footer{display:flex;align-items:center;justify-content:center;gap:16px;padding:26px 0 0;font-size:14px}
+footer img{width:42px}
+.pair{display:grid;grid-template-columns:32% minmax(0,1fr);gap:14px}
+.pair .art{margin:0;position:relative}
+.pair .art img{position:absolute;inset:0}
+.pair h2{font-size:clamp(22px,6vw,26px)}
+.pair .go{padding-inline:7px;gap:6px;font-size:15px}
+.pair .tag{font-size:11px}
+@media(max-width:360px){.pair{grid-template-columns:1fr}.pair .art{height:120px}}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #1112}}
+
+:root{--body:Figtree,Arial,sans-serif;--head:Fraunces,Georgia,serif;--ink:#2e1a33;--paper:#f5f0f6}
+h1,h2{font-weight:600;font-stretch:normal;font-variation-settings:normal;text-transform:none;line-height:1.12}
+h1{font-size:23px}
+header>img{border-radius:16px;width:91px;border:0;outline:1px dashed #8e6a93;outline-offset:4px}
+.handle,.tag{font:600 13px/1.4 var(--body);letter-spacing:.015em}
+.handle{color:#5b2a5e}
+.feature .art{position:relative;background:#fff;aspect-ratio:2.05}
+.feature .art img:first-child{object-fit:cover}
+.feature .art .tape{height:auto;position:absolute;width:115%;max-width:none;bottom:-29%;left:-10%;transform:rotate(-5deg)}
+.feature .tag{color:#dccfdf}
+.tag:before{background:#c9973a}
+.feature h2 em{color:#f2d294}
+.go{font-weight:700}
+.second .go{background:#5b2a5e}
+.second .art img{object-position:42%}
+footer img{width:88px}
+@media(prefers-reduced-motion:no-preference){.tape{animation:roll .28s var(--ease)}@keyframes roll{from{translate:-14% 8%}}}
+
 </style>
 <!-- Rastreamento comum do DQ (cookies, sessão de UTM, preferências). NÃO REMOVER -->
 <script src="/assets/js/dq-cookies.js"></script>
@@ -51,26 +90,28 @@ footer a{font-size:14px;color:#5b2a5e;text-underline-offset:4px}
 <script src="/assets/js/consultoria.js" defer></script>
 </head>
 <body>
+
 <main>
-  <img class="foto" src="manoel.jpg" alt="Prof. Manoel Machado">
-  <div>
-    <p class="nome">Prof. Manoel Machado</p>
-    <h1>Mentoria Individual <em>O Conselho</em></h1>
-    <p>Qual concurso você quer prestar? Conte como está sua preparação e o que tem sido difícil na sua rotina. Vou analisar suas respostas e minha equipe vai enviar o diagnóstico pelo WhatsApp.</p>
-    <nav aria-label="Diagnóstico e atendimento">
-      <a id="diagnostico" href="/diagnostico/mentoria-dqpersonalizado/">Pedir meu diagnóstico
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-      </a>
-      <a data-consultoria="personalizado" href="https://www.dissecandoquestoes.com/#contato">Falar com a equipe no WhatsApp
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-      </a>
-    </nav>
-  </div>
-</main>
-<footer>
-  <img src="marca.svg" alt="Dissecando Questões · Preparação personalizada para concursos">
-  <a href="/politica-de-privacidade/">Política de privacidade</a>
-</footer>
+<header><img src="manoel.jpg" alt="" width="91" height="91"><h1>Prof. Manoel Machado</h1>
+<p class="handle">DQ Concursos Personalizado</p><p>Qual concurso você quer prestar?</p></header>
+<nav aria-label="Mentoria e atendimento">
+<a class="card feature" id="diagnostico" href="/diagnostico/mentoria-dqpersonalizado/">
+<div class="art"><img src="img/g-orientacao.webp" alt="Mentor e aluno analisam juntos o plano de estudo"><img class="tape" src="img/fita-reta.webp" alt=""></div>
+<span class="tag">Mentoria Individual</span>
+<h2><em>O Conselho</em></h2>
+<p>Conte como você estuda e onde está travando. Vou analisar suas respostas e minha equipe vai enviar seu diagnóstico pelo WhatsApp.</p>
+<span class="go">Pedir meu diagnóstico <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+<a class="card second pair" data-consultoria="personalizado" href="https://www.dissecandoquestoes.com/#contato" data-in>
+<div class="art"><img src="img/g-cronograma.webp" alt=""></div>
+<div><h2>Quer conversar antes?</h2><p>Tire suas dúvidas sobre os encontros e o acompanhamento individual.</p>
+<span class="go">Falar no WhatsApp <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div></a>
+</nav></main><footer><img src="marca.svg" alt="Dissecando Questões"><a href="/politica-de-privacidade/">Privacidade</a></footer>
+<script>
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const reveal=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('seen');reveal.unobserve(target)}}),{threshold:.08});
+document.querySelectorAll('[data-in]').forEach(el=>reveal.observe(el));
+}
+</script>
 <script src="./script.js"></script>
 </body>
 </html>
