@@ -1,0 +1,19 @@
+#dq-consultoria {
+  --tinta:#50264f; width:min(410px,94vw); max-height:92dvh; margin:auto; padding:0;
+  border:none; border-radius:18px; color:#231e27; background:white;
+  text-align:left; font:500 16px/1.35 Figtree,Arial,sans-serif; color-scheme:light;
+}
+#dq-consultoria.pericia { --tinta:#171718; font-family:"Hanken Grotesk",Arial,sans-serif; }
+#dq-consultoria::backdrop { background:rgb(12 9 18 / 65%); }
+#dq-consultoria form { display:grid; gap:12px; padding:22px; margin:0; border-top:5px solid var(--tinta); }
+#dq-consultoria h2 { margin:0 30px 2px 0; font:bold 24px/1.15 Fraunces,Georgia,serif; color:var(--tinta); letter-spacing:normal; }
+#dq-consultoria.pericia h2 { font-family:inherit; }
+#dq-consultoria label { display:grid; min-width:0; gap:4px; font-size:14px; font-weight:bold; }
+#dq-consultoria :is(input,select,button) { box-sizing:border-box; width:100%; padding:8px; min-height:44px; border-radius:8px; background:#fff; color:#231e27; line-height:1.25; font-family:inherit; font-size:16px; font-weight:400; border:1px solid #938997; }
+#dq-consultoria button { cursor:pointer; background:var(--tinta); border:0; color:white; font-weight:bold; }
+#dq-consultoria button:disabled { cursor:wait; }
+#dq-consultoria button.fechar { position:absolute; top:11px; right:8px; width:44px; color:var(--tinta); background:transparent; font-size:24px; }
+#dq-consultoria p { font:inherit; font-size:14px; color:#48424c; margin:0; }
+#dq-consultoria a { text-decoration:underline; color:var(--tinta); }
+#dq-consultoria [role=alert] { color:#a01f21; }
+#dq-consultoria :focus-visible { outline:3px solid #cc5500; outline-offset:2px; }
