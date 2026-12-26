@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-25T03:56:45.954Z",
- "commit": "162166b",
+ "gerado_em": "2026-12-26T02:17:44.822Z",
+ "commit": "d29e358",
  "paginas": [
   {
    "endereco": "aula",
@@ -312,8 +312,8 @@
   {
    "endereco": "grupo/noticias-dqpericia",
    "tipo": "ativa",
-   "titulo": "Grupo de Novidades · DQ Perícia",
-   "formulario": false,
+   "titulo": "Grupo de notícias da DQ Perícia",
+   "formulario": true,
    "checkout": []
   },
   {
@@ -356,7 +356,7 @@
   {
    "endereco": "lps/bio-dqpericia",
    "tipo": "ativa",
-   "titulo": "Perícia Criminal | Perito com Método — Links",
+   "titulo": "Prof. Manoel Machado · DQ Perícia",
    "formulario": false,
    "checkout": []
   },
@@ -447,7 +447,7 @@
   {
    "endereco": "lps/mentoria-dossie-dqpericia",
    "tipo": "ativa",
-   "titulo": "Mentoria Dossiê · DQ Perícia",
+   "titulo": "Mentoria Dossiê Perícia",
    "formulario": false,
    "checkout": []
   },
@@ -566,7 +566,7 @@
   {
    "endereco": "obrigado/padrao-dqpericia",
    "tipo": "ativa",
-   "titulo": "Obrigado · DQ Perícia",
+   "titulo": "Cadastro confirmado · DQ Perícia",
    "formulario": false,
    "checkout": []
   },
@@ -586,7 +586,7 @@
   {
    "endereco": "pesquisa/padrao-dqpericia",
    "tipo": "ativa",
-   "titulo": "Pesquisa · DQ Perícia",
+   "titulo": "Pesquisa de preparação · DQ Perícia",
    "formulario": false,
    "checkout": []
   },
@@ -669,7 +669,7 @@
   {
    "endereco": "video/padrao-dqpericia",
    "tipo": "ativa",
-   "titulo": "Vídeo · DQ Perícia",
+   "titulo": "Aula de Perícia · Prof. Manoel Machado",
    "formulario": false,
    "checkout": []
   },
