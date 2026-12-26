@@ -97,10 +97,42 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 .assina span{color:var(--ameixa);font-size:15px}
 
 /* imagens */
-.abre{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:end}
-.abre .foto{display:block;width:220px;height:auto;border-bottom:1px solid var(--profunda)}
+.abre{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:24px 32px;align-items:center}
+.abre .foto{display:block;width:100%;height:auto;grid-column:2;grid-row:1/3;align-self:center;border-radius:6px;outline:1px solid var(--ocre);outline-offset:4px;max-width:calc(100% - 6px);justify-self:center}
 .abre .para{grid-column:1/-1;margin-top:0}
-.faixa{display:block;width:100%;height:190px;object-fit:cover;border:1px solid var(--linha);border-radius:6px;margin-bottom:16px}
+.abre h1{font-size:clamp(35px,5.45vw,46px)}
+.abre:not(:has(.para:not([hidden]))) h1 em{display:block}
+.abre h1{overflow-wrap:anywhere}
+.abre p{line-height:1.48}
+.mentor-video{width:100%;min-width:0}
+.mentor-video summary{display:block;cursor:zoom-in;list-style:none;border-radius:8px}
+.mentor-video summary::-webkit-details-marker{display:none}
+.mentor-video .mentor-quadro{display:block;border-radius:8px;overflow:hidden}
+.mentor-video .mentor-mesa{display:block;width:100%;max-width:none;height:auto;margin:0;border-radius:0}
+.mentor-video .mentor-ampliar{display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;color:var(--ameixa);font-size:15px;font-weight:600}
+.mentor-video summary:hover .mentor-ampliar{text-decoration:underline;text-underline-offset:4px}
+.mentor-video summary:focus-visible{outline:2px solid var(--ameixa);outline-offset:4px}
+.mentor-video:not([open]) .menos,.mentor-video[open] .mais{display:none}
+.mentor-video[open] summary{cursor:zoom-out}
+.mentor-video .mentor-quadro{position:relative}
+.mentor-video .mentor-quadro .mentor-plano{display:none}
+.mentor-video[open] .mentor-quadro{aspect-ratio:664/490;box-shadow:inset 0 0 0 1px #dccfd9}
+.mentor-video[open] .mentor-mesa{display:none}
+.mentor-video[open] .mentor-quadro .mentor-plano{display:block;width:100%;height:100%;border:1px solid #dccfd9;border-radius:8px;box-sizing:border-box}
+.mentor-video .mentor-leitura{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.mentor-nome{grid-column:1;grid-row:2}
+
+.mentor-nome{align-self:center;min-width:0}
+.mentor-nome b{display:block;font:600 clamp(22px,2vw,28px)/1.1 var(--serif);text-wrap:balance}
+.mentor-nome span{display:block;font-size:15px;line-height:1.4;margin-top:8px;color:var(--ameixa);text-wrap:balance}
+.mentor-nome strong{font:600 1.18em/1 var(--serif);font-variant-numeric:lining-nums}
+.mentor-nome:before{display:block;content:"";width:40px;height:2px;margin-bottom:12px;background:var(--ocre)}
+
+.abre{border-bottom:1px solid var(--linha);padding-bottom:32px}
+.abre .mentor-nome{padding-bottom:0}
+.abre:has(.para:not([hidden])){border:0;padding-bottom:0}
+@media(max-width:640px){.abre .mentor-nome b{font-size:clamp(19px,5.7vw,24px)}.abre .mentor-nome span{font-size:14px}}
 .zap{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center;background:var(--profunda);color:var(--claro);border-radius:6px;overflow:hidden;margin-top:16px}
 .zap img{display:block;width:240px;height:150px;object-fit:cover}
 .zap b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15;padding-right:20px}
@@ -148,8 +180,8 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
 
 @media (max-width:640px){
   .dados .duas{grid-template-columns:1fr}
-  .abre{grid-template-columns:1fr}
-  .abre .foto{display:none}
+  .abre{grid-template-columns:1fr 44%;gap:24px 16px}.abre>div:first-child{grid-column:1/-1}.abre .mentor-nome{padding-bottom:4px}.abre h1{margin:8px 0 16px}.abre+section[hidden]~section:not(.so-proposta){margin-top:32px}
+  .abre .foto{width:100%;grid-column:2;grid-row:2;max-width:min(185px,calc(100% - 8px));justify-self:center}
   .cards{grid-template-columns:1fr}
   .zap{grid-template-columns:1fr}
   .zap img{width:100%;height:140px}
@@ -194,11 +226,11 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
   <!-- EDITE À VONTADE: abertura. Os id são usados pela proposta personalizada: NÃO REMOVER os id. -->
   <div class="abre">
     <div>
-      <span class="rotulo" id="rotuloAbre">Mentoria Individual O Conselho</span>
+      <span class="rotulo" id="rotuloAbre">Preparação para o seu concurso</span>
       <h1 id="tituloAbre">Mentoria Individual <em>O Conselho</em></h1>
-      <p id="textoAbre">A mentoria individual para quem quer ser aprovado em um concurso específico e precisa de direção, não de mais conteúdo.</p>
+      <p id="textoAbre">Vou olhar com você o que a sua banca cobra e quanto tempo você tem. A partir daí, decidimos o que estudar primeiro e quando rever o plano.</p>
     </div>
-    <img class="foto" src="img/manoel.webp" alt="Prof. Manoel Machado">
+    <div class="mentor-nome"><b>Prof. Manoel Machado</b><span><strong>+500</strong> alunos aprovados em apenas 2 anos</span></div><img class="foto" src="img/manoel-ameixa.webp" width="1254" height="1254" alt="Prof. Manoel Machado">
     <div class="para so-proposta" hidden>
       <span>Preparada para <b id="paraNome"></b></span>
       <span>Por <b>Prof. Manoel Machado</b></span>
@@ -237,15 +269,35 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
   <!-- EDITE À VONTADE: o que a pessoa recebe -->
   <section>
     <span class="rotulo">O que você recebe</span>
-    <h2>Acompanhamento <em>comigo</em>, durante 12 meses</h2>
-    <img class="faixa" src="img/encontros.webp" alt="">
+    <h2>Como vou acompanhar você <em>por 12 meses</em></h2>
+    <details class="mentor-video"><summary><span class="mentor-quadro"><img class="mentor-mesa" src="img/encontro-ana.webp?v=anvisa2" alt="Prof. Manoel Machado em uma videochamada com Ana, ao lado do plano de estudos dela para Analista – ANVISA." width="1672" height="941" loading="lazy"><svg class="mentor-plano" viewBox="0 0 664 490" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <path fill="#ffffff" d="M0 0h664v490H0z"/>
+  <g font-family="Figtree,Arial,sans-serif" fill="#2e1a33">
+    <text x="38" y="79" font-family="Fraunces,Georgia,serif" font-size="53" font-weight="500" letter-spacing="-1.6">Plano da <tspan font-style="italic" fill="#5b2a5e">Ana</tspan></text>
+    <text x="40" y="120" font-size="31" font-weight="600">Analista – ANVISA</text>
+    <g transform="translate(475 56)" fill="#5b2a5e">
+      <path d="M1 5h26v23H1zM1 12h26M8 1v7M20 1v7M7 19l4 4 9-8" stroke="#c9973a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"/>
+      <text x="40" y="24" font-size="22" font-weight="600">Semana 04</text>
+    </g>
+    <path stroke="#c9973a" stroke-width="2" d="M40 145H624"/>
+    <path stroke="#dccfd9" stroke-width="1.6" d="M145 218H624M145 291H624"/>
+    <path stroke="#c9973a" stroke-width="2" d="M111 182v146"/>
+    <g fill="#ffffff" stroke="#c9973a" stroke-width="3"><circle cx="111" cy="182" r="6"/><circle cx="111" cy="255" r="6"/><circle cx="111" cy="328" r="6"/></g>
+    <g fill="#5b2a5e" font-size="23" font-weight="700" letter-spacing="1"><text x="40" y="190">SEG</text><text x="40" y="263">QUA</text><text x="40" y="336">SEX</text></g>
+    <g font-size="30" font-weight="500"><text x="144" y="192">Regulação sanitária</text><text x="144" y="265">Revisar seus 6 erros</text><text x="144" y="338">Simulado ANVISA</text></g>
+    <g font-size="26" font-weight="500" fill="#5b2a5e" text-anchor="end"><text x="624" y="191">45 min</text><text x="624" y="264">25 min</text><text x="624" y="337">60 min</text></g>
+    <path fill="#5b2a5e" opacity=".075" d="M0 365H664V490H0z"/>
+    <path fill="#c9973a" d="M40 388h3v67h-3z"/>
+    <g font-family="Fraunces,Georgia,serif" font-style="italic" font-size="26" font-weight="500"><text x="64" y="413">Ana, marque os prazos que confundiu.</text><text x="64" y="449">Vamos revê-los juntos na próxima sessão.</text></g>
+  </g>
+</svg></span><span class="mentor-ampliar"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8"/><path class="mais" d="M10 6v8"/></svg><span class="mais">Ampliar cronograma</span><span class="menos">Ver encontro completo</span></span></summary><span class="mentor-leitura">Plano da Ana para Analista – ANVISA. Semana 04. Segunda, regulação sanitária, 45 minutos. Quarta, revisar seus 6 erros, 25 minutos. Sexta, simulado ANVISA, 60 minutos. Ana, marque os prazos que confundiu. Vamos revê-los juntos na próxima sessão.</span></details>
     <div class="numeros">
-      <div><div class="n">5</div><b>encontros individuais</b><span>Você e eu, sobre o seu caso.</span></div>
-      <div><div class="n">Até 12</div><b>encontros em grupo</b><span>Um por mês durante a mentoria.</span></div>
+      <div><div class="n">5</div><b>encontros individuais</b><span>Vamos olhar seus erros e escolher o que revisar na próxima semana.</span></div>
+      <div><div class="n">Até 12</div><b>encontros em grupo</b><span>Uma vez por mês, traga suas dúvidas e acompanhe as dos outros alunos.</span></div>
     </div>
     <div class="zap">
       <img src="img/orientacao.webp" alt="">
-      <div><b>WhatsApp do Prof. Manoel</b><span>Acompanhamento particular, direto comigo, durante os 12 meses.</span></div>
+      <div><b>WhatsApp do Prof. Manoel</b><span>Entre os encontros, fale comigo para tirar dúvidas sobre o seu plano.</span></div>
     </div>
     <h3 class="sub">Na plataforma, sua preparação para até dois editais em 12 meses</h3>
     <div class="cards">
@@ -349,7 +401,7 @@ section>h2{font-size:clamp(28px,4vw,38px);margin:8px 0 18px}
   </section>
 
   <div class="assina">
-    <img src="img/manoel.webp" alt="">
+    <img src="img/manoel-ameixa.webp" alt="">
     <div>
       <b>Prof. Manoel Machado</b>
       <span>Dissecando Questões · Preparação personalizada para concursos</span>
