@@ -16,122 +16,163 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Hanken+Grotesk:wght@400;500;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <style>
-:root{
-  --preto: #111111;
-  --grafite: #4a4e52;
-  --cinza: #edf2f5;
-  --branco: #ffffff;
-  --acao: #f67828;
-  --acao-hover: #f89a5e;
-  --texto-escuro-2: #a3a6a9;
-  --linha-escuro: rgba(237,242,245,.18);
-  --erro: #c0392b;
-  --veu: rgba(17,17,17,.88);
-  --fonte-tela-titulo: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
-  --fonte-tela-corpo: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fonte-tela-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
-}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--preto);color:var(--cinza);font:18px/1.48 var(--fonte-tela-corpo)}
-.wrap{width:min(1120px,90%);margin:auto}
-header,footer,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header,footer,.key,figcaption{font:500 12px/1.5 var(--fonte-tela-mono);letter-spacing:.05em;text-transform:uppercase}
-header{padding:24px 0;border-bottom:1px solid var(--linha-escuro)}
-header img{width:48px;height:48px}
-header:after{content:"";height:12px;width:65px;background:repeating-linear-gradient(-55deg,var(--acao) 0 5px,transparent 5px 9px)}
-footer{padding:32px 0 96px;color:var(--texto-escuro-2);border-top:1px solid var(--linha-escuro);font-size:12px}
-.hero{display:grid;align-items:center;gap:32px;padding:32px 0 64px}
-.key{justify-content:start}
-.key:before{content:"";width:28px;height:3px;background:var(--acao)}
-h1,h2,h3{font:800 clamp(44px,7.1vw,90px)/.96 var(--fonte-tela-titulo);font-variation-settings:"wdth" 75;letter-spacing:-.035em;text-transform:uppercase;margin:24px 0;text-wrap:balance;overflow-wrap:anywhere}
-h2{font-size:clamp(32px,5vw,58px)}
-h3{font-size:28px}
-p{max-width:56ch;margin:16px 0 24px}
-a{color:inherit}
-.cta,button[type=submit]{display:inline-block;background:var(--acao);color:var(--preto);padding:16px 24px;font:800 18px var(--fonte-tela-corpo);text-decoration:none;border:0;border-radius:8px;cursor:pointer;text-align:center}
-.cta:hover,button[type=submit]:hover{background:var(--acao-hover)}
-:focus-visible{outline:3px solid var(--acao-hover);outline-offset:4px}
-.paper{background:var(--cinza);color:var(--preto);padding:clamp(24px,4vw,48px);border-top:6px solid var(--acao);border-radius:2px}
-.paper h2{font-size:36px;margin:0 0 24px}
-figure{margin:0}
-figure img{display:block;width:100%}
-figcaption{padding:12px 0;color:var(--texto-escuro-2)}
-@media(min-width:850px){
-.hero{grid-template-columns:1.2fr 1fr;gap:6%;min-height:68vh;padding:64px 0}
-.hero>div>p{font-size:21px}
+:root{--ink:#111;--orange:#f67828;--paper:#edf2f5;--ease:cubic-bezier(.22,1,.36,1);--head:'Bricolage Grotesque',sans-serif;--body:'Hanken Grotesk',sans-serif}
+body{margin:0;font:400 18px/1.48 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote{margin:0}h1,h2,h3{font:800 1em/1.04 var(--head);font-stretch:75%;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.027em;text-wrap:balance}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}a,button{touch-action:manipulation}
+:focus-visible{outline:3px solid #a04e1a;outline-offset:4px;box-shadow:0 0 0 4px white}
+::selection{background:var(--orange);color:#111}
+mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em;background:var(--orange);color:#111}
+.tag{display:flex;align-items:center;gap:9px;text-transform:uppercase;font:500 12px/1.45 'Geist Mono',monospace;letter-spacing:.07em}
+.tag:before{content:'';background:var(--orange);width:19px;height:3px;flex:none}
+.go,.primary{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:16px;line-height:1.2;min-height:48px;padding:12px 18px;border-radius:8px;background:var(--orange);color:#111;text-decoration:none;border:0}
+.go svg,.primary svg{flex:none;transition:transform .2s var(--ease)}
+a:hover .go svg,.primary:hover svg{transform:translateX(4px)}
+a:active .go,.primary:active{transform:scale(.98)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+[data-in].seen{animation:show .28s var(--ease) both}
+@keyframes show{from{transform:translateY(11px);opacity:.4}}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{background:#111;color:white}
+.wrap{width:min(1136px,90%);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px var(--head);letter-spacing:-.03em;text-transform:uppercase}
+.logo img{width:37px}
+header a{font-size:15px;font-weight:700;text-underline-offset:5px}
+h1{font-size:clamp(38px,6vw,78px);line-height:1.01}
+h2{font-size:clamp(32px,4.2vw,55px);line-height:1.06}
+h3{font-size:clamp(23px,2.8vw,34px)}
+h1+p,h2+p,h3+p,p+p{margin-top:16px}
+.tag{margin-bottom:14px}
+p{max-width:62ch;text-wrap:pretty}
+.dark p{color:#edf2f5}
+.band{padding-block:clamp(40px,6vw,82px)}
+.white,.silver{background:#fff;color:#111}
+.silver{background:#edf2f5}
+.row{display:grid;gap:28px;align-items:center}
+.primary{width:fit-content;min-height:52px;padding-inline:24px;font-size:17px;margin-top:24px}
+.dark .primary:hover{background:white}.white .primary:hover,.silver .primary:hover{background:#111;color:white}
+.cover{isolation:isolate;position:relative;overflow:hidden;background:#111}
+.cover:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#111 1%,#111b 36%,#1112 74%,#1117),url(img/forense.webp) right 52%/cover;opacity:.96}
+.face{pointer-events:none;object-fit:contain;object-position:bottom;align-self:auto;mask-image:linear-gradient(0deg,transparent,#000 13%)}
+.close{text-align:center;position:relative}
+.close .primary,.close p{margin-inline:auto}
+.close h2{max-width:22ch;margin:auto}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:24px 0 64px;border-top:1px solid #4a4e52;color:#edf2f5;font-size:14px}
+footer a{text-underline-offset:4px}
+.mentor{background:#edf2f5;color:#111}
+.mentor img{width:min(100%,390px);margin:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 26%;border-radius:12px}
+.mentor strong{display:block;font-size:23px;line-height:1.2}
+.stats{display:flex;gap:22px;margin-top:20px;border-top:1px solid #b0bcc5;padding-top:16px;font-size:15px}
+.stats b{display:block;font:800 32px/1.14 var(--head)}
+@media(min-width:830px){.row{grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}.mentor .row{grid-template-columns:2fr 3fr}}
+@media(max-width:600px){body{font-size:17px}header{min-height:59px}.primary{width:100%}footer{justify-content:center;font-size:13px}.mentor img{aspect-ratio:1.22}.tag{font-size:11px}}
+.mentor figcaption{font-size:14px;margin:10px auto 0;max-width:390px;color:#4a4e52}
+.abre{display:grid;gap:22px;align-items:center;padding-block:25px 38px}
+.intro{position:relative;isolation:isolate}
+.intro h1{font-size:clamp(33px,8.6vw,60px);max-width:68%;text-wrap:initial}
+.intro .tag{letter-spacing:.03em}
+.intro .face{position:absolute;width:52%;height:100%;right:-10%;bottom:0;z-index:-1;object-position:right bottom}
+.intro p{font-size:16px;max-width:67%;line-height:1.4}
+.ficha{padding:22px;border-radius:14px;box-shadow:0 14px 35px #0003;scroll-margin-top:12px}
+.ficha h2{font-size:28px;margin-bottom:14px}
+.ficha label{display:grid;gap:4px;font-weight:700;font-size:15px;margin-bottom:11px}
+.ficha input{border-radius:6px;padding:9px 11px;min-height:44px;border:1px solid #83919a;width:100%;background:white;color:#111;font:400 16px var(--body)}
+.ficha input::placeholder{color:#515960}
+.ficha button{width:100%;border:0;background:var(--orange);font-weight:800;color:#111;min-height:50px;border-radius:8px;margin-top:4px}
+.ficha button:hover{background:#111;color:white}
+.ficha button:disabled{opacity:.66;cursor:progress}
+.ficha p{font-size:14px;line-height:1.4;color:#4a4e52;margin-top:10px}
+[data-dq-error]{display:none;color:#872120;font-size:15px;margin-top:12px}
+[data-dq-error].dq-visible{display:block}
+.benefits{display:grid;gap:25px;margin-top:28px}
+.benefits img{width:100%;aspect-ratio:2.3;object-fit:cover;border-radius:9px;margin-bottom:16px}
+.benefits h3{font-size:25px}
+.benefits p{margin-top:8px}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;font-weight:700;font-size:20px;padding-block:18px;line-height:1.2}
+summary:after{content:'+';font:500 26px 'Geist Mono',monospace}
+details[open] summary:after{content:'−'}summary::-webkit-details-marker{display:none}
+details{border-bottom:1px solid #51565a}
+details p{padding-bottom:18px;color:#edf2f5}
+details[open] p{animation:abrir .2s var(--ease)}
+@keyframes abrir{from{opacity:.5;transform:translateY(-5px)}}
+@media(min-width:630px){
+ .intro h1{font-size:clamp(42px,7vw,66px)}
+ .intro .face{right:0;height:110%}
+ .intro p{max-width:57%;font-size:18px}
+ .ficha{padding:27px}
+}
+@media(min-width:840px){
+ .abre{grid-template-columns:minmax(0,1fr) minmax(330px,34%);gap:20px;padding:52px 0}
+ .intro{padding-block:50px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ .intro h1{font-size:clamp(38px,4.4vw,62px)}
+ .intro .face{width:52%;height:97%;right:-3%;mask-image:linear-gradient(0deg,transparent,#000 16%),linear-gradient(90deg,transparent,#000 20%);mask-composite:intersect}
+ .benefits{grid-template-columns:repeat(3,1fr)}
 }
 
-label{display:block;font-weight:700;margin:16px 0}
-input,select{display:block;width:100%;padding:12px;margin-top:4px;background:var(--branco);color:var(--preto);border:1px solid var(--grafite);border-radius:8px;font:400 16px var(--fonte-tela-corpo)}
-button[type=submit]{margin-top:12px;width:100%}
-button:disabled{cursor:wait;opacity:.7}
-[data-dq-error]{color:var(--erro);font-weight:700}
 
-@media(max-width:849px){.hero{gap:12px;padding-top:24px}h1{margin:16px 0}.hero p{font-size:17px;margin-bottom:8px}.paper{padding:16px}.paper h2{font-size:28px}label{margin:12px 0}}
-/* Reserva espaço real para o aviso comum, inclusive com teclado e zoom. */
-@media(max-width:849px){
-  body:has(> [aria-label="Aviso de cookies"]){display:flex;flex-direction:column}
-  body>[aria-label="Aviso de cookies"]{position:static!important;order:-1}
-  body>header,body>.wrap>header{padding-block:12px}
-  input,textarea,select,button{scroll-margin-block:12px}
+.cover .face{height:auto;aspect-ratio:1;object-fit:cover;mask-image:radial-gradient(ellipse 52% 65% at 50% 53%,#000 54%,transparent 99%),linear-gradient(0deg,transparent,#000 17% 86%,transparent);mask-composite:intersect}
 
-  .hero{gap:16px;padding:20px 0 28px}
-  .hero h1{margin:12px 0}
-  .hero p{margin:10px 0;font-size:16px}
-  .paper{padding:18px}
-  .paper h2{font-size:30px;margin-bottom:12px}
-  header img{width:38px;height:38px}
+.intro .face{right:-4%;bottom:0;width:53%;top:auto}
+.intro p{max-width:56%}
+@media(min-width:830px){
+
+
+
+ .intro{padding-block:15px}
+ .intro .face{bottom:7%;width:53%}
+ .intro h1{max-width:61%}
 }
+@media(max-width:829px){
 
-/* O retrato original se funde ao fundo sem moldura. */
-.abertura{position:relative;isolation:isolate;overflow:clip}
-.retrato{
-  position:absolute;z-index:-1;pointer-events:none;
-  width:70%;height:auto;right:-14%;top:0;
-  --laterais:linear-gradient(90deg,transparent,black 32% 67%,transparent);
-  --vertical:linear-gradient(transparent,black 10% 62%,transparent var(--fim,86%));
-  -webkit-mask-image:var(--laterais),var(--vertical);
-  -webkit-mask-composite:source-in;
-  mask-image:var(--laterais),var(--vertical);
-  mask-composite:intersect;
-}
-.manchete{min-height:52vw;display:flex;flex-direction:column;justify-content:center}
-.manchete .key{max-width:60%;font-size:12px}
-.manchete .key:before{display:none}
-.abertura h1{font-size:clamp(30px,8vw,66px);max-width:55%;margin:12px 0;text-wrap:initial}
-@media(min-width:550px) and (max-width:849px){
-  .abertura .retrato{width:60%;right:-8%}
-  .manchete{min-height:42vw}
-  .abertura p{max-width:65%}
-}
 
-@media(min-width:850px){
-  .chamada{position:relative;isolation:isolate}
-  .retrato{width:70%;right:-14%;top:-8%;--fim:82%}
-  .manchete{min-height:min(23vw,300px)}
-  .abertura h1{font-size:clamp(36px,4.2vw,54px)}
-  .paper{position:relative}
+
+ .intro .face{right:-11%;width:55%;top:0;bottom:auto}
+ .intro h1{max-width:62%;font-size:clamp(30px,8vw,48px)}
+ .intro p{max-width:100%;margin-top:16px}
+ .intro{padding-bottom:0}
+ .intro .tag{margin-bottom:12px}
+ .intro h1{min-height:36vw}
+}
+@media(max-width:600px){
+
+
+
+ .intro .face{width:62%;right:-14%}
+ .intro h1{min-height:42vw;font-size:clamp(32px,9.3vw,51px)}
+ .abre{padding-block:18px 32px;gap:18px}
+ .ficha{padding:19px}
+
+}
+@media(min-width:601px) and (max-width:829px){
+
+ .intro .face{width:48%;right:-3%}
+ .intro h1{font-size:7vw;max-width:55%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cover .face{animation:entrar .28s var(--ease)}
+ @keyframes entrar{from{opacity:.6;transform:translateX(10px)}}
+ .cover mark{animation:destacar .28s var(--ease) .14s backwards}
+ @keyframes destacar{from{background-size:0% 100%;background-color:transparent;color:#fff}}
 }
 </style>
 <!-- Rastreamento comum do DQ (cookies, sessão de UTM, preferências). NÃO REMOVER -->
   <script src="/assets/js/dq-cookies.js"></script>
 </head>
 <body>
-<header class="wrap"><img src="./simbolo.svg" alt="Dissecando Questões"> DQ Perícia</header>
-<main>
 
-<section class="wrap hero abertura">
-  <div class="chamada">
-    <img class="retrato" src="./foto-perfil-pericia.jpg" width="1080" height="1080" fetchpriority="high" alt="Prof. Manoel Machado, ex-perito criminal">
-    <div class="manchete">
-      <span class="key">Grupo de WhatsApp</span>
-      <h1>Concursos da Perícia no seu radar</h1>
-    </div>
-    <p>Qual edital aceita a sua formação? No grupo da DQ Perícia, acompanhe as novidades dos concursos e receba os convites para as aulas do Prof. Manoel Machado.</p>
-  </div>
-  <div class="paper">
-    <h2>Receba o convite</h2>
-    <!-- NÃO REMOVER (contrato CRM) — a classe dq-lead-form + data-secao + data-slug
+<header class="wrap"><span class="logo"><img src="./simbolo.svg" alt=""> DQ Perícia</span><a href="#avisos">O que vou receber?</a></header>
+<main>
+<section class="cover dark"><div class="wrap abre">
+<div class="intro"><span class="tag">Grupo de WhatsApp</span>
+<h1>Concursos da Perícia no seu <mark>radar</mark></h1>
+<p>Receba notícias dos editais nos estados e convites para as aulas do Prof. Manoel Machado.</p>
+<img class="face" src="img/busto-perito.webp" alt="Prof. Manoel Machado" fetchpriority="high"></div>
+<div id="convite" class="ficha white"><h2>Receba o convite</h2>
+<!-- NÃO REMOVER (contrato CRM) — a classe dq-lead-form + data-secao + data-slug
        são o que liga este form ao lead-capture.js. Sem os três, o submit é
        IGNORADO (a página recarrega e o lead se perde).
        grupo/noticias-dqpericia = os nomes das pastas /{secao}/{slug}/ E o cadastro no CRM. -->
@@ -159,11 +200,39 @@ button:disabled{cursor:wait;opacity:.7}
          .dq-visible). Se você não estilizar, o script ainda mostra o texto. -->
     <div data-dq-error role="alert"></div>
   </form>
-
-  </div>
-</section>
+<p>O grupo é gratuito. Após o cadastro, abra o convite no WhatsApp para entrar. <a href="/politica-de-privacidade/">Privacidade</a></p>
+</div></div></section>
+<section class="white band" id="avisos"><div class="wrap"><span class="tag">Grupo de Notícias da Perícia</span>
+<h2>O que chega ao seu WhatsApp</h2>
+<div class="benefits">
+<article data-in><img src="img/g-edital.webp" loading="lazy" alt=""><h3>Novos editais</h3><p>Veja qual estado abriu concurso, os cargos em disputa e as datas de inscrição.</p></article>
+<article data-in><img src="img/g-area-pericia.webp" loading="lazy" alt=""><h3>Requisitos por cargo</h3><p>Saiba onde conferir se o edital aceita sua graduação e quais etapas você vai enfrentar.</p></article>
+<article data-in><img src="img/g-encontros.webp" loading="lazy" alt=""><h3>Convites para aulas</h3><p>Receba o aviso da aula com o professor e acompanhe a análise das provas da Perícia.</p></article>
+</div><a class="primary" href="#convite">Quero receber os avisos <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div></section>
+<section class="band dark"><div class="wrap row">
+<div><span class="tag">Antes de se inscrever</span><h2>Saiu um edital. <mark>E agora?</mark></h2><p>Veja o que conferir antes de escolher o concurso.</p></div>
+<div><details open><summary>Minha formação é aceita?</summary><p>Procure a lista de graduações no anexo do cargo. Mesmo quando o nome do cargo é igual, os requisitos podem mudar de um estado para outro.</p></details>
+<details><summary>Quais etapas preciso preparar?</summary><p>Confira o quadro de provas e o que elimina ou classifica. Marque as etapas que exigem treino além da prova objetiva.</p></details>
+<details><summary>Que datas devo anotar?</summary><p>Separe o prazo de inscrição, a data limite para pagar a taxa e o dia da prova. Confira também as retificações publicadas pela banca.</p></details></div>
+</div></section>
+<section class="band mentor"><div class="wrap row">
+<figure data-in><img loading="lazy" src="img/manoel-pericia.webp" alt="Manoel Machado na época em que era perito criminal"><figcaption>Manoel Machado, quando atuava como perito criminal.</figcaption></figure>
+<div><span class="tag">Seu professor</span><h2>Prof. Manoel Machado</h2><p>Fui perito criminal e hoje dou aulas para quem está se preparando para a carreira. Nas aulas, mostro como ler o edital e transformar as questões da banca em prioridades de estudo.</p>
+<div class="stats"><span><b>+6.000</b>alunos na carreira do professor</span><span><b>+500</b>aprovados pelo Dissecando Questões</span></div>
+</div></div></section>
+<section class="band dark close cover"><div class="wrap"><h2>Quer saber quando sair o próximo edital?</h2>
+<a href="#convite" class="primary">Entrar no Grupo de Notícias <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
 </main>
-<footer class="wrap"><span>@pericia.dissecadordequestoes</span> Prof. Manoel Machado</footer>
+<footer class="wrap"><span>@pericia.dissecadordequestoes</span><a href="/politica-de-privacidade/">Privacidade</a></footer>
+
+<script>
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const reveal=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('seen');reveal.unobserve(target)}}),{threshold:.08});
+document.querySelectorAll('[data-in]').forEach(el=>reveal.observe(el));
+}
+document.querySelectorAll('a[href="#convite"]').forEach(a=>a.addEventListener('click',()=>document.querySelector('#convite input').focus({preventScroll:true})));
+</script>
 <!-- NÃO REMOVER (contrato CRM): o motor da captação.
      O caminho ../../ assume que a página vive em /{secao}/{slug}/ (2 níveis abaixo
      da raiz). Este template está em /_TEMPLATE-CAPTACAO-REDIRECT/ apenas como MOLDE:

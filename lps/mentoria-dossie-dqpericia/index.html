@@ -16,168 +16,238 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Hanken+Grotesk:wght@400;500;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <style>
-:root{
-  --preto: #111111;
-  --grafite: #4a4e52;
-  --cinza: #edf2f5;
-  --acao: #f67828;
-  --acao-hover: #f89a5e;
-  --texto-escuro-2: #a3a6a9;
-  --linha: rgba(17,17,17,.12);
-  --linha-escuro: rgba(237,242,245,.18);
-  --fonte-tela-titulo: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
-  --fonte-tela-corpo: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fonte-tela-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
-}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--preto);color:var(--cinza);font:18px/1.48 var(--fonte-tela-corpo)}
-.wrap{width:min(1120px,90%);margin:auto}
-header,footer,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header,footer,.key,figcaption{font:500 12px/1.5 var(--fonte-tela-mono);letter-spacing:.05em;text-transform:uppercase}
-header{padding:16px 0;border-bottom:1px solid var(--linha-escuro)}
-header img{width:48px;height:48px}
-header .faixa{height:12px;width:65px;background:repeating-linear-gradient(-55deg,var(--acao) 0 5px,transparent 5px 9px)}
-footer{padding:32px 0 96px;color:var(--texto-escuro-2);border-top:1px solid var(--linha-escuro);font-size:12px}
-.hero{display:grid;align-items:center;gap:32px;padding:32px 0 64px}
-.key{justify-content:start}
-.key:before{content:"";width:28px;height:3px;background:var(--acao)}
-h1,h2,h3{font:800 clamp(44px,7.1vw,90px)/.96 var(--fonte-tela-titulo);font-variation-settings:"wdth" 75;letter-spacing:-.035em;text-transform:uppercase;margin:24px 0;text-wrap:balance;overflow-wrap:anywhere}
-h2{font-size:clamp(32px,5vw,58px)}
-h3{font-size:28px}
-p{max-width:56ch;margin:16px 0 24px}
-a{color:inherit}
-.cta,button[type=submit]{display:inline-block;background:var(--acao);color:var(--preto);padding:16px 24px;font:800 18px var(--fonte-tela-corpo);text-decoration:none;border:0;border-radius:8px;cursor:pointer;text-align:center}
-.cta:hover,button[type=submit]:hover{background:var(--acao-hover)}
-:focus-visible{outline:3px solid var(--acao-hover);outline-offset:4px}
-.paper{background:var(--cinza);color:var(--preto);padding:clamp(24px,4vw,48px);border-top:6px solid var(--acao);border-radius:2px}
-.paper h2{font-size:36px;margin:0 0 24px}
-figure{margin:0}
-figure img{display:block;width:100%}
-figcaption{padding:12px 0;color:var(--texto-escuro-2)}
-@media(min-width:850px){
-.hero{grid-template-columns:1.2fr 1fr;gap:6%;min-height:68vh;padding:64px 0}
-.hero>div>p{font-size:21px}
-}
+:root{--ink:#111;--orange:#f67828;--paper:#edf2f5;--ease:cubic-bezier(.22,1,.36,1);--head:'Bricolage Grotesque',sans-serif;--body:'Hanken Grotesk',sans-serif}
+body{margin:0;font:400 18px/1.48 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote{margin:0}h1,h2,h3{font:800 1em/1.04 var(--head);font-stretch:75%;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.027em;text-wrap:balance}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer}a,button{touch-action:manipulation}
+:focus-visible{outline:3px solid #a04e1a;outline-offset:4px;box-shadow:0 0 0 4px white}
+::selection{background:var(--orange);color:#111}
+mark{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em;background:var(--orange);color:#111}
+.tag{display:flex;align-items:center;gap:9px;text-transform:uppercase;font:500 12px/1.45 'Geist Mono',monospace;letter-spacing:.07em}
+.tag:before{content:'';background:var(--orange);width:19px;height:3px;flex:none}
+.go,.primary{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:16px;line-height:1.2;min-height:48px;padding:12px 18px;border-radius:8px;background:var(--orange);color:#111;text-decoration:none;border:0}
+.go svg,.primary svg{flex:none;transition:transform .2s var(--ease)}
+a:hover .go svg,.primary:hover svg{transform:translateX(4px)}
+a:active .go,.primary:active{transform:scale(.98)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+[data-in].seen{animation:show .28s var(--ease) both}
+@keyframes show{from{transform:translateY(11px);opacity:.4}}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-.claro{background:var(--cinza);color:var(--preto);padding:64px 0}
-/* O retrato original se funde ao fundo sem moldura. */
-.abertura{position:relative;isolation:isolate;overflow:clip}
-.retrato{
-  position:absolute;z-index:-1;pointer-events:none;
-  width:70%;height:auto;right:-14%;top:0;
-  --laterais:linear-gradient(90deg,transparent,black 32% 67%,transparent);
-  --vertical:linear-gradient(transparent,black 10% 62%,transparent var(--fim,86%));
-  -webkit-mask-image:var(--laterais),var(--vertical);
-  -webkit-mask-composite:source-in;
-  mask-image:var(--laterais),var(--vertical);
-  mask-composite:intersect;
-}
-.manchete{min-height:52vw;display:flex;flex-direction:column;justify-content:center}
-.manchete .key{max-width:60%;font-size:12px}
-.manchete .key:before{display:none}
-.abertura h1{font-size:clamp(30px,8vw,66px);max-width:55%;margin:12px 0;text-wrap:initial}
-@media(min-width:550px) and (max-width:849px){
-  .abertura .retrato{width:60%;right:-8%}
-  .manchete{min-height:42vw}
-  .abertura p{max-width:65%}
-}
-
-@media(min-width:850px){
-  .abertura{min-height:clamp(520px,50vw,680px)}
-  .retrato{width:58%;right:-3%;--fim:100%;top:50%;transform:translateY(-50%)}
-  .manchete{min-height:0}
-  .manchete .key{max-width:none;font-size:12px}
-  .manchete .key:before{display:block}
-  .abertura h1{font-size:clamp(56px,6vw,78px);max-width:100%;margin:24px 0}
-}
-
-[hidden]{display:none!important}
-header .marca{display:flex;align-items:center;gap:12px}
-header .cta,.fixa .cta{font-size:16px;padding:12px 16px;text-transform:none;letter-spacing:normal}
-.faixa{display:none}
-.bloco{padding:64px 0;border-top:1px solid var(--linha-escuro)}
-.dupla,.grade,.trio,.planos{display:grid;gap:24px}
-.dupla{align-items:center}
-.dupla>*{min-width:0}
-.chamada small{display:block;margin-top:16px;font-size:16px}
-.secundario{display:inline-block;margin:12px 0;padding:8px 12px;font-weight:700;text-underline-offset:4px}
-.abertura h1{line-height:1}
-.dados{display:grid;grid-template-columns:repeat(3,1fr);background:var(--acao);color:var(--preto);padding:24px 0;text-align:center}
-.dados div{display:grid;align-content:start;font-size:16px;line-height:1.2;padding:0 8px}
-.dados div+div{border-left:1px solid var(--linha)}
-.dados b,.valor{font:800 clamp(26px,4vw,48px)/1.1 var(--fonte-tela-titulo);font-variation-settings:"wdth" 75}
-.gravura{width:100%;display:block;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.2)}
-.cargos{font-weight:700;padding-left:24px;columns:2;column-gap:24px}
-.cargos li{margin:0 0 8px;break-inside:avoid}
-.cargos li::marker{color:var(--grafite)}
-.trio,.grade,.planos{margin:32px 0}
-.trio article,.grade article{padding:24px 0;border-top:1px solid currentColor}
-article p{margin-bottom:0}
-article h3{margin:16px 0}
-.indice{display:inline-block;background:var(--acao);padding:4px 8px;color:var(--preto);font:500 14px var(--fonte-tela-mono)}
-.rotina{padding:0;list-style:none;counter-reset:item}
-.rotina li{position:relative;padding:16px 0 16px 48px;border-top:1px solid var(--linha-escuro);counter-increment:item}
-.rotina li:before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:16px;color:var(--texto-escuro-2);font:500 16px var(--fonte-tela-mono)}
-.rotina strong{display:block}
-.telas{max-width:320px;width:100%;margin:auto}
-.telas img{width:100%;display:block;border-radius:12px}
-.telas a{display:block;cursor:zoom-in}
-.telas figcaption:after{content:" · Toque ou clique para ampliar";text-decoration:underline}
-.telas figcaption{text-transform:none;font-size:14px}
-.escolha{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.escolha button{background:none;color:inherit;border:1px solid var(--grafite);border-radius:8px;padding:12px 16px;font:700 16px var(--fonte-tela-corpo);cursor:pointer}
-.escolha button[aria-pressed=true]{background:var(--acao);color:var(--preto);border-color:var(--acao)}
-.ficha{padding:48px 0;border-bottom:1px solid var(--linha)}
-.ficha h3{font-size:clamp(32px,4vw,48px)}
-.ficha p:last-child{margin:0}
-.ficha .key{margin-bottom:16px}
-.ponto{padding-left:16px;border-left:4px solid var(--acao)}
-.comparar{width:100%;border-collapse:collapse;table-layout:fixed}
-.comparar th,.comparar td{text-align:left;vertical-align:top;padding:16px 8px;border-bottom:1px solid var(--linha);overflow-wrap:anywhere}
-.comparar th{background:var(--preto);color:var(--cinza)}
-.comparar td+td{font-weight:700}
-.mentor{position:relative;isolation:isolate;overflow:clip;padding-top:32px}
-.mentor .retrato{width:68%;right:-12%;top:0;transform:none}
-.mentor h2{max-width:55%;min-height:40vw;display:flex;align-items:center}
-.mentor p{max-width:48ch}
-.planos .paper{padding:24px}
-.planos h3{margin:0 0 24px}
-.valor{display:block;font-size:clamp(36px,4vw,52px)}
-.planos p{margin-bottom:0}
-.garantia{font-weight:700}
-details{border-bottom:1px solid var(--linha)}
-summary{padding:24px 0;cursor:pointer;font-weight:700;font-size:21px}
-details p{margin:0 0 24px;max-width:70ch}
-.duvidas{max-width:850px}
-.fixa{position:fixed;top:0;left:0;right:0;z-index:3;background:var(--preto);border-bottom:1px solid var(--linha-escuro)}
-.fixa .wrap{display:flex;align-items:center;justify-content:space-between;font-weight:700;padding:8px 0}
-.fixa[hidden]{display:none}
-#planos,#rotina,details,.escolha{scroll-margin-top:64px}
+body{background:#111;color:white}
+.wrap{width:min(1136px,90%);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px var(--head);letter-spacing:-.03em;text-transform:uppercase}
+.logo img{width:37px}
+header a{font-size:15px;font-weight:700;text-underline-offset:5px}
+h1{font-size:clamp(38px,6vw,78px);line-height:1.01}
+h2{font-size:clamp(32px,4.2vw,55px);line-height:1.06}
+h3{font-size:clamp(23px,2.8vw,34px)}
+h1+p,h2+p,h3+p,p+p{margin-top:16px}
+.tag{margin-bottom:14px}
+p{max-width:62ch;text-wrap:pretty}
+.dark p{color:#edf2f5}
+.band{padding-block:clamp(40px,6vw,82px)}
+.white,.silver{background:#fff;color:#111}
+.silver{background:#edf2f5}
+.row{display:grid;gap:28px;align-items:center}
+.primary{width:fit-content;min-height:52px;padding-inline:24px;font-size:17px;margin-top:24px}
+.dark .primary:hover{background:white}.white .primary:hover,.silver .primary:hover{background:#111;color:white}
+.cover{isolation:isolate;position:relative;overflow:hidden;background:#111}
+.cover:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#111 1%,#111b 36%,#1112 74%,#1117),url(img/forense.webp) right 52%/cover;opacity:.96}
+.face{pointer-events:none;object-fit:contain;object-position:bottom;align-self:auto;mask-image:linear-gradient(0deg,transparent,#000 13%)}
+.close{text-align:center;position:relative}
+.close .primary,.close p{margin-inline:auto}
+.close h2{max-width:22ch;margin:auto}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:24px 0 64px;border-top:1px solid #4a4e52;color:#edf2f5;font-size:14px}
 footer a{text-underline-offset:4px}
-@media(max-width:540px){
-  .cargos{columns:1}
-  .ficha h3,.grade h3{font-size:clamp(24px,7.6vw,32px)}
-  .comparar{font-size:16px}
-  .dupla,.trio,.grade{gap:16px}
-  .abertura .secundario{padding-left:0;display:block;margin-bottom:0}
-  .abertura{padding-bottom:32px}
-  header img{width:36px;height:36px}
-  .claro,.bloco{padding:48px 0}
+.mentor{background:#edf2f5;color:#111}
+.mentor img{width:min(100%,390px);margin:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 26%;border-radius:12px}
+.mentor strong{display:block;font-size:23px;line-height:1.2}
+.stats{display:flex;gap:22px;margin-top:20px;border-top:1px solid #b0bcc5;padding-top:16px;font-size:15px}
+.stats b{display:block;font:800 32px/1.14 var(--head)}
+@media(min-width:830px){.row{grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}.mentor .row{grid-template-columns:2fr 3fr}}
+@media(max-width:600px){body{font-size:17px}header{min-height:59px}.primary{width:100%}footer{justify-content:center;font-size:13px}.mentor img{aspect-ratio:1.22}.tag{font-size:11px}}
+.mentor figcaption{font-size:14px;margin:10px auto 0;max-width:390px;color:#4a4e52}
+.rig{position:relative;aspect-ratio:2.03;isolation:isolate;overflow:hidden;background:#111 url(img/forense.webp) center 56%/cover}
+.rig:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#1119,transparent 70%)}
+.rig img{position:absolute;object-fit:cover;object-position:top;border:3px solid #111;box-shadow:0 0 0 1px #9fa3a6,0 8px 14px #0006;background:#fff;border-radius:6px}
+.rig .desk{width:63%;height:79%;top:8%;left:18.5%;border-width:5px}
+.rig .foot{position:absolute;top:87%;height:3%;width:71%;left:14.5%;border-radius:0 0 80% 80%;background:linear-gradient(#fff,#73787e)}
+.rig .phone{width:16%;height:67%;bottom:5%;border-radius:10px;right:11%}
+.rig .other{left:10%;right:auto;height:59%;bottom:5%}
+@media(prefers-reduced-motion:no-preference){.rig .phone{animation:subir .28s var(--ease) both}.rig .other{animation-delay:70ms}@keyframes subir{from{transform:translateY(18px);opacity:.6}}}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;font-weight:700;font-size:20px;padding-block:18px;line-height:1.2}
+summary:after{content:'+';font:500 26px 'Geist Mono',monospace}
+details[open] summary:after{content:'−'}summary::-webkit-details-marker{display:none}
+details{border-bottom:1px solid #51565a}
+details p{padding-bottom:18px;color:#edf2f5}
+details[open] p{animation:abrir .2s var(--ease)}
+@keyframes abrir{from{opacity:.5;transform:translateY(-5px)}}
+
+header .link{background:var(--orange);color:#111;padding:10px 17px;border-radius:7px;text-decoration:none}
+.hero .wrap{position:relative;padding-block:clamp(32px,5.5vw,82px)}
+.hero h1{max-width:14ch;text-wrap:initial}
+.hero .face{position:absolute;height:98%;width:53%;right:-2%;bottom:0;z-index:-1;mask-image:linear-gradient(0deg,transparent,#000 16%)}
+.hero p{max-width:47ch}
+.hero .words{width:54%}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:24px}
+.actions .primary{margin:0}
+.actions a:not(.primary){font-size:16px;font-weight:700;text-underline-offset:5px}
+.numbers{background:var(--orange);color:#111}
+.numbers .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-block:20px;text-align:center;font-size:16px;line-height:1.3;font-weight:500}
+.numbers span+span{border-left:1px solid #1116}
+.numbers b{font:800 clamp(23px,3.5vw,40px)/1.1 var(--head);display:block;letter-spacing:-.035em}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:22px 0 0;padding:0;font-weight:700;list-style:none}
+.jobs li{border-top:1px solid #acb3b6;padding-top:8px}
+.field img{border-radius:12px;width:100%}
+.field figcaption{color:#4a4e52;font-size:15px;margin-top:10px}
+.route,.grade{display:grid;gap:22px;margin-top:30px}
+.route article{position:relative;border-top:1px solid #757575;padding-top:22px}
+.route article:before{position:absolute;content:'';left:0;top:-5px;width:10px;height:10px;background:var(--orange);border-radius:50%}
+.route h3,.grade h3{font-size:clamp(23px,2.1vw,29px)}
+.route p,.grade p,.copy p{margin-top:10px}
+.grade .key,.planos .key{display:block;font:500 12px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.045em;color:#4a4e52;margin-bottom:9px}
+.grade article{padding-top:14px;border-top:1px solid #aeb6bc}
+.grade p,.route p{font-size:17px}
+#rotina .rig{border-radius:14px}
+#rotina p{max-width:46ch}
+#recebe{padding-bottom:36px}
+#recebe p{margin:16px 0 20px}
+.shortcuts{display:flex;flex-wrap:wrap;gap:6px 18px}
+.shortcuts a{font-size:16px;text-underline-offset:5px;text-decoration-color:var(--orange);line-height:2;font-weight:700}
+.rec{padding-block:clamp(34px,5vw,66px)}
+.rec h3{font-size:clamp(30px,3.65vw,50px);line-height:1.06;overflow-wrap:anywhere}
+.rec .copy{min-width:0}
+.copy p{max-width:47ch}
+.copy b{display:block;margin-block:18px 6px;font-size:20px;line-height:1.2}
+.next-step{display:inline-flex;align-items:center;gap:12px;margin-top:18px;color:#111;background:none;border:0;border-bottom:2px solid var(--orange);text-align:left;font-size:16px;font-weight:700;min-height:44px;padding:3px 0}
+.gallery{min-width:0;position:relative}
+.gallery .tela{width:100%;display:block;position:relative;background:none;border:0;cursor:zoom-in;padding:0 0 4% 0}
+.computer,.tela .phone{display:block;overflow:hidden;background:white;border:5px solid #111;box-shadow:0 9px 20px #1112;border-radius:12px}
+.computer{width:89%;aspect-ratio:1.35}
+.computer img{max-width:none;width:122.04%;margin-left:-22.04%;height:auto}
+.computer.full img{width:100%;margin:0}
+.tela .phone{position:absolute;right:0;bottom:0;width:25%;aspect-ratio:.49;border-radius:clamp(12px,1.5vw,23px);border-width:4px}
+.phone img{width:100%;height:auto}
+.tela .zoom{position:absolute;left:12px;top:12px;background:#111;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:24px;width:39px;height:39px;transition:transform .18s var(--ease)}
+.tela:hover .zoom{transform:scale(1.1)}
+.gallery figcaption{padding-top:14px;padding-right:137px;font-size:15px;line-height:1.3;color:#40484e;min-height:60px}
+.arrows{display:flex;align-items:center;gap:6px;position:absolute;bottom:6px;right:0}
+.arrows button,.close-modal{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border-radius:50%;font-size:22px;background:#111;color:white;border:0}
+.arrows span{font:500 12px 'Geist Mono',monospace;white-space:nowrap}
+.arrows button:hover,.close-modal:hover{background:var(--orange);color:#111}
+.slides figure.swap{animation:troca .2s var(--ease)}
+@keyframes troca{from{transform:translateX(7px);opacity:.5}}
+#ampliar{width:min(1220px,97vw);max-width:none;max-height:95dvh;padding:0;border:0;border-radius:12px;background:#fff;color:#111}
+#ampliar::backdrop{background:#000c}
+body:has(#ampliar[open]){overflow:hidden}
+.bar{display:flex;gap:10px;padding:10px 14px;align-items:center;justify-content:space-between;font-size:16px;font-weight:700}
+.zoom-body{max-height:calc(95dvh - 92px);overflow:auto;overscroll-behavior:contain;background:#edf2f5}
+.zoom-body .computer{width:100%;min-width:840px;border:0;border-radius:0;aspect-ratio:auto}
+.zoom-body .phone{display:block;width:min(100%,560px);margin:auto}
+.switcher{display:flex;gap:4px}
+.switcher button{font-size:14px;min-height:44px;padding:6px 12px;border:0;border-radius:6px;background:#edf2f5;color:#111}
+.switcher button[aria-pressed=true]{background:#111;color:white}
+.comparar{width:100%;border-collapse:collapse;margin-top:26px;table-layout:fixed;text-align:left}
+.comparar td,.comparar th{padding:17px 20px;border-bottom:1px solid #b9c2c8;vertical-align:top}
+.comparar th{background:#111;color:#fff}
+.comparar th+th{background:var(--orange);color:#111}
+.comparar td+td{background:#edf2f5;font-weight:600}
+.planos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.paper{background:white;color:#111;padding:clamp(18px,3.5vw,40px);border-radius:12px}
+.paper h3{font-size:clamp(22px,3vw,32px)}
+.valor{font:800 clamp(27px,4vw,50px)/1.1 var(--head);letter-spacing:-.03em;display:block;margin-top:22px}
+.paper p{margin-top:4px}
+#planos>.wrap>p{color:#edf2f5}
+#planos .garantia{font-size:16px;margin-top:14px}
+#faq .wrap{max-width:880px}
+#faq h2{margin-bottom:22px}
+#faq details{border-color:#bac5ce}
+#faq details p{color:#333}
+@media(min-width:830px){
+ .grade{grid-template-columns:repeat(4,1fr)}
+ .route{grid-template-columns:repeat(3,1fr)}
+ .rec .row{grid-template-columns:.95fr 1.05fr}
+ .rec.silver .row{grid-template-columns:1.05fr .95fr}
+ .rec.silver .gallery{grid-area:1/1}
 }
-@media(min-width:760px){
-  .faixa{display:block}
-  #rotina .telas{min-height:750px;display:grid;align-content:center}
-  .dupla{grid-template-columns:1fr 1fr;gap:8%}
-  .grade,.planos{grid-template-columns:1fr 1fr;column-gap:48px}
-  .trio{grid-template-columns:repeat(3,1fr);gap:32px}
-  .inversa>:first-child{order:2}
-  .mentor{min-height:clamp(520px,48vw,600px);display:grid;align-content:center}
-  .mentor .retrato{right:auto;left:-2%;width:52%;top:50%;transform:translateY(-50%)}
-  .mentor>div{width:50%;margin-left:auto}
-  .mentor h2{min-height:0;max-width:none}
-  .fixa{display:none}
-  .dados div{font-size:18px}
-  .ficha h3{font-size:clamp(32px,3.7vw,48px)}
+@media(max-width:829px){
+ .hero h1{width:64%;font-size:clamp(34px,7.5vw,56px)}
+ .hero .words{width:100%}
+ .hero .face{height:74%;top:0;width:52%;right:-9%;object-position:right top}
+ .hero p{max-width:65%}
+ .grade{grid-template-columns:1fr 1fr}
+ .copy .next-step{margin-top:8px}
+ .rec .row{gap:22px}
+ .gallery{width:min(100%,520px);margin:auto}
+ .paper .key{display:none}
+}
+@media(max-width:600px){
+ .hero .wrap{padding-block:26px 30px}
+ .hero .face{height:64vw;top:34px;width:59%;right:-13%;mask-image:linear-gradient(0deg,transparent,#000 27%)}
+ .hero h1{min-height:49vw;width:64%;font-size:clamp(30px,8.55vw,50px)}
+ .hero p{max-width:none;background:linear-gradient(0deg,#1119,transparent);margin-top:12px}
+ .hero:before{background-position:63% 35%;opacity:.65}
+ .actions{justify-content:center;gap:14px;margin-top:18px}
+ .numbers .wrap{font-size:14px;width:98%;padding-block:15px}
+ .numbers span{padding-inline:6px}.numbers b{margin-bottom:4px}
+ .grade,.planos{grid-template-columns:1fr}
+ .grade h3{font-size:23px}
+ .grade p{margin-top:6px}
+ .comparar td,.comparar th{font-size:15px;padding:12px 10px}
+ .jobs{font-size:15px}
+ .valor{margin-top:10px}
+ .bar{flex-wrap:wrap;font-size:14px}.bar b{width:100%}
+ .zoom-body{max-height:calc(95dvh - 132px)}
+}
+
+
+.cover .face{height:auto;aspect-ratio:1;object-fit:cover;mask-image:radial-gradient(ellipse 52% 65% at 50% 53%,#000 54%,transparent 99%),linear-gradient(0deg,transparent,#000 17% 86%,transparent);mask-composite:intersect}
+.hero .face{width:min(53%,560px);right:-2%;bottom:0;top:auto}
+
+
+@media(min-width:830px){
+ .hero .face{width:min(51%,44vw);max-height:100%;object-fit:cover;object-position:top}
+ .hero .wrap{min-height:min(46vw,570px);display:flex;align-items:center}
+ .hero .words{width:51%}
+
+
+
+}
+@media(max-width:829px){
+ .hero .face{top:12px;bottom:auto;right:-8%;width:52%}
+ .hero h1{width:56%;min-height:35vw;display:block}
+ .hero p{max-width:100%;background:transparent}
+
+
+
+
+
+
+}
+@media(max-width:600px){
+ .hero .face{width:61%;top:16px;right:-13%}
+ .hero h1{min-height:46vw;width:57%;font-size:clamp(32px,9.6vw,52px)}
+ .hero .tag{margin-bottom:18px}
+
+
+ .abre{padding-block:18px 32px;gap:18px}
+ .ficha{padding:19px}
+ .gallery figcaption{padding-right:145px}
+}
+@media(min-width:601px) and (max-width:829px){
+ .hero h1{font-size:7.8vw}
+
+
+}
+@media(prefers-reduced-motion:no-preference){
+ .cover .face{animation:entrar .28s var(--ease)}
+ @keyframes entrar{from{opacity:.6;transform:translateX(10px)}}
+ .cover mark{animation:destacar .28s var(--ease) .14s backwards}
+ @keyframes destacar{from{background-size:0% 100%;background-color:transparent;color:#fff}}
 }
 </style>
 <!-- Rastreamento comum do DQ (cookies, sessão de UTM, preferências). NÃO REMOVER -->
@@ -187,183 +257,243 @@ footer a{text-underline-offset:4px}
 </head>
 <body>
 
-<header class="wrap">
-  <span class="marca"><img src="./simbolo.svg" alt="Dissecando Questões"> DQ Perícia</span>
-  <span class="faixa" aria-hidden="true"></span>
-  <a class="cta" href="#planos">Ver planos</a>
-</header>
+<header class="wrap"><span class="logo"><img src="./simbolo.svg" alt=""> DQ Perícia</span><a class="link" href="#planos">Ver planos</a></header>
 <main>
-<section class="wrap hero abertura">
-  <div class="chamada">
-    <img class="retrato" src="./foto-perfil-pericia.jpg" width="1080" height="1080" fetchpriority="high" alt="Prof. Manoel Machado, ex-perito criminal">
-    <div class="manchete">
-      <span class="key">Mentoria Dossiê Perícia</span>
-
-      <h1>A sua graduação pode virar carreira na Perícia.</h1>
-    </div>
-    <p>Você chega do trabalho com uma hora livre. Qual assunto merece esse tempo? A Mentoria Dossiê Perícia usa as questões da banca para organizar o que estudar, praticar e revisar para o seu cargo.</p>
-    <a class="cta" href="#planos">Quero o Dossiê Perícia</a>
-    <a class="secundario" href="#rotina">Ver a rotina de estudo</a>
-    <small>Com o Prof. Manoel Machado, ex-perito criminal</small>
-  </div>
-</section>
-<div class="fixa" hidden><div class="wrap">Dossiê Perícia <a class="cta" href="#planos">Ver planos</a></div></div>
-<div class="dados">
-  <div><b>4 cargos</b>na Perícia oficial</div>
-  <div><b>1 a 2 h</b>de estudo por dia</div>
-  <div><b>7 dias</b>de garantia</div>
-</div>
-<section class="claro" id="oportunidade">
-  <div class="wrap dupla">
-    <div>
-      <span class="key">Carreira · Formação</span>
-      <h2>Que cargo aceita o seu diploma?</h2>
-      <p>Comece pelo último edital do estado onde quer trabalhar. Procure o cargo e leia a lista de graduações aceitas. Uma mesma formação pode abrir caminhos diferentes de um estado para outro.</p>
-      <p>O Dossiê prepara você para quatro cargos.</p>
-      <ul class="cargos"><li>Perito Criminal</li><li>Papiloscopista</li><li>Médico-legista</li><li>Odontolegista</li></ul>
-    </div>
-    <img class="gravura" loading="lazy" src="./area-pericia.webp" alt="Análise de vestígios no laboratório de Perícia">
-  </div>
-</section>
-<section class="bloco">
-  <div class="wrap">
-    <span class="key">Fases do concurso</span>
-    <h2>Seu estudo começa antes do edital</h2>
-    <div class="trio">
-      <article><span class="indice">01</span><h3>Antes do edital</h3><p>Identifique os temas que se repetem nas provas do cargo. Se ainda estiver entre dois estados, comece pelas matérias em comum.</p></article>
-      <article><span class="indice">02</span><h3>Quando o edital sair</h3><p>Confira os requisitos, a banca e os pesos das disciplinas. A mentoria inclui a atualização gratuita de pós-edital para você ajustar o plano.</p></article>
-      <article><span class="indice">03</span><h3>Na reta final</h3><p>Treine com simulados e reveja as questões que errou. Use o resultado para decidir onde investir suas últimas horas de revisão.</p></article>
-    </div>
-    <a class="cta" href="#planos">Quero começar antes do edital</a>
-  </div>
-</section>
-<section class="claro">
-  <div class="wrap dupla">
-    <div><span class="key">Tempo de estudo</span><h2>E se hoje só der para estudar uma hora?</h2></div>
-    <div>
-      <p>Você abre o edital, encontra dezenas de tópicos e gasta parte da noite decidindo qual deles estudar. Amanhã, a escolha começa de novo.</p>
-      <p class="ponto">Experimente começar por uma questão. Se você confundiu duas etapas da cadeia de custódia, já sabe o que procurar no material. Depois da leitura, resolva outra questão do mesmo tema.</p>
-      <p>É assim que o Dossiê organiza uma rotina de <strong>1 a 2 horas por dia</strong>.</p>
-    </div>
-  </div>
-</section>
-<section class="bloco" id="rotina">
-  <div class="wrap dupla">
-    <div>
-      <span class="key">Por dentro da plataforma</span>
-      <h2>Você abre o cronograma e vê a tarefa de hoje</h2>
-      <ol class="rotina">
-        <li><strong>Consulte o plano.</strong> Veja o assunto do dia e o tempo reservado para ele.</li>
-        <li><strong>Leia e resolva.</strong> Estude o tópico e pratique com questões da banca.</li>
-        <li><strong>Revise.</strong> Responda aos cartões que voltaram para a sua fila.</li>
-        <li><strong>Acompanhe a semana.</strong> Confira o que fez e ajuste a próxima sessão.</li>
-      </ol>
-      <div class="escolha" role="group" aria-label="Telas da plataforma">
-        <button type="button" aria-pressed="true" data-tela="dia">Dia</button>
-        <button type="button" aria-pressed="false" data-tela="mes">Mês</button>
-        <button type="button" aria-pressed="false" data-tela="progresso">Progresso</button>
-      </div>
-    </div>
-    <div aria-live="polite" id="demonstracao">
-      <figure class="telas" id="dia"><a href="./cronograma.webp"><img loading="lazy" src="./cronograma.webp" alt="Ampliar a visão diária do Cronograma Inteligente"></a><figcaption>Exemplo da plataforma · Dia de estudo</figcaption></figure>
-      <figure class="telas" hidden id="mes"><a href="./08-cronograma-mes.webp"><img loading="lazy" src="./08-cronograma-mes.webp" alt="Ampliar o calendário do mês"></a><figcaption>Exemplo da plataforma · Calendário mensal</figcaption></figure>
-      <figure class="telas" hidden id="progresso"><a href="./d01-questoes-por-semana.webp"><img loading="lazy" src="./d01-questoes-por-semana.webp" alt="Ampliar o gráfico de questões por semana"></a><figcaption>Exemplo da plataforma · Questões por semana</figcaption></figure>
-    </div>
-  </div>
-</section>
-<section class="claro">
-  <div class="wrap">
-    <span class="key">Os quatro pilares da mentoria</span>
-    <h2>O que a banca cobra orienta o seu plano</h2>
-    <div class="grade">
+<section class="hero dark cover"><div class="wrap">
+<img class="face" fetchpriority="high" src="img/busto-perito.webp" alt="Prof. Manoel Machado, ex-perito criminal">
+<div class="words"><span class="tag">Mentoria Dossiê Perícia</span>
+<h1>Uma hora para estudar. Por onde <mark>começar?</mark></h1>
+<p>Na Mentoria Dossiê Perícia, as provas anteriores mostram o que mais cai para o seu cargo. Você abre o cronograma e vê quais questões resolver e o que revisar.</p>
+<div class="actions"><a class="primary" href="#planos">Quero o Dossiê Perícia <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#rotina">Ver a plataforma</a></div>
+</div></div></section>
+<div class="numbers"><div class="wrap"><span><b>4 cargos</b>na Perícia oficial</span><span><b>1 a 2 h</b>de estudo por dia</span><span><b>7 dias</b>de garantia</span></div></div>
+<section class="band white field" id="oportunidade"><div class="wrap row">
+<div><span class="tag">Escolha do concurso</span><h2>Que cargo aceita o seu diploma?</h2>
+<p>Comece pelo último edital do estado onde quer trabalhar. A lista de graduações aceitas pode mudar de um estado para outro. O Dossiê prepara você para quatro cargos.</p>
+<ul class="jobs"><li>Perito Criminal</li><li>Papiloscopista</li><li>Médico-legista</li><li>Odontolegista</li></ul></div>
+<figure data-in><img loading="lazy" src="area-pericia.webp" alt="Análise de vestígios no laboratório"></figure></div></section>
+<section class="band dark"><div class="wrap"><span class="tag">Da escolha do cargo à prova</span>
+<h2>O que muda quando o <mark>edital sai?</mark></h2>
+<div class="route">
+<article><h3>Antes do edital</h3><p>Comece pelos assuntos recorrentes. Se estiver entre dois estados, priorize o que os concursos têm em comum.</p></article>
+<article><h3>Com o edital publicado</h3><p>Confira o peso das disciplinas e os tópicos novos. A mentoria inclui a atualização gratuita para o seu edital.</p></article>
+<article><h3>Na reta final</h3><p>Treine com o tempo marcado. Use o resultado dos simulados para decidir o que revisar até a prova.</p></article>
+</div></div></section>
+<section class="silver band" id="rotina"><div class="wrap row">
+<div><span class="tag">Por dentro da plataforma</span><h2>O que cabe em uma hora?</h2>
+<p>Imagine que você errou uma questão sobre pilhas. Em vez de rever toda a Química, abra o tópico de Eletroquímica, confira o cálculo e tente outra questão.</p>
+<a class="primary" href="#recurso-1">Explorar os recursos <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<div data-in><div class="rig" aria-hidden="true"><img class="desk" src="img/entrada-d.webp" alt=""><span class="foot"></span><img class="phone" src="img/mes-m.webp" alt=""><img class="phone other" src="img/frente-m.webp" alt=""></div></div></div></section>
+<section class="band white"><div class="wrap"><span class="tag">Os quatro pilares da mentoria</span>
+<h2>Como a banca orienta o seu plano</h2><div class="grade">
       <article><span class="key">01 · Curadoria</span><h3>Questões Ultrasselecionadas</h3><p>Localize os assuntos recorrentes e pratique com questões da sua área.</p></article>
       <article><span class="key">02 · Curadoria</span><h3>Materiais Dissecados</h3><p>Encontre a teoria que explica o erro no tema que acabou de resolver.</p></article>
       <article><span class="key">03 · Organização</span><h3>Planejamento Tático</h3><p>Distribua o estudo e as revisões pelos horários livres da semana.</p></article>
-      <article><span class="key">04 · Organização</span><h3>Acompanhamento</h3><p>Leve suas dificuldades ao encontro com o especialista e ajuste o plano com base no seu desempenho.</p></article>
-    </div>
-  </div>
-</section>
-<section class="bloco" id="recebe">
-  <div class="wrap">
-    <span class="key">O que você recebe</span>
-    <h2>Sete recursos para a sua preparação</h2>
-    <p>Os dois planos dão acesso aos mesmos recursos. Você escolhe por quanto tempo quer estudar com o Dossiê.</p>
-  </div>
-</section>
-<div class="claro">
-  <div class="wrap">
-    <section class="ficha dupla">
-      <div>
-        <span class="key">Recurso 01 / 07</span>
-        <h3>Mapa das Questões</h3>
-        <p><strong>Por onde começar?</strong></p>
-        <p>Compare a frequência dos temas nas provas da banca. Se dois assuntos disputam o mesmo horário, o mapa ajuda a escolher qual deles merece a primeira sessão.</p>
-      </div>
-      <img class="gravura" loading="lazy" src="./mapa-das-questoes.webp" alt="">
-    </section>
-    <section class="ficha dupla inversa">
-      <div>
-        <span class="key">Recurso 02 / 07</span>
-        <h3>Banco de Questões Ultrasselecionadas</h3>
-        <p><strong>Por que a alternativa está errada?</strong></p>
-        <p>Resolva questões do tema e confira a análise das alternativas. Identifique a palavra ou a condição que mudou o sentido da resposta.</p>
-      </div>
-      <figure class="telas"><a href="./37-questao-dissecada-alternativas.webp"><img loading="lazy" src="./37-questao-dissecada-alternativas.webp" alt="Ampliar exemplo de Banco de Questões Ultrasselecionadas"></a><figcaption>Exemplo da plataforma · Análise das alternativas</figcaption></figure>
-    </section>
-    <section class="ficha dupla">
-      <div>
-        <span class="key">Recurso 03 / 07</span>
-        <h3>Materiais Dissecados Ultradirecionados</h3>
-        <p><strong>Onde está a explicação?</strong></p>
-        <p>Vá direto ao trecho que trata da dúvida. Os materiais em texto cobrem as disciplinas básicas e as específicas da sua formação. Depois da leitura, volte à questão que motivou o estudo.</p>
-      </div>
-      <img class="gravura" loading="lazy" src="./materiais-especificos.webp" alt="">
-    </section>
-    <section class="ficha dupla inversa">
-      <div>
-        <span class="key">Recurso 04 / 07</span>
-        <h3>Cronograma Inteligente</h3>
-        <p><strong>E se a semana mudar?</strong></p>
-        <p>Um plantão extra tomou a noite de terça? Reorganize as tarefas com um clique. A visão mensal mostra quais dias ficaram completos e o que precisa de atenção.</p>
-      </div>
-      <figure class="telas"><a href="./08-cronograma-mes.webp"><img loading="lazy" src="./08-cronograma-mes.webp" alt="Ampliar exemplo de Cronograma Inteligente"></a><figcaption>Exemplo da plataforma · Cronograma Inteligente</figcaption></figure>
-    </section>
-    <section class="ficha dupla">
-      <div>
-        <span class="key">Recurso 05 / 07</span>
-        <h3>Revisão Tática com Flashcards</h3>
-        <p><strong>Quando voltar ao assunto?</strong></p>
-        <p>Tente responder antes de virar o cartão. Informe como foi lembrar e o cartão volta para revisão. Assim você consegue retomar o que estudou mesmo nos dias mais corridos.</p>
-      </div>
-      <img class="gravura" loading="lazy" src="./revisao.webp" alt="">
-    </section>
-    <section class="ficha dupla inversa">
-      <div>
-        <span class="key">Recurso 06 / 07</span>
-        <h3>Simulados Infinitos</h3>
-        <p><strong>Como saber se o estudo rendeu?</strong></p>
-        <p>Monte um simulado no padrão da banca e resolva as questões no tempo de prova. Ao corrigir, separe os erros por assunto para orientar a próxima semana.</p>
-      </div>
-      <img class="gravura" loading="lazy" src="./simulados.webp" alt="">
-    </section>
-    <section class="ficha dupla">
-      <div>
-        <span class="key">Recurso 07 / 07</span>
-        <h3>Comunidade</h3>
-        <p><strong>Com quem ajustar o plano?</strong></p>
-        <p>Compartilhe suas dúvidas com outros candidatos à Perícia. Use os relatórios do cronograma e leve ao encontro ao vivo com o especialista os temas em que você continua errando.</p>
-      </div>
-      <img class="gravura" loading="lazy" src="./comunidade.webp" alt="">
-    </section>
+      <article><span class="key">04 · Organização</span><h3>Acompanhamento</h3><p>Leve suas dificuldades ao encontro com o especialista e ajuste o plano com base no seu desempenho.</p></article></div></div></section>
+<section class="band dark" id="recebe"><div class="wrap">
+<span class="tag">Nos dois planos</span><h2>O que você recebe no <mark>Dossiê Perícia</mark></h2>
+<p>Explore as telas reais da plataforma DQ. As capturas usam exemplos de outras turmas, como a de Química. Na mentoria, a preparação acompanha o cargo e o edital que você escolher.</p>
+<nav class="shortcuts" aria-label="Recursos da mentoria"><a href="#recurso-1">Mapa</a><a href="#recurso-2">Questões</a><a href="#recurso-3">Materiais</a><a href="#recurso-4">Cronograma</a><a href="#recurso-5">Revisão</a><a href="#recurso-6">Simulados</a><a href="#recurso-7">Comunidade</a></nav>
+</div></section>
 
-    <p><a class="cta" href="#planos">Quero os sete recursos</a></p>
-  </div>
-</div>
-<section class="bloco">
-  <div class="wrap">
-    <span class="key">A decisão de estudar com acompanhamento</span>
-    <h2>Quanto da sua semana vai para organizar o estudo?</h2>
-    <table class="comparar">
+ <section class="rec white" id="recurso-1">
+   <div class="wrap row">
+    <div class="copy"><span class="tag">Recurso 01 / 07</span>
+     <h3>Mapa das Questões</h3><p><b>Qual assunto merece a primeira hora de estudo?</b> Compare a frequência dos temas. No exemplo de Química, só quatro tópicos concentram metade das questões analisadas.</p>
+     <button class="next-step" type="button" data-forward>Escolha outra disciplina <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="gallery" data-in>
+     <div class="slides" aria-live="polite">
+       <figure >
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Veja os assuntos mais cobrados">
+         <span class="computer"><img loading="lazy" src="img/mapa2-d.webp" width="1440" height="900" alt="Veja os assuntos mais cobrados"></span>
+         <span class="phone"><img loading="lazy" src="img/mapa2-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Veja os assuntos mais cobrados</figcaption>
+       </figure>
+       <figure hidden>
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Escolha outra disciplina">
+         <span class="computer"><img loading="lazy" src="img/mapa-d.webp" width="1440" height="900" alt="Escolha outra disciplina"></span>
+         <span class="phone"><img loading="lazy" src="img/mapa-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Escolha outra disciplina</figcaption>
+       </figure></div>
+     <div class="arrows"><button aria-label="Imagem anterior de Mapa das Questões" data-back>←</button>
+     <span>1 / 2</span><button aria-label="Próxima imagem de Mapa das Questões" data-forward>→</button></div>
+    </div>
+   </div>
+ </section>
+ <section class="rec silver" id="recurso-2">
+   <div class="wrap row">
+    <div class="copy"><span class="tag">Recurso 02 / 07</span>
+     <h3>Banco de Questões Ultrasselecionadas</h3><p><b>Entenda por que errou.</b> Resolva uma questão, confira o gabarito e leia a análise das alternativas. Leve a dúvida que sobrou para o material do mesmo tópico.</p>
+     <button class="next-step" type="button" data-forward>Confira a resposta comentada <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="gallery" data-in>
+     <div class="slides" aria-live="polite">
+       <figure >
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Resolva a questão">
+         <span class="computer"><img loading="lazy" src="img/banco-d.webp" width="1440" height="900" alt="Resolva a questão"></span>
+         <span class="phone"><img loading="lazy" src="img/banco-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Resolva a questão</figcaption>
+       </figure>
+       <figure hidden>
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Confira a resposta comentada">
+         <span class="computer"><img loading="lazy" src="img/respondida-d.webp" width="1440" height="900" alt="Confira a resposta comentada"></span>
+         <span class="phone"><img loading="lazy" src="img/respondida-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Confira a resposta comentada</figcaption>
+       </figure></div>
+     <div class="arrows"><button aria-label="Imagem anterior de Banco de Questões Ultrasselecionadas" data-back>←</button>
+     <span>1 / 2</span><button aria-label="Próxima imagem de Banco de Questões Ultrasselecionadas" data-forward>→</button></div>
+    </div>
+   </div>
+ </section>
+ <section class="rec white" id="recurso-3">
+   <div class="wrap row">
+    <div class="copy"><span class="tag">Recurso 03 / 07</span>
+     <h3>Materiais Dissecados Ultradirecionados</h3><p><b>Vá direto à teoria que faltou.</b> Se a dúvida foi sobre o cálculo de uma pilha, abra Eletroquímica. Consulte a explicação no PDF e volte à questão.</p>
+     <button class="next-step" type="button" data-forward>Explore os materiais por tema <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="gallery" data-in>
+     <div class="slides" aria-live="polite">
+       <figure >
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Leia uma página do material">
+         <span class="computer"><img loading="lazy" src="img/leitor-d.webp" width="1440" height="900" alt="Leia uma página do material"></span>
+         <span class="phone"><img loading="lazy" src="img/leitor-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Leia uma página do material</figcaption>
+       </figure>
+       <figure hidden>
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Explore os materiais por tema">
+         <span class="computer"><img loading="lazy" src="img/pasta-d.webp" width="1440" height="900" alt="Explore os materiais por tema"></span>
+         <span class="phone"><img loading="lazy" src="img/pasta-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Explore os materiais por tema</figcaption>
+       </figure></div>
+     <div class="arrows"><button aria-label="Imagem anterior de Materiais Dissecados Ultradirecionados" data-back>←</button>
+     <span>1 / 2</span><button aria-label="Próxima imagem de Materiais Dissecados Ultradirecionados" data-forward>→</button></div>
+    </div>
+   </div>
+ </section>
+ <section class="rec silver" id="recurso-4">
+   <div class="wrap row">
+    <div class="copy"><span class="tag">Recurso 04 / 07</span>
+     <h3>Cronograma Inteligente</h3><p><b>Encaixe o estudo na semana que você tem.</b> Defina os horários disponíveis. Veja a tarefa do dia, confira a distribuição no mês e acompanhe o que conseguiu cumprir.</p>
+     <button class="next-step" type="button" data-forward>Veja o mês inteiro <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="gallery" data-in>
+     <div class="slides" aria-live="polite">
+       <figure >
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Confira a tarefa de hoje">
+         <span class="computer"><img loading="lazy" src="img/dia-d.webp" width="1440" height="900" alt="Confira a tarefa de hoje"></span>
+         <span class="phone"><img loading="lazy" src="img/dia-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Confira a tarefa de hoje</figcaption>
+       </figure>
+       <figure hidden>
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Veja o mês inteiro">
+         <span class="computer"><img loading="lazy" src="img/mes-d.webp" width="1440" height="900" alt="Veja o mês inteiro"></span>
+         <span class="phone"><img loading="lazy" src="img/mes-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Veja o mês inteiro</figcaption>
+       </figure>
+       <figure hidden>
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Acompanhe o progresso">
+         <span class="computer"><img loading="lazy" src="img/progresso-d.webp" width="1440" height="900" alt="Acompanhe o progresso"></span>
+         <span class="phone"><img loading="lazy" src="img/progresso-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Acompanhe o progresso</figcaption>
+       </figure></div>
+     <div class="arrows"><button aria-label="Imagem anterior de Cronograma Inteligente" data-back>←</button>
+     <span>1 / 3</span><button aria-label="Próxima imagem de Cronograma Inteligente" data-forward>→</button></div>
+    </div>
+   </div>
+ </section>
+ <section class="rec white" id="recurso-5">
+   <div class="wrap row">
+    <div class="copy"><span class="tag">Recurso 05 / 07</span>
+     <h3>Revisão Tática com Flashcards</h3><p><b>Você lembra sem consultar a resposta?</b> Tente responder antes de virar o cartão. Depois, marque quanto esforço fez para lembrar. Essa indicação ajuda a organizar a próxima revisão.</p>
+     <button class="next-step" type="button" data-forward>Virar o cartão <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="gallery" data-in>
+     <div class="slides" aria-live="polite">
+       <figure >
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Leia a pergunta">
+         <span class="computer"><img loading="lazy" src="img/frente-d.webp" width="1440" height="900" alt="Leia a pergunta"></span>
+         <span class="phone"><img loading="lazy" src="img/frente-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Leia a pergunta</figcaption>
+       </figure>
+       <figure hidden>
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Vire o cartão e confira">
+         <span class="computer"><img loading="lazy" src="img/verso-d.webp" width="1440" height="900" alt="Vire o cartão e confira"></span>
+         <span class="phone"><img loading="lazy" src="img/verso-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Vire o cartão e confira</figcaption>
+       </figure></div>
+     <div class="arrows"><button aria-label="Imagem anterior de Revisão Tática com Flashcards" data-back>←</button>
+     <span>1 / 2</span><button aria-label="Próxima imagem de Revisão Tática com Flashcards" data-forward>→</button></div>
+    </div>
+   </div>
+ </section>
+ <section class="rec silver" id="recurso-6">
+   <div class="wrap row">
+    <div class="copy"><span class="tag">Recurso 06 / 07</span>
+     <h3>Simulados Infinitos</h3><p><b>Em qual disciplina você perde mais pontos?</b> Resolva a prova com o relógio correndo. No resultado, compare os acertos por disciplina e escolha o que retomar na próxima sessão.</p>
+     <button class="next-step" type="button" data-forward>Analise o resultado por disciplina <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="gallery" data-in>
+     <div class="slides" aria-live="polite">
+       <figure >
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Veja o simulado em andamento">
+         <span class="computer"><img loading="lazy" src="img/prova-d.webp" width="1440" height="900" alt="Veja o simulado em andamento"></span>
+         <span class="phone"><img loading="lazy" src="img/prova-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Veja o simulado em andamento</figcaption>
+       </figure>
+       <figure hidden>
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Analise o resultado por disciplina">
+         <span class="computer"><img loading="lazy" src="img/resultado-d.webp" width="1440" height="900" alt="Analise o resultado por disciplina"></span>
+         <span class="phone"><img loading="lazy" src="img/resultado-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Analise o resultado por disciplina</figcaption>
+       </figure></div>
+     <div class="arrows"><button aria-label="Imagem anterior de Simulados Infinitos" data-back>←</button>
+     <span>1 / 2</span><button aria-label="Próxima imagem de Simulados Infinitos" data-forward>→</button></div>
+    </div>
+   </div>
+ </section>
+ <section class="rec white" id="recurso-7">
+   <div class="wrap row">
+    <div class="copy"><span class="tag">Recurso 07 / 07</span>
+     <h3>Comunidade</h3><p><b>Leve uma dúvida concreta ao encontro.</b> Compartilhe dificuldades com outros alunos e leve ao especialista as questões em que você travou. Use os encontros ao vivo para ajustar sua rotina.</p>
+     <button class="next-step" type="button" data-forward>Consulte a agenda de encontros <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="gallery" data-in>
+     <div class="slides" aria-live="polite">
+       <figure >
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Localize a Comunidade na plataforma">
+         <span class="computer full"><img loading="lazy" src="img/c-comunidade-d.webp" width="1440" height="900" alt="Localize a Comunidade na plataforma"></span>
+         <span class="phone"><img loading="lazy" src="img/c-comunidade-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Localize a Comunidade na plataforma</figcaption>
+       </figure>
+       <figure hidden>
+        <button type="button" class="tela" data-zoom aria-label="Ampliar. Consulte a agenda de encontros">
+         <span class="computer"><img loading="lazy" src="img/encontros-d.webp" width="1440" height="900" alt="Consulte a agenda de encontros"></span>
+         <span class="phone"><img loading="lazy" src="img/encontros-m.webp" width="560" height="1165" alt=""></span>
+         <span class="zoom" aria-hidden="true">+</span>
+        </button><figcaption>Consulte a agenda de encontros</figcaption>
+       </figure></div>
+     <div class="arrows"><button aria-label="Imagem anterior de Comunidade" data-back>←</button>
+     <span>1 / 2</span><button aria-label="Próxima imagem de Comunidade" data-forward>→</button></div>
+    </div>
+   </div>
+ </section>
+<section class="band white"><div class="wrap"><span class="tag">Organização dos estudos</span>
+<h2>O que muda com a mentoria?</h2><table class="comparar">
       <thead><tr><th scope="col">Por conta própria</th><th scope="col">Com o Dossiê Perícia</th></tr></thead>
       <tbody>
         <tr><td>Reunir provas e contar quantas vezes cada tema apareceu.</td><td>Consultar o Mapa das Questões e escolher o tema.</td></tr>
@@ -371,24 +501,16 @@ footer a{text-underline-offset:4px}
         <tr><td>Refazer a planilha quando um imprevisto muda a semana.</td><td>Ajustar o Cronograma Inteligente e retomar as tarefas.</td></tr>
         <tr><td>Decidir sozinho o que mudar depois de um simulado.</td><td>Levar o resultado ao encontro com o especialista.</td></tr>
       </tbody>
-    </table>
-  </div>
-</section>
-<section class="wrap mentor">
-  <img class="retrato" src="./foto-perfil-pericia.jpg" width="1080" height="1080" loading="lazy" alt="">
-  <div>
-    <span class="key">Seu mentor</span>
-    <h2>Prof. Manoel Machado</h2>
-    <p>Ex-perito criminal e criador do Dissecando Questões.</p>
-    <p class="ponto">“Gastei 1,5 ano da minha vida para aprender como fazer isso e mais 1 ano para ser aprovado em 5 concursos de áreas diferentes.”</p>
-  </div>
-</section>
-<section class="bloco" id="planos">
-  <div class="wrap">
-    <span class="key">Investimento · Mentoria Dossiê Perícia</span>
-    <h2>Escolha a duração do seu plano</h2>
-    <p>Considere a previsão do edital do seu estado. Os dois planos incluem os sete recursos, o acompanhamento e a atualização gratuita de pós-edital.</p>
-    <div class="planos">
+    </table><a href="#planos" class="primary">Comparar os planos <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
+<section class="band mentor"><div class="wrap row">
+<figure data-in><img loading="lazy" src="img/manoel-pericia.webp" alt="Manoel Machado na época em que era perito criminal"><figcaption>Manoel Machado, quando atuava como perito criminal.</figcaption></figure>
+<div><span class="tag">Seu professor</span><h2>Prof. Manoel Machado</h2><p>Fui perito criminal e sei quanto tempo se perde tentando decidir o que estudar. Na mentoria, você pode levar suas dúvidas aos encontros ao vivo e ajustar a preparação com base nos seus resultados.</p>
+<div class="stats"><span><b>+6.000</b>alunos na carreira do professor</span><span><b>+500</b>aprovados pelo Dissecando Questões</span></div>
+</div></div></section>
+<section class="band" id="planos"><div class="wrap"><span class="tag">Mentoria Dossiê Perícia</span>
+<h2>Escolha o tempo de acesso</h2>
+<p>Os dois planos incluem os sete recursos, o acompanhamento e a atualização gratuita após a publicação do edital.</p>
+<div class="planos">
       <article class="paper">
         <span class="key">Mentoria Dossiê Perícia</span>
         <h3>1 ano de acesso</h3>
@@ -403,15 +525,11 @@ footer a{text-underline-offset:4px}
       </article>
     </div>
     <!-- NÃO REMOVER (contrato) data-dq-checkout. Sem checkout no CRM, atende o consultor. -->
-    <a data-dq-checkout data-consultoria="pericia" href="https://www.dissecandoquestoes.com/#contato" class="cta">Quero a Mentoria Dossiê Perícia</a>
-    <p class="garantia">Garantia incondicional de 7 dias.</p>
-  </div>
-</section>
-<section class="claro">
-  <div class="wrap duvidas">
-    <span class="key">Perguntas frequentes</span>
-    <h2>Antes de decidir</h2>
-    <details><summary>Minha graduação permite concorrer?</summary><p>Depende do cargo e do estado. Confira os requisitos no edital do concurso. Se ele ainda não saiu, consulte a edição anterior como referência e confirme as exigências quando o novo edital for publicado.</p></details>
+    <a data-dq-checkout data-consultoria="pericia" href="https://www.dissecandoquestoes.com/#contato" class="primary">Quero a Mentoria Dossiê Perícia</a>
+
+<p class="garantia">Garantia incondicional de 7 dias.</p>
+</div></section>
+<section class="white band" id="faq"><div class="wrap"><span class="tag">Perguntas frequentes</span><h2>Antes de decidir</h2><details><summary>Minha graduação permite concorrer?</summary><p>Depende do cargo e do estado. Confira os requisitos no edital do concurso. Se ele ainda não saiu, consulte a edição anterior como referência e confirme as exigências quando o novo edital for publicado.</p></details>
     <details><summary>Quais cargos a mentoria cobre?</summary><p>Perito Criminal, Papiloscopista, Médico-legista e Odontolegista. O Dossiê atende candidatos à Perícia em todo o país.</p></details>
     <details><summary>Posso começar sem ter escolhido o estado?</summary><p>Sim. Compare as disciplinas em comum nos últimos editais dos estados que você considera. Comece pela base do cargo e ajuste os tópicos específicos ao definir seu alvo.</p></details>
     <details><summary>Vale a pena começar antes do edital?</summary><p>Sim. Você pode antecipar as matérias recorrentes. Quando o edital sair, a atualização de pós-edital está incluída sem custo adicional.</p></details>
@@ -421,47 +539,68 @@ footer a{text-underline-offset:4px}
     <details><summary>Como funciona o acompanhamento?</summary><p>Você participa da Comunidade e dos encontros ao vivo com o especialista. Os relatórios do cronograma ajudam a identificar onde o plano precisa mudar.</p></details>
     <details><summary>O que muda entre os dois planos?</summary><p>O tempo de acesso. Os sete recursos são os mesmos. Escolha um ou dois anos conforme a previsão do seu concurso.</p></details>
     <details><summary>A mentoria garante aprovação?</summary><p>Não. O Dossiê oferece o material, as questões, o planejamento e o acompanhamento. A aprovação depende do seu desempenho e das regras do concurso.</p></details>
-    <details><summary>E se a mentoria não for para mim?</summary><p>Você tem 7 dias de garantia incondicional para solicitar a devolução do valor pago.</p></details>
-
-  </div>
-</section>
-<section class="bloco">
-  <div class="wrap dupla">
-    <h2>O que você vai estudar na próxima hora livre?</h2>
-    <div>
-      <p>Escolha seu plano e comece pelos temas que a banca mais cobra para o seu cargo.</p>
-      <a class="cta" href="#planos">Ver os planos do Dossiê Perícia</a>
-    </div>
-  </div>
-</section>
-</main>
-<footer class="wrap">
+    <details><summary>E se a mentoria não for para mim?</summary><p>Você tem 7 dias de garantia incondicional para solicitar a devolução do valor pago.</p></details></div></section>
+<section class="band dark close cover"><div class="wrap"><h2>Qual vai ser a sua primeira tarefa?</h2><p>Comece pelos assuntos que mais aparecem nas provas do seu cargo.</p>
+<a class="primary" href="#planos">Escolher meu plano <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
+</main><footer class="wrap">
   <span>@pericia.dissecadordequestoes</span>
   <a href="/politica-de-privacidade/">Política de privacidade</a>
   <a href="/termos-de-uso/">Termos de uso</a>
 </footer>
+<dialog id="ampliar" aria-labelledby="tela-ampliada"><div class="bar"><b id="tela-ampliada"></b><div class="switcher"><button data-mode="computer">Computador</button><button data-mode="phone">Celular</button></div><button type="button" class="close-modal" aria-label="Fechar imagem">×</button></div><div class="zoom-body" tabindex="0"></div></dialog>
+
 <script>
-  const botoes = document.querySelectorAll('[data-tela]');
-  botoes.forEach(botao => botao.addEventListener('click', () => {
-    botoes.forEach(item => {
-      const ativo = item === botao;
-      item.setAttribute('aria-pressed', String(ativo));
-      document.getElementById(item.dataset.tela).hidden = !ativo;
-    });
-    if (window.matchMedia('(max-width:759px)').matches) {
-      document.querySelector('.escolha').scrollIntoView({block:'start'});
-    }
-  }));
-  const barra = document.querySelector('.fixa');
-  const abertura = document.querySelector('.abertura');
-  const planos = document.getElementById('planos');
-  function atualizarBarra() {
-    const rect = planos.getBoundingClientRect();
-    barra.hidden = abertura.getBoundingClientRect().bottom > 0 || (rect.top < innerHeight && rect.bottom > 0);
-  }
-  window.addEventListener('scroll', atualizarBarra, {passive:true});
-  window.addEventListener('resize', atualizarBarra);
-  atualizarBarra();
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const reveal=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('seen');reveal.unobserve(target)}}),{threshold:.08});
+document.querySelectorAll('[data-in]').forEach(el=>reveal.observe(el));
+}
+const popup=document.querySelector('#ampliar');
+const frame=popup.querySelector('.zoom-body');
+let current;
+function enlarge(mode){
+ const content=current.querySelector('.'+mode).cloneNode(true);
+ const img=content.querySelector('img');
+ img.loading='eager';
+ img.alt=current.querySelector('figcaption').textContent;
+ popup.querySelector('b').textContent=img.alt;
+ frame.replaceChildren(content);
+ frame.scrollTo(0,0);
+ popup.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+}
+popup.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>enlarge(b.dataset.mode));
+popup.querySelector('.close-modal').onclick=()=>popup.close();
+popup.addEventListener('click',event=>{if(event.target===popup)popup.close()});
+popup.onclose=()=>frame.replaceChildren();
+document.querySelectorAll('.rec').forEach((rec,index)=>{
+ const pages=Array.from(rec.querySelectorAll('figure'));
+ const hint=rec.querySelector('.next-step');
+ let n=0;
+ function step(direction,move){
+   pages[n].hidden=true;
+   n=(n+direction+pages.length)%pages.length;
+   pages[n].hidden=false;
+   pages[n].classList.toggle('swap',move);
+   rec.querySelector('.arrows span').textContent=(n+1)+' / '+pages.length;
+   hint.firstChild.textContent=(index===4?(n?'Voltar à pergunta':'Virar o cartão'):pages[(n+1)%pages.length].querySelector('figcaption').textContent)+' ';
+ }
+ rec.querySelectorAll('[data-forward],[data-back]').forEach(b=>b.onclick=e=>step(b.hasAttribute('data-forward')?1:-1,e.detail>0));
+ rec.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
+   current=pages[n];
+   enlarge(innerWidth<680?'phone':'computer');
+   popup.showModal();
+ });
+ let start,swipe=false;
+ const slides=rec.querySelector('.slides');
+ slides.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;swipe=false},{passive:true});
+ slides.addEventListener('touchend',e=>{
+   if(!start)return;
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6){swipe=true;step(dx<0?1:-1,true);setTimeout(()=>{swipe=false},350)}
+   start=null;
+ },{passive:true});
+ slides.addEventListener('click',e=>{if(swipe)e.stopPropagation()},true);
+});
+
 </script>
 <!-- NÃO REMOVER (contrato): checkout-links.js — resolve o href de compra pela
      config do CRM (data-secao/data-slug) e anexa os UTMs do visitante.
