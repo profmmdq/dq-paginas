@@ -64,7 +64,7 @@
         { id: "resultado", t: "area", p: "Ao final da mentoria, o que você quer conseguir fazer que hoje não consegue?", dica: "Ex.: usar bem o pouco tempo que tenho, revisar sem me perder, chegar a 85% de acertos na minha banca." },
         { id: "tentou", t: "area", p: "O que você já tentou e não funcionou?", opc: "opcional" },
         { id: "compromisso", t: "escala", p: "De 0 a 10, qual é o seu compromisso com essa aprovação nos próximos 12 meses?", pontas: ["Estou só sondando", "É a minha prioridade"] },
-        { id: "investimento", t: "radio", antes: ANCORA, p: "O Conselho · Mentoria Individual dura 12 meses. Se você tiver o perfil, como prefere investir?", ops: ["R$ 2.997 à vista", "12x de R$ 299,70 no cartão", "Quero entender melhor antes de decidir", "Agora não é o momento para investir"] },
+        { id: "investimento", t: "radio", antes: ANCORA, p: "A Mentoria Individual O Conselho dura 12 meses. Se você tiver o perfil, como prefere investir?", ops: ["R$ 2.997 à vista", "12x de R$ 299,70 no cartão", "Quero entender melhor antes de decidir", "Agora não é o momento para investir"] },
         { id: "origem", t: "radio", col2: 1, p: "Como você chegou até aqui?", ops: ["Anúncio", "Instagram", "YouTube", "WhatsApp", "Indicação", "Já sou ou fui aluno do Dissecando Questões"] }
       ] }
   ];
