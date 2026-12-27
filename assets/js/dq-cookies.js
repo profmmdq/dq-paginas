@@ -297,10 +297,11 @@
     return !!m && !NAO_SAO_CADASTRO[m[1]];
   }
 
-  function gravarLeadDaResposta(resposta) {
+  function gravarLeadDaResposta(resposta, pesquisa) {
     try {
       if (!resposta || !resposta.ok || typeof resposta.clone !== "function") return;
       resposta.clone().json().then(function (dados) {
+        if (pesquisa && (!dados || dados.success !== true || typeof dados.pesquisa_id !== "string" || !dados.pesquisa_id.trim())) return;
         if (dados && typeof dados.lead_id === "string" && ID_DE_LEAD.test(dados.lead_id)) gravarLead(dados.lead_id);
       }, function () { /* resposta sem JSON: nada a gravar */ });
     } catch (e) { /* a página segue normalmente */ }
@@ -310,14 +311,15 @@
     if (!window.fetch || window.fetch.dqSessao) return;
     var original = window.fetch;
     var comSessao = function (recurso, opcoes) {
-      var cadastro = false;
+      var cadastro = false, pesquisa = false;
       try {
         var url = typeof recurso === "string" ? recurso : (recurso && recurso.url) || "";
         cadastro = ehCadastro(url, opcoes);
         var sessao = cadastro ? sessaoUtm() : null;
-        if (sessao) {
+        if (sessao || (cadastro && /\/api-formulario(?:\?|$)/.test(url))) {
           var corpo = JSON.parse(opcoes.body);
-          if (corpo && typeof corpo === "object" && !Array.isArray(corpo) && !corpo.utm_session_id) {
+          pesquisa = !!corpo && corpo.tipo === "pesquisa" && /\/api-formulario(?:\?|$)/.test(url);
+          if (sessao && corpo && typeof corpo === "object" && !Array.isArray(corpo) && !corpo.utm_session_id) {
             corpo.utm_session_id = sessao;
             var novas = {};
             for (var k in opcoes) novas[k] = opcoes[k];
@@ -328,7 +330,7 @@
       } catch (e) { /* o cadastro segue como foi montado */ }
       var resposta = original.call(this, recurso, opcoes);
       if (cadastro && resposta && typeof resposta.then === "function") {
-        resposta.then(gravarLeadDaResposta, function () { /* falha de rede é tratada pela página */ });
+        resposta.then(function (r) { gravarLeadDaResposta(r, pesquisa); }, function () { /* falha de rede é tratada pela página */ });
       }
       return resposta;
     };
