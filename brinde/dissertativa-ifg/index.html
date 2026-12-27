@@ -104,10 +104,10 @@
   var API='https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-liberar-acesso';
   var ROTULO='Quero testar';
   var nome=document.getElementById('nome'),email=document.getElementById('email'),tel=document.getElementById('telefone'),btn=document.getElementById('submitBtn'),keyerr=document.getElementById('keyerr'),form=document.getElementById('leadForm');
-  function maskPhone(v){var d=v.replace(/\D/g,'').slice(0,11);if(d.length<=2)return d.length?'('+d:'';if(d.length<=7)return '('+d.slice(0,2)+') '+d.slice(2);return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);}
+  function maskPhone(v){var d=v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');if(d.length<=2)return d.length?'('+d:'';if(d.length<=7)return '('+d.slice(0,2)+') '+d.slice(2);return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);}
   tel.addEventListener('input',function(){this.value=maskPhone(this.value);validate();});
   function telDigits(){return tel.value.replace(/\D/g,'');}
-  function isValid(){return nome.value.trim().length>1 && /\S+@\S+\.\S+/.test(email.value) && telDigits().length>=10;}
+  function isValid(){return nome.value.trim().length>1 && /\S+@\S+\.\S+/.test(email.value) && telDigits().length>=10 && telDigits().length<=11;}
   function validate(){btn.disabled=!isValid();}
   function erro(msg){keyerr.textContent=msg;keyerr.style.display='block';}
   [nome,email].forEach(function(el){el.addEventListener('input',function(){keyerr.style.display='none';validate();});});

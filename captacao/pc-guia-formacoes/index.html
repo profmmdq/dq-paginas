@@ -137,7 +137,7 @@ function submitGate(){
   var nome=(document.getElementById('gnome').value||'').trim();
   var email=(document.getElementById('gemail').value||'').trim();
   var tel=digits(document.getElementById('gtel').value);
-  if(nome.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||tel.length<10){document.getElementById('gerr').style.display='block';return;}
+  if(nome.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||tel.length<10||tel.length>11){document.getElementById('gerr').style.display='block';return;}
   try{localStorage.setItem('dqpc_lead',JSON.stringify({nome:nome,email:email,telefone:tel}))}catch(e){}
   try{
     var body=JSON.stringify({data:new Date().toISOString(),nome:nome,email:email,telefone:tel,origem:ORIGEM,code:"ISCA|"+ORIGEM});
@@ -170,7 +170,7 @@ DATA.forEach(function(d,i){
   pick.appendChild(b);
 });
 document.getElementById('gmodal').addEventListener('click',function(ev){if(ev.target===this)closeGate();});
-(function(){var t=document.getElementById('gtel');t.addEventListener('input',function(){var d=digits(t.value).slice(0,11),o=d;if(d.length>2)o='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)o='('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);t.value=o;});})();
+(function(){var t=document.getElementById('gtel');t.addEventListener('input',function(){var d=digits(t.value).replace(/^55(?=\d{10,11}$)/,''),o=d;if(d.length>2)o='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)o='('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);t.value=o;});})();
 </script>
 </body>
 </html>

@@ -269,7 +269,7 @@ function start(){ idx=0; show('quiz'); render(); }
 
 /* máscara do telefone */
 (function(){ var t=document.getElementById('tel'); if(!t)return;
-  t.addEventListener('input',function(){var d=digits(t.value).slice(0,11),o=d;if(d.length>2)o='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)o='('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);t.value=o;});
+  t.addEventListener('input',function(){var d=digits(t.value).replace(/^55(?=\d{10,11}$)/,''),o=d;if(d.length>2)o='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)o='('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);t.value=o;});
 })();
 
 /* valida a captura (depois das perguntas) e mostra o diagnóstico */
@@ -278,7 +278,7 @@ function submitLead(){
   var email=(document.getElementById('email').value||'').trim();
   var tel=digits(document.getElementById('tel').value);
   var err=document.getElementById('cerr');
-  if(nome.length<2||!reEmail.test(email)||tel.length<10){ err.style.display='block'; return; }
+  if(nome.length<2||!reEmail.test(email)||tel.length<10||tel.length>11){ err.style.display='block'; return; }
   err.style.display='none';
   LEAD={nome:nome,email:email,telefone:tel};
   ans.nome=nome;

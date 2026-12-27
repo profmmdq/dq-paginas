@@ -24,11 +24,11 @@
 
   // formatWhatsAppInput (formUtils.ts) — máscara (99) 9 9999-9999
   function formatWhatsAppInput(value) {
-    var d = (value || "").replace(/\D/g, "").slice(0, 11);
+    var d = (value || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
     if (d.length <= 2) return "(" + d;
     if (d.length <= 3) return "(" + d.slice(0, 2) + ") " + d.slice(2);
     if (d.length <= 7) return "(" + d.slice(0, 2) + ") " + d[2] + " " + d.slice(3);
-    return "(" + d.slice(0, 2) + ") " + d[2] + " " + d.slice(3, 7) + "-" + d.slice(7, 11);
+    return "(" + d.slice(0, 2) + ") " + d[2] + " " + d.slice(3, 7) + "-" + d.slice(7);
   }
 
   // validateWhatsApp (formUtils.ts) — 11 dígitos, 3º dígito = 9
@@ -134,7 +134,7 @@
   // pré-preenche whatsapp de ?whatsapp=
   (function () {
     var wp = getParam("whatsapp") || "";
-    if (wp) state.whatsapp = formatWhatsAppInput(wp.replace(/\D/g, "").replace(/^55(?=\d{11}$)/, ""));
+    if (wp) state.whatsapp = formatWhatsAppInput(wp);
   })();
 
   /* ---------- utilitários DOM ---------- */
@@ -206,7 +206,7 @@
       holder.innerHTML =
         '<div class="phone-wrap">' +
         '<div class="phone-ddd" id="dddBox">+55</div>' +
-        '<input type="text" inputmode="numeric" aria-labelledby="dataLabel" id="fieldInput" class="phone-inp" placeholder="' + ds.placeholder + '" maxlength="17" autocomplete="tel">' +
+        '<input type="text" inputmode="numeric" aria-labelledby="dataLabel" id="fieldInput" class="phone-inp" placeholder="' + ds.placeholder + '" autocomplete="tel">' +
         "</div>";
       var pin = $("fieldInput");
       pin.value = state.whatsapp;
@@ -557,7 +557,12 @@
       method: "POST", headers: {"Content-Type":"application/json"},
       body: JSON.stringify(dados), signal: AbortSignal.timeout(20000)
     });
-    if (!res.ok || !(await res.json()).success) throw new Error("Envio não confirmado");
+    if (!res.ok) throw new Error("Envio não confirmado");
+    const recibo = await res.json();
+    if (recibo?.success !== true) throw new Error("Envio não confirmado");
+    if (dados.tipo === "pesquisa" &&
+        (typeof recibo.pesquisa_id !== "string" || !recibo.pesquisa_id.trim() ||
+         typeof recibo.lead_id !== "string" || !recibo.lead_id.trim())) throw new Error("Pesquisa não confirmada");
   }
   $("retry").onclick = completeAndSubmit;
   $("imprimir").onclick = () => window.print();

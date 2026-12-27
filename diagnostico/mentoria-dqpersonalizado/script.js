@@ -89,12 +89,12 @@
 
   /* ─── WhatsApp (mesmas regras do diagnóstico do IF) ─── */
   function formatWhats(v) {
-    var d = (v || "").replace(/\D/g, "").slice(0, 11);
+    var d = (v || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
     if (!d) return "";
     if (d.length <= 2) return "(" + d;
     if (d.length <= 3) return "(" + d.slice(0, 2) + ") " + d.slice(2);
     if (d.length <= 7) return "(" + d.slice(0, 2) + ") " + d[2] + " " + d.slice(3);
-    return "(" + d.slice(0, 2) + ") " + d[2] + " " + d.slice(3, 7) + "-" + d.slice(7, 11);
+    return "(" + d.slice(0, 2) + ") " + d[2] + " " + d.slice(3, 7) + "-" + d.slice(7);
   }
   function validWhats(d) { return d.length === 11 && d[2] === "9"; }
   function normalizeWhats(raw) {
