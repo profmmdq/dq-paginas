@@ -135,14 +135,28 @@
   }
 
   /* ─── Rascunho no navegador da pessoa ─── */
+  var UUID_ENVIO = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  function novaTentativa() {
+    if (window.crypto.randomUUID) return window.crypto.randomUUID();
+    var bytes = window.crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    return Array.from(bytes, function (b, i) {
+      return ([4, 6, 8, 10].indexOf(i) >= 0 ? "-" : "") + ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
   function lerRascunho() {
     try {
       var d = JSON.parse(localStorage.getItem(RASCUNHO) || "null");
       if (d && typeof d === "object" && d.a && typeof d.a === "object") {
         // Não enviar uma condição antiga que já não aparece entre as opções.
-        if (qPor("investimento").ops.indexOf(d.a.investimento) === -1) delete d.a.investimento;
+        if (qPor("investimento").ops.indexOf(d.a.investimento) === -1) {
+          delete d.a.investimento;
+          delete d.tentativa;
+        }
         var n = SECOES.length;
         S = { step: Math.min(Math.max(d.step | 0, 0), n), max: Math.min(Math.max(d.max | 0, 0), n), a: d.a };
+        if (UUID_ENVIO.test(d.tentativa)) S.tentativa = d.tentativa;
       }
     } catch (x) { /* sem armazenamento: o formulário funciona, só não guarda o rascunho */ }
   }
@@ -259,6 +273,18 @@
     if (q.t === "tel" && !validWhats(v.replace(/\D/g, ""))) return "Informe um WhatsApp válido com DDD + 9 + número (11 dígitos).";
     return "";
   }
+  // O navegador permite voltar a uma etapa já visitada e saltar para a última.
+  function validarTudo() {
+    for (var i = 0; i < SECOES.length; i++) {
+      if (SECOES[i].qs.some(erroDa)) {
+        if (S.step !== i + 1) ir(i + 1);
+        validar();
+        return false;
+      }
+    }
+    return true;
+  }
+
   function validar() {
     var qs = SECOES[S.step - 1].qs, primeiro = null;
     qs.forEach(function (q) {
@@ -286,7 +312,10 @@
     e.textContent = msg; e.hidden = false;
   }
   function enviar() {
-    if (enviando) return;
+    if (enviando || enviado) return;
+    // Uma repetição após timeout, inclusive depois de recarregar, usa a mesma tentativa.
+    if (!S.tentativa) S.tentativa = novaTentativa();
+    guardarRascunho();
     enviando = true;
     var bt = $("#btEnviar"); if (bt) { bt.disabled = true; bt.textContent = "Enviando..."; }
     var e = $("#erroEnvio"); if (e) e.hidden = true;
@@ -301,6 +330,7 @@
 
     var body = {
       tipo: "diagnostico",
+      diagnostico_id: S.tentativa,
       slug: "personalizado",
       nome: texto(S.a.nome).trim(),
       email: texto(S.a.email).trim(),
@@ -330,7 +360,11 @@
       }
       return resp.json();
     }).then(function (res) {
-      try { if (window.dqCookies && res && res.lead_id) window.dqCookies.gravarLead(res.lead_id); } catch (x) {}
+      if (!res || res.success !== true || typeof res.lead_id !== "string" || !res.lead_id.trim() ||
+          res.diagnostico_id !== body.diagnostico_id || S.tentativa !== body.diagnostico_id) {
+        throw new Error("Não foi possível confirmar suas respostas. Tente novamente.");
+      }
+      try { if (window.dqCookies) window.dqCookies.gravarLead(res.lead_id); } catch (x) {}
       try {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: "DiagnosticCompleted", content_name: PAGINA, form_slug: "personalizado" });
@@ -352,6 +386,7 @@
     var id = e.target && e.target.getAttribute && e.target.getAttribute("data-id");
     if (!id) return;
     var q = qPor(id);
+    var anterior = S.a[id];
     if (q.t === "multi") {
       var marc = document.querySelectorAll('input[name="' + id + '"]:checked'), arr = [];
       for (var i = 0; i < marc.length; i++) arr.push(marc[i].value);
@@ -362,6 +397,7 @@
     } else {
       S.a[id] = e.target.value;
     }
+    if (JSON.stringify(anterior) !== JSON.stringify(S.a[id])) delete S.tentativa;
     var el = e.target.closest(".q");
     if (el) { el.classList.remove("falta"); var er = el.querySelector(".erro"); if (er) er.remove(); }
     condicoes();
@@ -375,8 +411,12 @@
   });
   document.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (enviando || !validar()) return;
-    if (S.step < SECOES.length) ir(S.step + 1); else enviar();
+    if (enviando || enviado) return;
+    if (S.step < SECOES.length) {
+      if (validar()) ir(S.step + 1);
+    } else if (validarTudo()) {
+      enviar();
+    }
   });
 
   /* ─── Início ─── */
