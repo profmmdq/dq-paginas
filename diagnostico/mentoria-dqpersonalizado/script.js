@@ -273,6 +273,18 @@
     if (q.t === "tel" && !validWhats(v.replace(/\D/g, ""))) return "Informe um WhatsApp válido com DDD + 9 + número (11 dígitos).";
     return "";
   }
+  // O navegador permite voltar a uma etapa já visitada e saltar para a última.
+  function validarTudo() {
+    for (var i = 0; i < SECOES.length; i++) {
+      if (SECOES[i].qs.some(erroDa)) {
+        if (S.step !== i + 1) ir(i + 1);
+        validar();
+        return false;
+      }
+    }
+    return true;
+  }
+
   function validar() {
     var qs = SECOES[S.step - 1].qs, primeiro = null;
     qs.forEach(function (q) {
@@ -399,8 +411,12 @@
   });
   document.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (enviando || !validar()) return;
-    if (S.step < SECOES.length) ir(S.step + 1); else enviar();
+    if (enviando || enviado) return;
+    if (S.step < SECOES.length) {
+      if (validar()) ir(S.step + 1);
+    } else if (validarTudo()) {
+      enviar();
+    }
   });
 
   /* ─── Início ─── */
