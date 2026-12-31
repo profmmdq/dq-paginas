@@ -33,8 +33,11 @@ Superior e Perícia Criminal.
     personaliza) + Figtree no texto e nas etiquetas (600, caixa alta espaçada).
   - Página nova nasce dos moldes `_TEMPLATE-*` e usa a família da vertical. Documento (e-book,
     PDF) usa Playfair Display e e-mail usa Georgia e Arial: não valem para página.
-- Tom de voz: direto, técnico, motivador — "Dissecador" e "RAQUeR"
-  fazem parte do vocabulário
+- Tom de voz: direto, técnico, motivador. A empresa, a marca e o método se chamam
+  Dissecando Questões. "Dissecador de Questões" (e "Dissecadores de Questões") é a persona do
+  Prof. Manoel e o nome do aluno e do seguidor, só em contexto de comunidade e de alunos; a
+  empresa nunca é chamada assim. "RAQUeR" não se usa (`dq-sistema`, `nucleo/marca.md`, Nomes
+  da marca).
 - Nunca tom genérico de infoproduto — professor falando com professor
 
 ## Estrutura (v2 — seções)
