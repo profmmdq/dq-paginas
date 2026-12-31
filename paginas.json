@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-31T15:47:05.450Z",
- "commit": "30505d6",
+ "gerado_em": "2026-12-31T16:48:28.703Z",
+ "commit": "19b1d43",
  "paginas": [
   {
    "endereco": "aula",
@@ -194,6 +194,13 @@
    "tipo": "ativa",
    "titulo": "O plano de aula que tirou nota 100, explicado campo a campo · Dissecando Questões",
    "formulario": true,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/radar",
+   "tipo": "ativa",
+   "titulo": "Libere seu Radar de Editais — Dissecando Questões",
+   "formulario": false,
    "checkout": []
   },
   {
@@ -574,6 +581,13 @@
    "endereco": "obrigado/padrao-dqpericia",
    "tipo": "ativa",
    "titulo": "Cadastro confirmado · DQ Perícia",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "obrigado/radar",
+   "tipo": "ativa",
+   "titulo": "Radar liberado — Dissecando Questões",
    "formulario": false,
    "checkout": []
   },
