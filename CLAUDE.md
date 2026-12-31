@@ -111,7 +111,7 @@ CONTEÚDO da página são apresentação: a designer cola o link traqueado
 pronto (ex: app.wa.link, sndflw.com) direto no HTML. O final pós-cadastro
 "Link externo" também recebe um link PRONTO, colado na tela do CRM.
 Link de conversa no WhatsApp é sempre wa.link (decisão do Manoel em 31/12/2026);
-o do consultor de IF é https://wa.link/dq-consultor. Nunca wa.me nem número direto.
+o da consultora de IF é https://wa.link/dq-consultor. Nunca wa.me nem número direto.
 
 ## Regras técnicas
 - HTML/CSS puro, mobile-first, sem frameworks pesados

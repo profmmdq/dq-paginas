@@ -32,6 +32,10 @@
   placeholders `{{...}}` são livres.
 - Nunca colocar tag do UnniChat, link de acionamento ou segredo no repositório. Links de
   WhatsApp são colados prontos no HTML; o sistema nunca monta link de WhatsApp.
+- Página que sai do ar vira redirecionamento que mantém os parâmetros e acrescenta
+  `redir_de=<endereço antigo>`. Quem chega assim sem origem própria conta como
+  `utm_source=redirecionamento`, `utm_medium=endereco-antigo`, `utm_content=<endereço antigo>`; a
+  regra vive só em `assets/js/dq-cookies.js`. Não repetir a regra em outro arquivo.
 - CSS inline por página; `assets/css/style.css` está morto e não volta. Não remover o
   `.nojekyll`. HTML e CSS puros, mobile-first, Open Graph sempre.
 - Marca vem do design system do `dq-sistema` (`design/<vertical>/`): laranja nunca é cor de
@@ -50,6 +54,7 @@
 | página de captação ou venda | abrir o HTML no navegador; blocos `NÃO REMOVER` intactos; `data-secao`/`data-slug` conferem com o cadastro no CRM; OG tags presentes |
 | molde `_TEMPLATE-*` | as três páginas de referência (`brinde/ifs-por-disciplina`, `grupo/noticias-dqif`, `lps/mentoria-dossie-dqif`) continuam iguais |
 | página nova ou alterada | `node scripts/conferir-rastreio.mjs`: toda página ativa e todo molde carregam `assets/js/dq-cookies.js` (rastreamento comum); o GitHub Actions repete a conferência a cada PR |
+| `assets/js/dq-cookies.js` | `node --test scripts/origem-endereco-antigo.test.mjs` (chegada por endereço antigo) |
 | qualquer mudança | `git diff --check` e revisão do diff antes do push |
 
 ## Git e entrega

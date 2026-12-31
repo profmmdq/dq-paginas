@@ -85,9 +85,10 @@
       });
       const resposta = await res.json();
       if (!res.ok || !resposta.success || resposta.recibo !== id) throw Error();
+      // Link de WhatsApp é sempre wa.link (decisão do Manoel em 31/12/2026): outro destino é recusado.
       const url = new URL(resposta.redirect);
       if (url.protocol !== 'https:' || url.username || url.password || url.port ||
-          !['wa.me','wa.link','api.whatsapp.com','app.wa.link'].includes(url.hostname) || url.pathname.length < 2) throw Error();
+          url.hostname !== 'wa.link' || url.pathname.length < 2) throw Error();
       tentativa = null;
       if (rastreio && permitido() && !resposta.repetido) window.dataLayer?.push({event:'Lead', event_id:id});
       if (dialog.open && tela === abertura) { dialog.close(); location.assign(url.href); }

@@ -17,7 +17,14 @@
  * a sessão e é registrada no CRM com a página específica (caminho completo). As páginas seguintes da mesma
  * sessão, no site ou no CRM, também são registradas, mesmo sem UTM na URL; o CRM só aceita essa
  * continuidade de sessão que já tem origem registrada. Visita sem origem de campanha não é
- * registrada, e nenhuma origem é fabricada.
+ * registrada, e nenhuma origem é fabricada (a única derivada é a do endereço antigo, abaixo).
+ *
+ * Endereço antigo (`redir_de`): todo redirecionamento de página que saiu do ar, deste site ou do app do CRM,
+ * acrescenta redir_de=<endereço antigo> ao destino. Quando a visita chega assim, sem origem nenhuma (sem
+ * utm_source, fbclid ou gclid no endereço e sem sessão aberta), ela passa a valer como
+ * utm_source=redirecionamento, utm_medium=endereco-antigo e utm_content=<endereço antigo>. A regra vive só
+ * aqui (comOrigemDeEnderecoAntigo): as UTMs entram no endereço da página antes de os outros scripts lerem,
+ * e por isso chegam iguais à visita, ao cadastro e ao checkout. Teste: scripts/origem-endereco-antigo.test.mjs.
  *
  * Origem no checkout: a última UTM com que a visita chegou nesta sessão fica guardada neste navegador
  * (`dq_utm_origem`, presa à sessão de UTM e com a mesma duração). Quando a pessoa clica num link de
@@ -102,6 +109,30 @@
       return p && p !== "index.html";
     });
     return partes.length ? partes.join("/") : "/"; // a página inicial é "/"
+  }
+
+  // ---- chegada por endereço antigo ----
+  // Função pura: recebe a parte de parâmetros do endereço ("?a=1&b=2") e devolve a mesma, com a origem do
+  // endereço antigo quando há redir_de e não há origem própria. Nos outros casos devolve o texto recebido.
+  function comOrigemDeEnderecoAntigo(busca) {
+    var q = new URLSearchParams(busca || "");
+    var antigo = (q.get("redir_de") || "").trim();
+    if (!antigo || q.get("utm_source") || q.get("fbclid") || q.get("gclid")) return busca;
+    q.set("utm_source", "redirecionamento");
+    q.set("utm_medium", "endereco-antigo");
+    q.set("utm_content", antigo.slice(0, 300));
+    return "?" + q.toString();
+  }
+
+  // Sessão aberta já tem origem (anúncio, grupo, bio): passar por um endereço antigo não a substitui.
+  function aplicarOrigemDeEnderecoAntigo() {
+    try {
+      if (!permitido() || ler("dq_utm_session")) return;
+      var busca = window.location.search;
+      var nova = comOrigemDeEnderecoAntigo(busca);
+      if (nova === busca) return;
+      window.history.replaceState(window.history.state, "", window.location.pathname + nova + window.location.hash);
+    } catch (e) { /* a página segue com o endereço como chegou */ }
   }
 
   // ---- sessão de UTM ----
@@ -367,8 +398,10 @@
     pagina: pagina,
     sessaoUtm: sessaoUtm,
     origem: origem,
+    comOrigemDeEnderecoAntigo: comOrigemDeEnderecoAntigo,
   };
 
+  aplicarOrigemDeEnderecoAntigo(); // antes de qualquer leitura das UTMs do endereço
   registrarSessaoUtm();
   encaminharSessaoNosCadastros();
   // Antes do clique (toque, botão do meio, abrir em nova aba) e no próprio clique (teclado).

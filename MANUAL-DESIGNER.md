@@ -114,6 +114,17 @@ checkout abre. Se algo travar, volte, ajuste e peça pra publicar de novo.
 
 ---
 
+## Quando uma página sai do ar
+
+O endereço antigo não é apagado: ele passa a levar a pessoa para a página nova e
+avisa de onde ela veio (`redir_de`). Se a pessoa não chegou por anúncio, grupo ou
+outro link nosso, a visita, o cadastro e a compra ficam no canal próprio dos
+endereços antigos (`redirecionamento` / `endereco-antigo`). Isso é automático:
+não há nada para colar na página. Para tirar uma página do ar, peça ao seu Claude
+Code.
+
+---
+
 ## Checklist final antes de publicar
 
 ### Página de captação (gate ou redirect) — 8 itens
