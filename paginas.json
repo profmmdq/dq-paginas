@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-31T19:47:44.842Z",
- "commit": "5537777",
+ "gerado_em": "2026-12-31T20:43:18.484Z",
+ "commit": "fe4fdd2",
  "paginas": [
   {
    "endereco": "aula",
@@ -432,8 +432,8 @@
   {
    "endereco": "lps/ifg-dissertativa",
    "tipo": "redirecionamento",
-   "destino": "lps/missao-ifg",
-   "desde": null
+   "destino": "grupo/noticias-dqif",
+   "desde": "31/12/2026"
   },
   {
    "endereco": "lps/mapa",
@@ -473,40 +473,27 @@
   },
   {
    "endereco": "lps/missao-if",
-   "tipo": "ativa",
-   "titulo": "Escolha a sua Missão IF · IFG, IFMG e IFF · Dissecando Questões",
-   "formulario": false,
-   "checkout": []
+   "tipo": "redirecionamento",
+   "destino": "grupo/noticias-dqif",
+   "desde": "31/12/2026"
   },
   {
    "endereco": "lps/missao-iff",
-   "tipo": "ativa",
-   "titulo": "Missão IFF · Professor EBTT e TAE · Dissecando Questões",
-   "formulario": false,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
-    "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-iff-1-ano"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "grupo/noticias-dqif",
+   "desde": "31/12/2026"
   },
   {
    "endereco": "lps/missao-ifg",
-   "tipo": "ativa",
-   "titulo": "Missão IFG · Professor EBTT e TAE · Dissecando Questões",
-   "formulario": false,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
-    "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifg-1-ano"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "grupo/noticias-dqif",
+   "desde": "31/12/2026"
   },
   {
    "endereco": "lps/missao-ifmg",
-   "tipo": "ativa",
-   "titulo": "Missão IFMG · Pós-edital 1077/2026 · Dissecando Questões",
-   "formulario": false,
-   "checkout": [
-    "https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if",
-    "https://checkout.dissecandoquestoes.com.br/checkout/bio-na-missao-ifmg-1-ano"
-   ]
+   "tipo": "redirecionamento",
+   "destino": "grupo/noticias-dqif",
+   "desde": "31/12/2026"
   },
   {
    "endereco": "lps/Radar-Editais",
