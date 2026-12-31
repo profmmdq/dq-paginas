@@ -834,7 +834,7 @@
             <li>Prova didática incluída</li>
             <li>Mentoria Dissecando a Didática incluída</li>
           </ul>
-          <p class="val">12x de <b>R$ 99,70</b> ou R$ 997 no pix</p>
+          <p class="val">12x de <b>R$ 75</b> ou R$ 750 no pix</p>
           <a data-dq-dossie data-posicao="oferta-dossie" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener" class="cta">Quero o Dossiê IF</a>
         </div>
       </article>
@@ -980,7 +980,7 @@
     var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
     function detalhes(el) {
       var dossie = el.hasAttribute("data-dq-dossie");
-      var d = { secao: "lps", slug: "missao-iff", produto: dossie ? "dossie_if_1_ano" : "missao_iff_pos_edital", valor: dossie ? 997 : 497, currency: "BRL", pagina_url: location.pathname };
+      var d = { secao: "lps", slug: "missao-iff", produto: dossie ? "dossie_if_1_ano" : "missao_iff_pos_edital", valor: dossie ? 750 : 497, currency: "BRL", pagina_url: location.pathname };
       try { var q = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q.get(k) || ""; }); } catch (e) {}
       return d;
     }

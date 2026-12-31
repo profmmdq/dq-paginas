@@ -986,7 +986,7 @@
           <li>Prova didática incluída</li>
           <li>Mentoria Dissecando a Didática incluída</li>
         </ul>
-        <div class="preco"><small>12x de</small><b>R$ 99,70</b><span>ou R$ 997 no pix</span></div>
+        <div class="preco"><small>12x de</small><b>R$ 75</b><span>ou R$ 750 no pix</span></div>
         <!-- Dossiê IF: link de compra próprio (o checkout-links.js aplica uma URL só aos botões data-dq-checkout,
              que aqui são os da Missão IFG). O href é o link pronto do checkout do Dossiê IF. -->
         <a data-dq-dossie data-posicao="oferta-dossie" href="https://checkout.dissecandoquestoes.com.br/checkout/bio-ig-dossie-if" target="_blank" rel="noopener" class="cta">Quero o Dossiê IF</a>
@@ -1135,7 +1135,7 @@
     var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
     function detalhes(el) {
       var dossie = el.hasAttribute("data-dq-dossie");
-      var d = { secao: "lps", slug: "missao-ifg", produto: dossie ? "dossie_if_1_ano" : "missao_ifg_pos_edital", valor: dossie ? 997 : 497, currency: "BRL", pagina_url: location.pathname };
+      var d = { secao: "lps", slug: "missao-ifg", produto: dossie ? "dossie_if_1_ano" : "missao_ifg_pos_edital", valor: dossie ? 750 : 497, currency: "BRL", pagina_url: location.pathname };
       try { var q = new URLSearchParams(location.search); KEYS.forEach(function (k) { d[k] = q.get(k) || ""; }); } catch (e) {}
       return d;
     }
