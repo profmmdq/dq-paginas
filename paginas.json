@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-31T03:00:44.485Z",
- "commit": "5699475",
+ "gerado_em": "2026-12-31T15:22:26.130Z",
+ "commit": "2fd610b",
  "paginas": [
   {
    "endereco": "aula",
@@ -187,6 +187,13 @@
    "tipo": "ativa",
    "titulo": "Seu brinde está aqui! — Dissecando Questões",
    "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/plano-de-aula",
+   "tipo": "ativa",
+   "titulo": "O plano de aula que tirou nota 100, explicado campo a campo · Dissecando Questões",
+   "formulario": true,
    "checkout": []
   },
   {
