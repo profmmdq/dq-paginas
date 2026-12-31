@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><!-- NÃO REMOVER (contrato CRM) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W5TCMGSW');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- NÃO REMOVER (contrato CRM) -->
+
+<title>O plano de aula que tirou nota 100, explicado campo a campo · Dissecando Questões</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Veja como preencher os 14 campos do plano da prova didática do IF e baixe o modelo em branco para escrever o seu.">
+<link rel="canonical" href="https://site.dissecandoquestoes.com/brinde/plano-de-aula/">
+<link rel="icon" href="img/simbolo-dq.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://site.dissecandoquestoes.com/brinde/plano-de-aula/">
+<meta property="og:title" content="O plano de aula que tirou nota 100, explicado campo a campo">
+<meta property="og:description" content="Veja como preencher os 14 campos do plano da prova didática do IF e baixe o modelo em branco para escrever o seu.">
+<meta property="og:image" content="https://site.dissecandoquestoes.com/brinde/plano-de-aula/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Fontes. Captação: Bricolage Grotesque + Hanken Grotesk (página do IF). Plano: Playfair Display + Geist Mono
+     (documento). As duas famílias não se misturam: cada uma vale só no seu bloco. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+
+<!-- CAPTAÇÃO — EDITE À VONTADE. Todo seletor começa em #captacao: nada daqui alcança o plano. -->
+<style>
+  html{scroll-behavior:auto}
+  body{margin:0;background:#131f2c}
+  #captacao{
+    --noite:#131f2c; --petroleo:#16495c; --acao:#f67828; --acao-h:#f89a5e; --cinza:#edf2f5; --texto-2:#38424f;
+    --t:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif; --c:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:var(--c);font-size:17px;line-height:1.5;color:var(--noite);background:#fff;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column
+  }
+  #captacao *{margin:0;padding:0;box-sizing:border-box}
+  #captacao img{max-width:100%;height:auto;display:block}
+  #captacao .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  #captacao h1,#captacao h2{font-family:var(--t);font-weight:700;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+  #captacao :focus-visible{outline:3px solid var(--petroleo);outline-offset:3px}
+  #captacao .hero :focus-visible{outline-color:#fff}
+
+  #captacao .hero{background:var(--noite);color:#fff;padding-bottom:36px}
+  #captacao .marca{display:flex;align-items:center;gap:10px;font:700 15px/1 var(--t);padding:14px 0 12px}
+  #captacao .marca img{width:26px;height:26px}
+  #captacao h1{font-size:clamp(28px,7.8vw,44px)}
+  #captacao h1 em{font-style:normal;color:var(--acao)}
+  #captacao .sub{color:rgba(255,255,255,.9);font-size:17px;line-height:1.45;margin:12px 0 20px;max-width:34em}
+
+  #captacao .caixa{background:#fff;color:var(--noite);border-radius:18px;padding:18px 16px 18px;scroll-margin-top:16px}
+  #captacao .aviso{display:none;font-size:15px;font-weight:600;line-height:1.4;border-radius:10px;padding:12px;margin-bottom:12px;background:#fde6da;color:#9a3a07}
+  #captacao .aviso.visivel{display:block}
+  #captacao .dq-lead-form{display:grid;gap:10px}
+  #captacao .dq-lead-form label{display:block;font-weight:600;font-size:14.5px;line-height:1.3;margin-bottom:3px}
+  #captacao .dq-lead-form input{width:100%;height:48px;border:1px solid rgba(19,31,44,.38);border-radius:10px;background:#fff;color:var(--noite);padding:0 14px;font:400 17px var(--c)}
+  #captacao .dq-lead-form input::placeholder{color:#66707c}
+  #captacao .dq-lead-form input:focus{outline:3px solid rgba(22,73,92,.28);border-color:var(--petroleo)}
+  #captacao .cta{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:4px;padding:12px 24px;border:0;border-radius:12px;background:var(--acao);color:var(--noite);font:700 18px/1.2 var(--c);cursor:pointer;transition:background .15s}
+  #captacao .cta:hover{background:var(--acao-h)}
+  #captacao .cta:disabled{opacity:.65;cursor:not-allowed}
+  #captacao [data-dq-error]{display:none;font-size:15px;font-weight:600;border-radius:10px;padding:12px;background:#fde6da;color:#9a3a07}
+  #captacao [data-dq-error].dq-visible{display:block}
+  #captacao .obs{font-size:14.5px;line-height:1.4;color:var(--texto-2);margin-top:12px}
+
+  #captacao .recebe{background:var(--cinza);padding:40px 0 48px;flex:1}
+  #captacao .recebe h2{font-size:clamp(24px,6.4vw,32px)}
+  #captacao .recebe ul{list-style:none;display:grid;gap:14px;margin-top:20px}
+  #captacao .recebe li{display:flex;gap:12px;font-size:17.5px;line-height:1.4}
+  #captacao .recebe li svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px;color:var(--petroleo);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  #captacao .folhas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+  #captacao .folhas img{width:100%;border-radius:8px;border:1px solid rgba(19,31,44,.14);box-shadow:0 6px 16px rgba(19,31,44,.12);background:#fff}
+
+  #captacao footer{background:var(--noite);color:rgba(255,255,255,.8);font-size:14.5px;padding:22px 0}
+
+  @media(min-width:900px){
+    #captacao .hero{padding-bottom:64px}
+    #captacao .marca{padding:22px 0 34px;font-size:17px}
+    #captacao .marca img{width:30px;height:30px}
+    #captacao .hero .g{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center}
+    #captacao .sub{font-size:19px;margin:18px 0 0}
+    #captacao .caixa{padding:26px}
+    #captacao .recebe{padding:72px 0 84px}
+    #captacao .recebe .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+    #captacao .folhas{margin-top:0;gap:16px}
+  }
+  @media(prefers-reduced-motion:reduce){#captacao .cta{transition:none}}
+  body.plano-aberto #captacao{display:none}
+</style>
+
+<!-- PLANO — o CSS do documento, preso ao #dataZone para não alcançar a captação. -->
+<style>
+  #dataZone{
+  --branco: #ffffff;
+  --laranja-100: #feebdf;
+  --laranja-200: #fcd6be;
+  --laranja-300: #fabc94;
+  --laranja-800: #763a13;
+  --verde-100: #dbe3e1;
+  --verde-200: #b7c7c3;
+  --autoridade-100: #dbe2e8;
+  --acao: #f67828;
+  --acao-texto: #131f2c;
+  --enfase-claro: #ca6221;
+  --marca-if: #104438;
+  --titulo: #0c3d64;
+  --apoio: #16495c;
+  --fundo: #edf2f5;
+  --superficie: #ffffff;
+  --fundo-escuro: #131f2c;
+  --texto: #131f2c;
+  --texto-2: #38424f;
+  --texto-3: #5a6572;
+  --texto-escuro: #edf2f5;
+  --linha: rgba(19,31,44,.09);
+  --linha-forte: rgba(19,31,44,.16);
+  --linha-escuro: rgba(237,242,245,.18);
+  --ok: #276b43;
+  --ok-fundo: rgba(39,107,67,.08);
+  --erro: #c0392b;
+  --erro-fundo: rgba(192,57,43,.08);
+  --aviso: #8a5a00;
+  --aviso-fundo: rgba(138,90,0,.08);
+  --fonte-documento-titulo: 'Playfair Display', Georgia, 'DejaVu Serif', serif;
+  --fonte-documento-corpo: 'Hanken Grotesk', Arial, sans-serif;
+  --fonte-documento-mono: 'Geist Mono', 'Courier New', monospace;
+  --raio-badge: 2px;
+  --raio-controle: 8px;
+  --raio-card: 12px;
+  --raio-bloco: 16px;
+  --sombra-2: 0 6px 16px rgba(19,31,44,.08);
+}
+
+
+  @page{size:A4;margin:0}
+  #dataZone,#dataZone *{box-sizing:border-box;margin:0}
+  #dataZone{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #dataZone{background:var(--fundo-escuro);font-family:var(--fonte-documento-corpo);color:var(--texto)}
+  #dataZone .pagina{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--fundo);padding:24mm 16mm 22mm;margin:0 auto 8mm;break-after:page;display:flex;flex-direction:column}
+  #dataZone .pagina.branca{background:var(--superficie)}
+  @media print{#dataZone{background:none}#dataZone .pagina{margin:0}}
+  #dataZone .cab,#dataZone .rod{position:absolute;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:center;font-family:var(--fonte-documento-mono);font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-3)}
+  #dataZone .cab{top:10mm;padding-bottom:3mm;border-bottom:1px solid var(--linha)}
+  #dataZone .rod{bottom:9mm;padding-top:3mm;border-top:1px solid var(--linha)}
+  #dataZone .cab img{width:9mm;height:9mm}
+  #dataZone .cab .marca{display:flex;align-items:center;gap:3mm}
+  #dataZone .capa{background:var(--fundo-escuro);color:var(--texto-escuro);padding:24mm 18mm}
+  #dataZone .capa .grafismo{position:absolute;right:-60mm;bottom:-40mm;width:190mm;opacity:.08}
+  #dataZone .capa .tag{font-family:var(--fonte-documento-mono);font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--acao)}
+  #dataZone .capa .simbolo{width:38mm;height:auto}
+  #dataZone .capa .miolo{margin-top:auto;position:relative;max-width:150mm}
+  #dataZone .capa h1{font-family:var(--fonte-documento-titulo);font-weight:900;font-size:40pt;line-height:1.02;letter-spacing:-.01em;margin-top:6mm}
+  #dataZone .capa h1 em{color:var(--acao);font-weight:900}
+  #dataZone .capa .sub{font-size:12pt;line-height:1.5;margin-top:6mm;color:var(--verde-100);max-width:120mm}
+  #dataZone .capa .meta{display:flex;gap:3mm;margin-top:12mm;flex-wrap:wrap}
+  #dataZone .capa .chip{font-family:var(--fonte-documento-mono);font-size:7pt;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linha-escuro);border-radius:var(--raio-badge);padding:1.5mm 3mm;color:var(--verde-200)}
+  #dataZone .secao{font-family:var(--fonte-documento-mono);font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--marca-if)}
+  #dataZone h2{font-family:var(--fonte-documento-titulo);font-weight:700;font-size:26pt;line-height:1.05;color:var(--titulo);margin-top:3mm;text-wrap:balance}
+  #dataZone h2 em{color:var(--enfase-claro);font-style:italic}
+  #dataZone h3{font-family:var(--fonte-documento-titulo);font-weight:700;font-size:13pt;line-height:1.2;color:var(--titulo)}
+  #dataZone p{font-size:10.5pt;line-height:1.6;max-width:66ch}
+  #dataZone .corpo{display:grid;gap:4mm;margin-top:8mm}
+  #dataZone .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:8mm}
+  #dataZone .card{background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio-card);padding:6mm;display:grid;gap:2mm}
+  #dataZone .pagina.branca .card{background:var(--fundo)}
+  #dataZone .card .eixo{font-family:var(--fonte-documento-mono);font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio)}
+  #dataZone .card p{font-size:9.5pt;line-height:1.55;color:var(--texto-2)}
+  #dataZone .destaque{margin-top:8mm;background:var(--marca-if);color:var(--texto-escuro);border-radius:var(--raio-bloco);padding:8mm}
+  #dataZone .destaque p{font-family:var(--fonte-documento-titulo);font-size:15pt;line-height:1.35;max-width:none}
+  #dataZone .destaque em{color:var(--acao)}
+  #dataZone .nota{margin-top:6mm;border:1px solid var(--aviso);background:var(--aviso-fundo);border-radius:var(--raio-controle);padding:4mm 5mm;font-size:9.5pt;line-height:1.5}
+  #dataZone .nota b{color:var(--aviso)}
+  #dataZone ul.dq{list-style:none;padding:0;display:grid;gap:2.5mm;margin-top:4mm}
+  #dataZone ul.dq li{font-size:10.5pt;line-height:1.55;padding-left:6mm;position:relative}
+  #dataZone ul.dq li::before{content:"";position:absolute;left:0;top:.75em;width:3.5mm;height:1.5px;background:var(--marca-if)}
+
+  #dataZone .pagina{padding:21mm 16mm 19mm}
+  #dataZone h2{font-size:24pt;margin-top:2mm}
+  #dataZone p{max-width:none;font-size:11pt;line-height:1.5}
+  #dataZone .cab img{width:7mm;height:7mm}
+  #dataZone .capa{padding:20mm 18mm 0}
+  #dataZone .capa .simbolo{width:46mm}
+  #dataZone .capa .miolo{margin:auto 0;max-width:172mm}
+  #dataZone .capa h1{font-size:44pt}
+  #dataZone .capa .sub{font-size:13pt;max-width:140mm;margin-top:7mm}
+  #dataZone .tagc{font-size:11pt;font-weight:600;color:var(--acao)}
+  #dataZone .grav{display:block;width:210mm;max-width:none;margin:0 -18mm}
+  #dataZone .lead{font-size:11.5pt;margin-top:4mm;color:var(--texto-2)}
+  #dataZone .rot{font-size:10pt;font-weight:700;color:var(--marca-if)}
+  #dataZone .sep{margin-top:6mm;margin-bottom:2mm;font-size:11.5pt}
+  #dataZone .peq{font-size:9.5pt;color:var(--texto-3);margin-top:2.5mm}
+  #dataZone .nota{margin-top:5mm;padding:3.5mm 5mm;border:0;background:var(--laranja-100);font-size:10.5pt}
+  #dataZone .nota b{color:var(--laranja-800)}
+  #dataZone ul.dq{gap:1.6mm;margin-top:1.5mm}
+  #dataZone ul.dq li{font-size:10.5pt;line-height:1.45;padding-left:5mm}
+  #dataZone ul.dq li::before{width:3mm}
+  #dataZone .campo{margin-top:6mm}
+  #dataZone .campo+.campo{padding-top:5.5mm;border-top:1px solid var(--linha-forte)}
+  #dataZone .campo header{display:flex;gap:4mm;align-items:center;margin-bottom:3mm}
+  #dataZone .num{flex:none;width:12mm;height:12mm;border-radius:var(--raio-controle);background:var(--marca-if);color:var(--branco);font-family:var(--fonte-documento-titulo);font-size:17pt;display:grid;place-items:center}
+  #dataZone .campo h3{font-size:15pt}
+  #dataZone .serve{font-size:10.5pt;color:var(--texto-2)}
+  #dataZone .duas{display:grid;grid-template-columns:1fr 1.12fr;gap:6mm;align-items:start}
+  #dataZone .folha{background:var(--superficie);border:1px solid var(--linha-forte);border-radius:var(--raio-controle);padding:4mm 5mm;box-shadow:var(--sombra-2);display:grid;gap:1.5mm}
+  #dataZone .folha p,#dataZone .folha li{font-size:10.5pt;line-height:1.45}
+  #dataZone .folha ul,#dataZone .folha ol{padding-left:5mm;display:grid;gap:1mm}
+  #dataZone .tag{justify-self:start;background:var(--acao);color:var(--acao-texto);font-weight:700;border-radius:var(--raio-badge);padding:.6mm 2.5mm}
+  #dataZone .folha .tag{font-size:9.5pt}
+  #dataZone .cen{text-align:center}
+  #dataZone .evite{margin-top:3mm;font-size:10.5pt;color:var(--texto-2)}
+  #dataZone .evite b{color:var(--erro);margin-right:1.5mm}
+  #dataZone .mapa{display:grid;grid-template-columns:78mm 1fr;gap:8mm;margin-top:7mm;flex:1}
+  #dataZone .mini{background:var(--superficie);border:1px solid var(--linha-forte);box-shadow:var(--sombra-2);border-radius:var(--raio-controle);padding:4mm;display:flex;flex-direction:column;gap:1.4mm}
+  #dataZone .mini div{flex:1;display:flex;align-items:center;gap:3mm;border-radius:var(--raio-badge);background:var(--fundo);padding:0 3mm;font-size:10.5pt}
+  #dataZone .mini .l{background:var(--autoridade-100)}
+  #dataZone .mini .g{flex:1.6;background:var(--laranja-200)}
+  #dataZone .mini .x{flex:3;background:var(--laranja-200)}
+  #dataZone .mini b{width:6mm;font-family:var(--fonte-documento-titulo);font-size:13pt;color:var(--marca-if)}
+  #dataZone .lado{display:flex;flex-direction:column;gap:4mm}
+  #dataZone .lado .card{flex:1;align-content:center;padding:4mm 5mm;gap:1mm;background:var(--superficie)}
+  #dataZone .lado .card p{font-size:11pt}
+  #dataZone .lado .rot{font-size:11.5pt!important;color:var(--marca-if)!important}
+  #dataZone .lado .forte{background:var(--laranja-200);border-color:var(--laranja-300)}
+  #dataZone .lado .nota{margin:0}
+  #dataZone .perg{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:6mm}
+  #dataZone .perg li{counter-increment:p;background:var(--fundo);border-radius:var(--raio-card);padding:5mm 5mm 5mm 18mm;position:relative}
+  #dataZone .perg li::before{content:counter(p);position:absolute;left:5mm;top:3mm;font-family:var(--fonte-documento-titulo);font-weight:900;font-size:26pt;color:var(--enfase-claro)}
+  #dataZone .perg p{margin-top:1.5mm;color:var(--texto-2)}
+  #dataZone .fluxo{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:3mm}
+  #dataZone .fluxo span{background:var(--marca-if);color:var(--texto-escuro);border-radius:var(--raio-controle);padding:4mm;font-size:11pt;font-weight:600;display:grid;gap:1mm}
+  #dataZone .fluxo b{font-family:var(--fonte-documento-titulo);font-size:19pt;color:var(--acao);line-height:1}
+  #dataZone .funil{display:grid;gap:1.5mm;justify-items:center}
+  #dataZone .funil div{background:var(--marca-if);color:var(--verde-100);border-radius:var(--raio-controle);padding:2.5mm 5mm;text-align:center;font-size:10pt;width:100%}
+  #dataZone .funil div:nth-child(2){width:86%;background:var(--titulo)}
+  #dataZone .funil div:nth-child(3){width:70%;background:var(--acao);color:var(--acao-texto)}
+  #dataZone .funil b{display:block;font-size:11pt}
+  #dataZone table{width:100%;border-collapse:collapse;margin-top:4mm;font-size:10.5pt;line-height:1.4}
+  #dataZone th{text-align:left;font-size:10pt;color:var(--marca-if);border-bottom:1.5px solid var(--marca-if);padding:1.5mm 3mm 1.5mm 0}
+  #dataZone td{border-bottom:1px solid var(--linha-forte);padding:1.8mm 3mm 1.8mm 0;vertical-align:top}
+  #dataZone td:first-child{font-weight:600}
+  #dataZone .partes{display:grid;grid-template-columns:.7fr 1fr 1.2fr 1.1fr;gap:2mm}
+  #dataZone .partes.tres{grid-template-columns:repeat(3,1fr)}
+  #dataZone .partes div,#dataZone .verbos div{background:var(--superficie);border-radius:var(--raio-controle);padding:4mm;border:1px solid var(--linha-forte)}
+  #dataZone .partes b,#dataZone .verbos b{color:var(--enfase-claro);font-size:11pt}
+  #dataZone .verbos{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+  #dataZone .verbos p{font-size:10.5pt}
+  #dataZone .troca{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:5mm}
+  #dataZone .troca div{border-radius:var(--raio-controle);padding:4mm 5mm}
+  #dataZone .ruim{background:var(--erro-fundo)}#dataZone .ruim .rot{color:var(--erro)}
+  #dataZone .bom{background:var(--ok-fundo)}#dataZone .bom .rot{color:var(--ok)}
+  #dataZone .molde{margin-top:6mm;background:var(--fundo-escuro);color:var(--texto-escuro);border-radius:var(--raio-card);padding:7mm}
+  #dataZone .molde .rot{color:var(--acao);font-size:11.5pt}
+  #dataZone .molde p+p{font-family:var(--fonte-documento-titulo);font-size:15pt;line-height:1.4;margin-top:2mm}
+  #dataZone .linha{display:flex;gap:1mm;height:13mm}
+  #dataZone .linha i{background:var(--marca-if);color:var(--branco);font-style:normal;display:grid;place-items:center;border-radius:var(--raio-badge);min-width:0}
+  #dataZone .linha i:nth-child(4){background:var(--acao);color:var(--acao-texto)}
+  #dataZone .etapas{margin-top:3mm}
+  #dataZone .etapas div{display:grid;grid-template-columns:16mm 17mm 1fr;gap:2mm;padding:1.8mm 0;border-bottom:1px solid var(--linha-forte);font-size:10.5pt}
+  #dataZone .etapas b{color:var(--enfase-claro)}#dataZone .etapas span{font-weight:600}#dataZone .etapas p{font-size:10.5pt;line-height:1.4}
+  #dataZone .perguntas{margin-top:5mm}
+  #dataZone .met{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  #dataZone .met div{background:var(--marca-if);color:var(--verde-100);border-radius:var(--raio-card);padding:5mm}
+  #dataZone .met h3{color:var(--branco)}#dataZone .met p{margin-top:1mm}
+  #dataZone .tmet{margin-top:0}
+  #dataZone .chips{display:flex;flex-wrap:wrap;gap:2mm}
+  #dataZone .chips span{background:var(--superficie);border:1px solid var(--linha-forte);border-radius:var(--raio-controle);padding:2mm 3.5mm;font-size:10.5pt}
+  #dataZone .refs{display:grid;gap:3mm;margin-top:5mm}
+  #dataZone .refs>div{display:grid;grid-template-columns:32mm 1fr;gap:1mm 5mm;border-top:1px solid var(--linha-forte);padding-top:3mm}
+  #dataZone .refs h3{grid-row:span 2;font-size:11.5pt}
+  #dataZone .refs p{font-size:10.5pt;line-height:1.45}
+  #dataZone .mod{color:var(--texto-3)}
+  #dataZone .exr{background:var(--superficie);border-radius:var(--raio-badge);padding:2mm 3mm;border:1px solid var(--linha-forte)}
+  #dataZone .fio td{width:25%;padding:3.5mm 3mm 3.5mm 0}
+  #dataZone .fio td b{color:var(--enfase-claro);font-size:12pt;margin-right:1mm}
+  #dataZone .vazio td{height:15mm}
+  #dataZone .vazio{margin-top:0}
+  #dataZone .gravp{width:100%;margin-top:auto;height:52mm;object-fit:cover;border-radius:var(--raio-card)}
+  #dataZone .densa h2{font-size:17pt}
+  #dataZone .doc{margin-top:4mm;background:var(--superficie);border:1.5px solid var(--texto);display:grid;grid-template-columns:1fr 1fr;font-size:10pt;line-height:1.42;box-shadow:var(--sombra-2)}
+  #dataZone .doc>div{grid-column:1/-1;border-bottom:1px solid var(--texto);padding:2.2mm 4mm}
+  #dataZone .doc>div:last-child{border-bottom:0}
+  #dataZone .doc>.m1{grid-column:auto}
+  #dataZone .doc>.m1+.m1{border-left:1px solid var(--texto)}
+  #dataZone .doc>div>b:first-child{display:block;color:var(--marca-if)}
+  #dataZone .doc .in{display:inline!important;color:inherit!important}
+  #dataZone .doc ul,#dataZone .doc ol{padding-left:5mm;display:grid;gap:.6mm}
+  #dataZone .rf{display:grid;gap:1.2mm;margin-top:1mm}
+  #dataZone .rf p{font-size:10pt;line-height:1.38}
+  #dataZone .dica{color:var(--texto-3);font-size:9.5pt}
+  #dataZone .branco .tab{padding:0 4mm 3mm}#dataZone .branco table{margin-top:1mm}
+  #dataZone .branco .tab td{height:9mm}#dataZone .branco td:first-child,#dataZone .branco th:first-child{width:14mm}#dataZone .branco td:last-child,#dataZone .branco th:last-child{width:22mm}
+  #dataZone .check{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:6mm}
+  #dataZone .check .card{background:var(--fundo);padding:5mm}
+  #dataZone .check ul{list-style:none;padding:0;display:grid;gap:2.5mm;margin-top:1mm}
+  #dataZone .check li{font-size:11pt;line-height:1.4;padding-left:7mm;position:relative}
+  #dataZone .check li::before{content:"";position:absolute;left:0;top:.4mm;width:4mm;height:4mm;border:1.5px solid var(--marca-if);border-radius:var(--raio-badge);background:var(--branco)}
+  #dataZone .ens td{height:10mm}
+  #dataZone .ens th:last-child{width:50%}
+  #dataZone .fim{padding-top:0;padding-bottom:16mm}
+  #dataZone .fim .miolo{margin:12mm 0 auto}
+  #dataZone .fim h1{font-size:33pt;margin-top:3mm}
+  #dataZone .oferta{margin-top:9mm;background:var(--branco);color:var(--texto);border-radius:var(--raio-bloco);padding:7mm 8mm;display:grid;gap:2.5mm}
+  #dataZone .oferta h3{font-size:18pt}#dataZone .oferta p{font-size:11pt}
+  #dataZone .bot{justify-self:start;background:var(--acao);color:var(--acao-texto);font-weight:700;font-size:12pt;text-decoration:none;border-radius:var(--raio-controle);padding:3.5mm 7mm;margin-top:1mm}
+  #dataZone .bot:focus-visible{outline:3px solid var(--titulo);outline-offset:2px}
+  #dataZone .oferta .url{font-size:10.5pt;color:var(--texto-3)}
+  #dataZone .ass{display:flex;justify-content:space-between;align-items:center;font-size:11pt}
+  #dataZone .ass img{width:42mm}
+
+  #dataZone .doc{font-size:10pt}
+  #dataZone .rf p{font-size:9.5pt}
+  #dataZone .campo{margin-top:7mm}
+  #dataZone .branco .tab td{height:11mm}
+  #dataZone .nota{margin-top:6mm}
+  #dataZone .p10 .campo{margin-top:4mm}
+
+  #dataZone .par{display:grid;grid-template-columns:1.25fr 1fr;gap:4mm;margin-top:4mm}
+  #dataZone .par>*{margin:0}
+  #dataZone .etapas div{padding:1.3mm 0}
+  #dataZone .tmet td{padding:1.2mm 3mm 1.2mm 0}
+  #dataZone .met div{padding:3.5mm 5mm}
+
+  #dataZone .check .card{align-content:start}
+  #dataZone .ruim,#dataZone .bom{background:var(--superficie);border:1.5px solid var(--erro)}
+  #dataZone .bom{border-color:var(--ok)}
+  #dataZone .outros{margin-top:6mm;font-size:10.5pt}
+  #dataZone .pagina>h2{margin-top:0}
+  @media screen and (max-width:820px){
+    #dataZone{background:var(--fundo)}
+    #dataZone .pagina{width:auto;height:auto;min-height:0;padding:26px 18px 30px;margin:0;overflow:visible}
+    #dataZone .cab,#dataZone .rod{position:static;font-size:9pt}
+    #dataZone .cab{margin-bottom:22px}#dataZone .rod{margin-top:26px}
+    #dataZone .cab span:last-child{text-align:right}
+    #dataZone h2,#dataZone .densa h2{font-size:22pt}
+    #dataZone .capa{padding:32px 20px 0}
+    #dataZone .capa h1{font-size:33pt}#dataZone .capa .miolo{margin:56px 0 40px}
+    #dataZone .grav{width:calc(100% + 40px);margin:0 -20px}
+    #dataZone .duas,#dataZone .mapa,#dataZone .perg,#dataZone .troca,#dataZone .par,#dataZone .met,#dataZone .check,#dataZone .partes,#dataZone .partes.tres,#dataZone .refs>div{grid-template-columns:minmax(0,1fr)}
+    #dataZone .fluxo,#dataZone .verbos{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #dataZone .refs h3{grid-row:auto}
+    #dataZone .mini div{min-height:34px}#dataZone .mini .g{min-height:52px}#dataZone .mini .x{min-height:96px}
+    #dataZone .funil div,#dataZone .funil div:nth-child(2),#dataZone .funil div:nth-child(3){width:100%}
+    #dataZone .etapas div{grid-template-columns:54px 1fr}#dataZone .etapas p{grid-column:1/-1}
+    #dataZone .gravp{height:auto;margin-top:24px}
+    #dataZone .doc>.m1{grid-column:1/-1}#dataZone .doc>.m1+.m1{border-left:0}
+    #dataZone table{font-size:10pt}#dataZone td,#dataZone th{overflow-wrap:break-word;hyphens:auto}
+    #dataZone .fio,#dataZone .tmet{table-layout:fixed}
+    #dataZone .fim{padding:0 20px 28px}#dataZone .fim .miolo{margin:32px 0}#dataZone .fim h1{font-size:28pt}
+    #dataZone .oferta{padding:22px 20px}#dataZone .ass{gap:16px}
+  }
+  #dataZone .pagina>h2{margin-top:4mm}
+  @media screen and (max-width:820px){#dataZone .pagina>h2{margin-top:0}}
+
+  #dataZone .topo{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px 24px;background:var(--fundo-escuro);color:var(--texto-escuro);border-bottom:1px solid var(--linha-escuro);font-family:var(--fonte-documento-corpo)}
+  #dataZone .topo b{font-size:16px}
+  #dataZone .topo div{display:flex;flex-wrap:wrap;gap:8px}
+  #dataZone .topo a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:var(--raio-controle);font-size:16px;font-weight:700;text-decoration:none}
+  #dataZone .topo .b1{background:var(--acao);color:var(--acao-texto)}
+  #dataZone .topo .b2{background:var(--branco);color:var(--texto)}
+  #dataZone .topo .b3{color:var(--texto-escuro);border:1px solid var(--linha-escuro)}
+  #dataZone .topo a:focus-visible{outline:3px solid var(--branco);outline-offset:2px}
+  #dataZone .topo p{flex-basis:100%;font-size:15px}#dataZone .topo p:empty{display:none}
+  #dataZone .pagina:first-of-type{margin-top:8mm}
+  @media screen and (max-width:820px){#dataZone .pagina:first-of-type{margin-top:0}#dataZone .topo{padding:10px 12px}#dataZone .topo b{display:none}#dataZone .topo div{width:100%;display:grid;grid-template-columns:1fr 1fr}#dataZone .topo a{padding:0 8px;font-size:15px}#dataZone .topo .b3{grid-column:1/-1;min-height:36px;border:0;text-decoration:underline}}
+  @media print{#dataZone .topo,#dataZone .pagina{display:none!important}#dataZone::after{content:"Use o botão Baixar em PDF para ter o guia completo.";font:16pt sans-serif}}
+
+  #dataZone{min-height:100vh}
+</style>
+  <!-- Rastreamento comum do DQ (cookies, sessão de UTM, preferências). NÃO REMOVER -->
+  <script src="/assets/js/dq-cookies.js"></script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W5TCMGSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- ═══════════════ CAPTAÇÃO — EDITE À VONTADE (copy da designer) ═══════════════ -->
+<main id="captacao">
+  <section class="hero"><div class="wrap">
+    <p class="marca"><img src="img/simbolo-dq.svg" alt="" width="26" height="26">Dissecando Questões</p>
+    <div class="g">
+      <div>
+        <h1>O plano de aula que tirou <em>nota 100</em>, explicado campo a campo</h1>
+        <p class="sub">Veja como preencher os 14 campos do plano da prova didática do IF e baixe o modelo em branco para escrever o seu.</p>
+      </div>
+      <div class="caixa" id="cadastro">
+        <p class="aviso" id="aviso-captacao" role="status"></p>
+        <!-- NÃO REMOVER (contrato CRM) — a classe dq-lead-form + data-secao + data-slug ligam este form ao
+             lead-capture.js. brinde/plano-de-aula = as pastas desta página E o cadastro no CRM. -->
+        <form class="dq-lead-form" data-secao="brinde" data-slug="plano-de-aula" autocomplete="on">
+          <!-- NÃO REMOVER (contrato CRM): name="nome" e name="whatsapp" são obrigatórios -->
+          <div><label for="f-nome">Nome</label><input id="f-nome" type="text" name="nome" required autocomplete="name"></div>
+          <div><label for="f-wa">WhatsApp com DDD</label><input id="f-wa" type="tel" name="whatsapp" placeholder="(00) 00000-0000" inputmode="numeric" required autocomplete="tel"></div>
+          <!-- NÃO REMOVER nesta página: o e-mail é OBRIGATÓRIO aqui. É ele que sai na marca-d'água do PDF. -->
+          <div><label for="f-mail">E-mail</label><input id="f-mail" type="email" name="email" placeholder="seu@email.com" required autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Informe um e-mail completo, como nome@exemplo.com"></div>
+          <!-- NÃO REMOVER (contrato CRM): o botão de envio -->
+          <button type="submit" class="cta" data-dq-submit>Quero o plano de aula</button>
+          <!-- NÃO REMOVER (contrato CRM): onde o lead-capture.js escreve as mensagens de erro -->
+          <div data-dq-error role="alert"></div>
+        </form>
+        <p class="obs">É gratuito. O PDF sai com o seu e-mail em todas as páginas.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="recebe"><div class="wrap g">
+    <div>
+      <h2>O que você recebe</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Os 14 campos, com o que escrever e o que evitar em cada um</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O plano real de Letras/Português, feito para o concurso do IFPA</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O modelo em branco em Word, pronto para digitar</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A lista de conferência para usar antes de entregar</span></li>
+      </ul>
+    </div>
+    <div class="folhas">
+      <img src="img/previa-capa.webp" alt="Capa do guia: Plano de aula para a prova didática" width="520" height="736" loading="lazy">
+      <img src="img/previa-mapa.webp" alt="Página do guia com o mapa dos 14 campos do plano" width="520" height="736" loading="lazy">
+      <img src="img/previa-recorte.webp" alt="Página do guia que explica os campos Tema e Conteúdos da aula" width="520" height="736" loading="lazy">
+    </div>
+  </div></section>
+
+  <footer><div class="wrap">Dissecando Questões · Prof. Manoel Machado</div></footer>
+</main>
+
+<!-- ═══════════ CONTEÚDO LIBERADO (final "Conteúdo") ═══════════
+     O plano de aula, como veio do pacote. Não mude o texto do plano: achou erro, avise o Manoel.
+     O wrapper #dataZone e o listener do dq:unlock no fim da página: NÃO REMOVER. -->
+<div id="dataZone" style="display:none"><!-- NÃO REMOVER (contrato CRM): final = Conteúdo -->
+<!-- BOTÕES: "Baixar em PDF" recebe o endereço com o código de download depois do cadastro (o PDF sai do
+     servidor, com a marca-d'água); o Word é o arquivo ao lado desta página; o da consultora é link pronto. -->
+<nav class="topo" aria-label="Baixar o plano de aula">
+  <b>Plano de aula para a prova didática</b>
+  <div><a class="b1" id="baixar-pdf" href="#" data-dq-plano-pdf>Baixar em PDF</a><a class="b2" id="baixar-word" href="modelo-plano-de-aula.docx" download>Modelo em Word</a><a class="b3" href="https://wa.link/dq-consultor">Falar com a consultora</a></div>
+  <p id="aviso-download" role="status"></p>
+</nav>
+<section class="pagina capa"><img class="simbolo" src="img/lockup-if-cinza.svg" alt="Dissecando Questões · Institutos Federais">
+<div class="miolo"><p class="tagc">Guia de preenchimento com modelo</p><h1 id="titulo-do-plano" tabindex="-1">Plano de aula para a <em>prova didática</em></h1>
+<p class="sub">Os 14 campos explicados um a um, com um plano real que tirou nota 100 e o modelo em branco para você preencher.</p></div>
+<img loading="lazy" class="grav" src="img/plano-de-aula.webp" alt="Gravura de um caderno com o esquema de uma aula ao lado do quadro"></section>
+<section class="pagina  "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>O mapa do plano</span></div><h2>O plano inteiro, <em>numa folha</em></h2><div class="mapa"><div class="mini"><div class="l"><b>1</b><span>Instituição, concurso e edital</span></div><div class="m"><b>2</b><span>Nome e área</span></div><div class="m"><b>3</b><span>Tema</span></div><div class="m"><b>4</b><span>Conteúdos da aula</span></div><div class="m"><b>5</b><span>Data e duração</span></div><div class="m"><b>6</b><span>Público-alvo</span></div><div class="m"><b>7</b><span>Pré-requisitos</span></div><div class="g"><b>8</b><span>Objetivo geral</span></div><div class="g"><b>9</b><span>Objetivos específicos</span></div><div class="x"><b>10</b><span>Metodologia</span></div><div class="m"><b>11</b><span>Recursos didáticos</span></div><div class="m"><b>12</b><span>Avaliação</span></div><div class="m"><b>13</b><span>Referências</span></div><div class="m"><b>14</b><span>Local, data e assinatura</span></div></div><div class="lado">
+<div class="card"><p class="rot">Identificação · 1, 2, 5 e 14</p><p>Quem você é, qual é o concurso e quando é a aula. Copie do edital, sem adaptar.</p></div>
+<div class="card"><p class="rot">Ponto de partida · 3, 4, 6 e 7</p><p>O que você vai ensinar, para quem, e o que essa turma já sabe.</p></div>
+<div class="card forte"><p class="rot">O coração do plano · 8, 9 e 10</p><p>Aonde o aluno chega e como você o leva até lá. É aqui que o tempo de preparo rende mais.</p></div>
+<div class="card"><p class="rot">Sustentação · 11, 12 e 13</p><p>Com o que você ensina, como confere se o aluno aprendeu e em quem você se apoia.</p></div>
+<div class="nota"><b>O exemplo deste guia tirou nota 100.</b> É o plano de Letras/Português feito para o concurso do IFPA (Edital nº 01/2025), numa aula de 40 minutos sobre variação linguística. Ele aparece campo a campo e, no fim, completo.</div></div></div><div class="rod"><span>Plano de aula para a prova didática</span><span>02</span></div></section>
+<section class="pagina branca "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Antes de escrever</span></div><h2>Primeiro o edital, <em>depois</em> o plano</h2><p class="lead">O plano perfeito no formato errado cria um problema que você não precisava ter. Abra o edital na parte da prova didática e responda a estas seis perguntas.</p>
+<ol class="perg"><li><h3>A banca tem modelo próprio?</h3><p>Se tiver, use o dela e aproveite este guia só para preencher.</p></li><li><h3>Pode se identificar?</h3><p>Veja se nome e assinatura são exigidos ou proibidos.</p></li><li><h3>Quanto dura a aula?</h3><p>Anote o tempo mínimo e o máximo.</p></li><li><h3>Como o plano é entregue?</h3><p>Quantas vias, em que momento, impresso ou digital.</p></li><li><h3>O que vale ponto?</h3><p>Procure o quadro de critérios e veja o que ele diz sobre o plano.</p></li><li><h3>Quem é a turma?</h3><p>Alguns editais definem o nível de ensino da aula.</p></li></ol>
+<p class="rot sep">A ordem que facilita</p><p>A folha começa pelo cabeçalho. O raciocínio, não. Escreva nesta ordem:</p>
+<div class="fluxo"><span><b>1</b>Tema e recorte</span><span><b>2</b>Objetivos</span><span><b>3</b>Avaliação</span><span><b>4</b>Metodologia</span><span><b>5</b>O restante</span></div>
+<div class="nota"><b>Por que a avaliação vem antes da metodologia?</b> Quando você já sabe como vai conferir a aprendizagem, fica mais fácil escolher o que entra na aula e o que fica de fora.</div><img loading="lazy" class="gravp" src="img/edital.webp" alt="Gravura de um edital fixado no mural ao lado de uma lista de conferência"><div class="rod"><span>Plano de aula para a prova didática</span><span>03</span></div></section>
+<section class="pagina  "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campos 1, 2 e 14</span></div><h2>Identificação: copie <em>do edital</em></h2><article class="campo"><header><b class="num">1</b><div><h3>Instituição, concurso e edital</h3><p class="serve">Mostra a que concurso o plano pertence.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Escreva o nome completo da instituição.</li><li>Copie o nome do concurso como está no edital.</li><li>Confira número, ano e data de publicação.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><p class="cen"><b>INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PARÁ</b></p><p class="cen">Concurso Público de Provas e Títulos para o provimento do cargo de Professor Efetivo de Ensino Básico, Técnico e Tecnológico</p><p class="cen">Edital nº 01/2025–IFPA, de 25 de junho de 2025</p></div></div><p class="evite"><b>Evite</b> reaproveitar o cabeçalho de outro concurso e deixar o ano ou a sigla antiga.</p></article><article class="campo"><header><b class="num">2</b><div><h3>Nome e área</h3><p class="serve">Liga o plano à sua inscrição e à vaga.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Nome completo, <b>se o edital permitir a identificação</b>.</li><li>Área com o mesmo nome do quadro de vagas, mesmo que você costume chamá-la de outro jeito.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><p><b>Nome do candidato:</b> [seu nome completo]</p><p><b>Área:</b> Letras/Português</p></div></div><p class="evite"><b>Evite</b> abreviar a área ou trocar pelo nome do seu curso de graduação.</p></article><article class="campo"><header><b class="num">14</b><div><h3>Local, data e assinatura</h3><p class="serve">Fecha o documento.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Cidade e data da prova didática.</li><li>Assine à mão, em todas as vias, se o edital pedir assinatura.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><p class="cen">Belém, 24 de outubro de 2025.</p><p class="cen">_______________________________<br>Assinatura do candidato</p></div></div><p class="evite"><b>Evite</b> assinar quando o edital proíbe a identificação. A regra é a mesma do campo 2.</p></article><div class="rod"><span>Plano de aula para a prova didática</span><span>04</span></div></section>
+<section class="pagina branca "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campos 3 e 4</span></div><h2>Do tema sorteado ao <em>recorte</em></h2><article class="campo"><header><b class="num">3</b><div><h3>Tema</h3><p class="serve">É o que foi sorteado. Não é o que você gostaria de ensinar.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Copie o tema palavra por palavra.</li><li>Se ele vier com um complemento, copie também.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><p>Variação e diversidade linguística e o ensino de Língua Portuguesa: desafios e abordagens pedagógicas</p></div></div><p class="evite"><b>Evite</b> resumir, corrigir ou “melhorar” o tema.</p></article><article class="campo"><header><b class="num">4</b><div><h3>Conteúdos da aula</h3><p class="serve">É a parte do tema que cabe no seu tempo.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Tema amplo pede recorte: escolha de dois a quatro conteúdos.</li><li>Cada conteúdo precisa ter ligação com o anterior e com o próximo.</li><li>Teste: dá para ensinar tudo isso no tempo da aula, sem correr?</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><ul><li>Variação linguística (regional, histórica, social e situacional)</li><li>Norma-padrão e preconceito linguístico</li><li>Reeducação linguística na escola</li></ul></div></div><p class="evite"><b>Evite</b> listar a ementa inteira da disciplina.</p></article><p class="rot sep">Como o recorte funciona</p><div class="funil"><div>Tema sorteado<b>Variação e diversidade linguística e o ensino de Língua Portuguesa</b></div><div>Recorte<b>Tipos de variação, norma-padrão e preconceito, reeducação linguística</b></div><div>Aula de 40 minutos<b>Três conteúdos, três objetivos, três perguntas</b></div></div>
+<table><thead><tr><th>Outras áreas</th><th>Tema amplo</th><th>Recorte possível</th></tr></thead><tbody><tr><td>Informática</td><td>Estruturas de controle</td><td>Estrutura condicional: se e senão</td></tr><tr><td>Administração</td><td>Gestão financeira</td><td>Ponto de equilíbrio</td></tr><tr><td>Biologia</td><td>Divisão celular</td><td>Diferenças entre mitose e meiose</td></tr></tbody></table><div class="rod"><span>Plano de aula para a prova didática</span><span>05</span></div></section>
+<section class="pagina  "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campos 5, 6 e 7</span></div><h2>Quando, para quem e <em>de onde</em> a turma parte</h2><article class="campo"><header><b class="num">5</b><div><h3>Data e duração</h3><p class="serve">Mostra que a aula foi pensada para o tempo da prova.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Use a data da sua prova didática.</li><li>Em alguns editais, quem preenche a duração é a banca. Confira.</li><li>Sem essa indicação, escreva o tempo previsto, dentro do limite do edital.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><p><b>Data:</b> 24/10/2025</p><p><b>Duração da aula:</b> 40 minutos</p></div></div><p class="evite"><b>Evite</b> escrever “50 minutos” por hábito, quando o edital dá outro tempo.</p></article><article class="campo"><header><b class="num">6</b><div><h3>Público-alvo</h3><p class="serve">Define a linguagem, os exemplos e a profundidade da aula.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Diga o curso, o nível e o período ou ano.</li><li>No IF, a turma pode ser do ensino médio integrado, do técnico ou da graduação. Escolha uma que combine com o tema e com a vaga.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><p>Alunos do curso de Licenciatura em Letras, 4º semestre</p></div></div><p class="evite"><b>Evite</b> “alunos em geral”. Sem turma definida, a banca não tem como julgar se o nível está certo.</p></article><article class="campo"><header><b class="num">7</b><div><h3>Pré-requisitos</h3><p class="serve">Diz o que a turma já sabe quando a aula começa.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Liste só o que a aula usa de verdade.</li><li>Prefira conhecimentos a nomes de disciplinas.</li><li>Confira se a turma do campo 6 já teria visto isso.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><ul><li>Compreender os conceitos de língua, linguagem e fala</li><li>Noções básicas de sociolinguística</li><li>Conceitos introdutórios de variação linguística e norma-padrão</li></ul></div></div><p class="evite"><b>Evite</b> colocar como pré-requisito aquilo que você vai ensinar na própria aula.</p></article><div class="rod"><span>Plano de aula para a prova didática</span><span>06</span></div></section>
+<section class="pagina branca "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campo 8</span></div><h2>Objetivo geral: aonde <em>o aluno</em> chega</h2><article class="campo"><header><b class="num">8</b><div><h3>Objetivo geral</h3><p class="serve">Resume, numa frase, o resultado da aula inteira.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Comece com um verbo no infinitivo.</li><li>O sujeito é o aluno, nunca você.</li><li>Um objetivo geral basta.</li><li>Ele precisa abraçar todos os conteúdos do campo 4.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><p>Compreender a língua como um fenômeno social, heterogêneo e dinâmico, analisando os conceitos de variação linguística, norma-padrão, preconceito linguístico e reeducação linguística, de modo a refletir sobre o papel do professor de Língua Portuguesa na valorização da diversidade.</p></div></div><p class="evite"><b>Evite</b> descrever o que o professor faz: “apresentar”, “explicar aos alunos”, “ministrar”.</p></article><p class="rot sep">O exemplo, dissecado</p><div class="partes"><div><b>Verbo</b><p>Compreender</p></div><div><b>O quê</b><p>a língua como um fenômeno social, heterogêneo e dinâmico</p></div><div><b>Por qual caminho</b><p>analisando variação, norma-padrão, preconceito e reeducação linguística</p></div><div><b>Para quê</b><p>refletir sobre o papel do professor na valorização da diversidade</p></div></div>
+<div class="troca"><div class="ruim"><p class="rot">Ação do professor</p><p>Apresentar aos alunos os tipos de variação linguística.</p></div><div class="bom"><p class="rot">Resultado do aluno</p><p>Compreender por que a língua varia e como essa variação aparece na escola.</p></div></div>
+<div class="molde"><p class="rot">Monte o seu</p><p>[Verbo no infinitivo] + [conteúdo central da aula], por meio de [caminho], para [uso ou reflexão].</p></div><div class="rod"><span>Plano de aula para a prova didática</span><span>07</span></div></section>
+<section class="pagina  "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campo 9</span></div><h2>Objetivos específicos: o que dá para <em>conferir</em></h2><article class="campo"><header><b class="num">9</b><div><h3>Objetivos específicos</h3><p class="serve">Dividem o objetivo geral em resultados que você consegue observar.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Escreva de três a quatro.</li><li>Um para cada conteúdo, na ordem da aula.</li><li>Pergunte: que resposta ou tarefa do aluno provaria isso? Se não houver, troque o verbo.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><ol><li>Analisar os diferentes tipos de variação linguística e suas implicações na identidade dos falantes.</li><li>Discutir criticamente o papel da norma-padrão como variedade de prestígio social.</li><li>Refletir sobre o preconceito e a reeducação linguística.</li></ol><p class="peq">Trechos resumidos. O texto completo está no fim do guia.</p></div></div><p class="evite"><b>Evite</b> “saber”, “conhecer” e “entender”. Ninguém vê esses verbos acontecendo.</p></article><div class="troca"><div class="ruim"><p class="rot">Como está no plano</p><p><b>Refletir sobre</b> o preconceito e a reeducação linguística.</p></div><div class="bom"><p class="rot">Outra forma, fácil de observar</p><p><b>Identificar</b> situações de preconceito linguístico na sala de aula e <b>propor</b> uma intervenção pedagógica para uma delas.</p></div></div>
+<p class="rot sep">Verbos para escolher</p><div class="verbos"><div><b>Reconhecer</b><p>identificar, definir, listar, nomear</p></div><div><b>Compreender</b><p>explicar, comparar, classificar, exemplificar</p></div><div><b>Aplicar</b><p>resolver, calcular, demonstrar, utilizar</p></div><div><b>Ir além</b><p>analisar, avaliar, propor, elaborar</p></div></div>
+<table><thead><tr><th>Outras áreas</th><th>Objetivo específico bem escrito</th></tr></thead><tbody><tr><td>Informática</td><td>Escrever um programa curto, com se e senão, que diga se uma nota aprova ou reprova.</td></tr><tr><td>Administração</td><td>Calcular o ponto de equilíbrio de uma empresa a partir dos custos e do preço de venda.</td></tr><tr><td>Enfermagem</td><td>Demonstrar as etapas da higienização das mãos.</td></tr></tbody></table><div class="rod"><span>Plano de aula para a prova didática</span><span>08</span></div></section>
+<section class="pagina branca "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campo 10</span></div><h2>Metodologia: a aula <em>em partes</em></h2><article class="campo"><header><b class="num">10</b><div><h3>Metodologia</h3><p class="serve">Mostra como a aula acontece, do primeiro ao último minuto.</p></div></header><ul class="dq"><li>Diga o tipo de aula em uma ou duas frases.</li><li>Divida a aula em partes e dê um tempo a cada uma.</li><li>Abra com uma pergunta e volte a ela no fim.</li></ul></article><div class="folha perguntas"><p class="tag">Exemplo real</p><p>“A aula será conduzida de forma interativa, mesclando momentos de exposição teórica com trocas de ideias e questionamentos orientados.”</p></div><p class="rot sep">A mesma aula, com os minutos</p><div class="linha"><i style="flex:3"><b>3</b></i><i style="flex:5"><b>5</b></i><i style="flex:4"><b>4</b></i><i style="flex:20"><b>20</b></i><i style="flex:6"><b>6</b></i><i style="flex:2"><b>2</b></i></div><div class="etapas"><div><b>3 min</b><span>1ª parte</span><p>Apresentação do assunto, dos objetivos e do mapa da aula</p></div><div><b>5 min</b><span>2ª parte</span><p>Problematização, com três perguntas norteadoras</p></div><div><b>4 min</b><span>3ª parte</span><p>Breve retomada do conceito de sociolinguística</p></div><div><b>20 min</b><span>4ª parte</span><p>Explanação teórica: o que é variação, tipos, Labov, a “superioridade” da norma-padrão, o preconceito linguístico em Bagno e a reeducação na escola</p></div><div><b>6 min</b><span>5ª parte</span><p>Sistematização das ideias e resposta coletiva às perguntas</p></div><div><b>2 min</b><span>6ª parte</span><p>Exercício domiciliar</p></div></div><p class="peq">As seis partes são do plano real. A divisão dos 40 minutos é uma sugestão nossa: o plano original não trazia os tempos.</p>
+<div class="par"><div class="folha perguntas"><p class="tag">As três perguntas do plano</p><ol><li>Por que diferentes formas de falar existem dentro de uma mesma língua?</li><li>Ensinar língua portuguesa é ensinar um único modo de falar?</li><li>Qual é o papel do professor diante das diferenças linguísticas do aluno?</li></ol></div>
+<div class="nota"><b>Repare no que elas fazem.</b> Há uma pergunta para cada objetivo específico. A aula abre com as três e termina respondendo às três. Isso dá começo, meio e fim.</div></div><p class="evite"><b>Evite</b> escrever só “aula expositiva e dialogada”. Diga o que acontece em cada parte.</p><div class="rod"><span>Plano de aula para a prova didática</span><span>09</span></div></section>
+<section class="pagina  "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campo 10 · Banco de metodologias</span></div><h2>Escolha uma ou duas. <em>Não treze.</em></h2><p class="lead">No plano só entra o que você vai fazer diante da banca. Uma metodologia bem executada vale mais do que uma lista bonita.</p>
+<p class="rot sep">Mais fáceis de executar na prova</p><div class="met"><div><h3>Aula expositiva dialogada</h3><p>Você expõe e conduz perguntas.</p></div><div><h3>Estudo de caso</h3><p>Uma situação real ou adaptada para analisar.</p></div><div><h3>Aprendizagem baseada em problemas</h3><p>Um desafio abre a aula e guia o conteúdo.</p></div><div><h3>Aprendizagem por pares</h3><p>Um aluno explica ao outro, com a sua mediação.</p></div></div><p class="rot sep">Boas, com uma pergunta antes</p><table class="tmet"><thead><tr><th>Metodologia</th><th>O que é</th><th>Pergunte antes de escolher</th></tr></thead><tbody><tr><td>Laboratório virtual ou simulação</td><td>Testar hipóteses e ver o resultado</td><td>O equipamento está garantido no dia?</td></tr><tr><td>Aprendizagem colaborativa</td><td>Tarefa em grupo, com papéis definidos</td><td>Há turma, ou só a banca?</td></tr><tr><td>Rotação por estações</td><td>Atividades diferentes em sequência</td><td>Cabe no tempo e na sala?</td></tr><tr><td>Sala de aula invertida</td><td>O aluno estuda antes, a aula aprofunda</td><td>Como o material chegaria à turma?</td></tr><tr><td>Oficina ou experimento</td><td>Montar, medir, testar</td><td>Precisa de laboratório?</td></tr><tr><td>Gamificação</td><td>Desafio, pontos, missão</td><td>O jogo ensina ou só diverte?</td></tr><tr><td>Pesquisa investigativa</td><td>Buscar e analisar fontes confiáveis</td><td>Funciona melhor como tarefa depois da aula</td></tr><tr><td>Ensino por competências</td><td>Saber, fazer e agir na área técnica</td><td>Qual competência do curso você desenvolve?</td></tr><tr><td>Aprendizagem por projetos</td><td>Produto construído em várias aulas</td><td>Funciona melhor como continuação da aula</td></tr></tbody></table>
+<p class="peq">A separação entre os dois grupos é orientação nossa, pensada para uma aula curta e sem turma presente. Se o edital trouxer outra condição, siga o edital.</p><div class="rod"><span>Plano de aula para a prova didática</span><span>10</span></div></section>
+<section class="pagina branca "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campos 11 e 12</span></div><h2>Com o que ensina e como <em>confere</em></h2><article class="campo"><header><b class="num">11</b><div><h3>Recursos didáticos</h3><p class="serve">Lista o que você vai usar na aula.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Só o que aparece na metodologia.</li><li>Confira no edital o que a instituição oferece e o que você leva.</li><li>Tenha um plano B: se o projetor falhar, a aula acontece no quadro?</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><ol><li>Quadro branco</li><li>Pincel e apagador</li><li>Projetor multimídia</li><li>Notebook</li><li>Material impresso</li></ol></div></div><p class="evite"><b>Evite</b> citar um laboratório ou programa que não vai aparecer na aula.</p></article><article class="campo"><header><b class="num">12</b><div><h3>Avaliação</h3><p class="serve">Mostra como você sabe que o aluno aprendeu.</p></div></header>
+<div class="duas"><div><p class="rot">Como preencher</p><ul class="dq"><li>Volte aos objetivos específicos: cada um precisa ser conferido.</li><li>Diga <b>quando</b> avalia, <b>com o quê</b> e <b>o que observa</b>.</li><li>Uma parte durante a aula e outra depois já resolve.</li></ul></div><div class="folha"><p class="tag">Exemplo real</p><p><b>1º momento, durante a aula:</b> observação da participação, dos questionamentos e da coerência das respostas às perguntas norteadoras.</p><p><b>2º momento, após a aula:</b> análise da clareza, da pertinência teórica e da aplicabilidade da proposta didática entregue como exercício domiciliar.</p></div></div><p class="evite"><b>Evite</b> “avaliação contínua” e ponto final. Falta dizer o que você observa.</p></article><p class="rot sep">O exemplo responde às três perguntas</p><div class="partes tres"><div><b>Quando</b><p>Durante a aula e depois dela</p></div><div><b>Com o quê</b><p>Perguntas norteadoras e exercício domiciliar</p></div><div><b>O que observa</b><p>Coerência, clareza, pertinência teórica e aplicabilidade</p></div></div>
+<p class="outros"><b>Outros instrumentos:</b> lista de exercícios, problema contextualizado, estudo de caso, autoavaliação orientada, avaliação por pares, portfólio, projeto integrador e prática em laboratório.</p><div class="rod"><span>Plano de aula para a prova didática</span><span>11</span></div></section>
+<section class="pagina  "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Campo 13</span></div><h2>Referências: poucas, reais e <em>no padrão</em></h2><article class="campo"><header><b class="num">13</b><div><h3>Referências</h3><p class="serve">Mostram em quem a sua aula se apoia.</p></div></header><ul class="dq"><li>Liste só o que você usou. A banca pode perguntar.</li><li>Siga a NBR 6023, da ABNT, que ganhou edição nova em 2025. Se o edital citar outra norma, siga o edital.</li><li>Ordem alfabética, alinhadas à esquerda, com o mesmo destaque no título em todas.</li></ul></article>
+<div class="refs"><div><h3>Livro</h3><p class="mod">SOBRENOME, Nome. <b>Título</b>: subtítulo. Edição. Local: Editora, ano.</p><p class="exr">BAGNO, Marcos. <b>Nada na língua é por acaso</b>: por uma pedagogia da variação linguística. São Paulo: Parábola, 2007.</p></div><div><h3>Livro com organizadores</h3><p class="mod">SOBRENOME, Nome; SOBRENOME, Nome (org.). <b>Título</b>. Local: Editora, ano.</p><p class="exr">MOLLICA, Maria Cecilia; BRAGA, Maria Luiza (org.). <b>Introdução à sociolinguística</b>: o tratamento da variação. São Paulo: Contexto, 2003.</p></div><div><h3>Artigo de revista</h3><p class="mod">SOBRENOME, Nome. Título do artigo. <b>Nome da Revista</b>, local, volume, número, páginas, ano. DOI, se houver. Disponível em: link. Acesso em: data.</p><p class="exr">BAGNO, Marcos; RANGEL, Egon de Oliveira. Tarefas da educação linguística no Brasil. <b>Revista Brasileira de Linguística Aplicada</b>, Belo Horizonte, v. 5, n. 1, p. 63-81, 2005.</p></div><div><h3>Lei</h3><p class="mod">JURISDIÇÃO. Lei nº, data. Ementa. <b>Publicação</b>, local, data.</p><p class="exr">BRASIL. Lei nº 11.892, de 29 de dezembro de 2008. Institui a Rede Federal de Educação Profissional, Científica e Tecnológica, cria os Institutos Federais de Educação, Ciência e Tecnologia, e dá outras providências. <b>Diário Oficial da União</b>, Brasília, DF, 30 dez. 2008.</p></div><div><h3>Documento oficial</h3><p class="mod">ÓRGÃO. <b>Título</b>. Local: Editora, ano.</p><p class="exr">BRASIL. Ministério da Educação. <b>Base Nacional Comum Curricular</b>. Brasília, DF: MEC, 2018.</p></div></div>
+<div class="nota"><b>Confira cada dado na fonte.</b> Título, editora e ano saem da folha de rosto e da ficha catalográfica do livro, nunca de memória nem de lista copiada da internet.</div><p class="evite"><b>Evite</b> citar um autor na aula e esquecê-lo aqui, ou o contrário.</p><div class="rod"><span>Plano de aula para a prova didática</span><span>12</span></div></section>
+<section class="pagina branca "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>O fio do plano</span></div><h2>Os campos precisam <em>conversar</em></h2><p class="lead">Um plano convence quando dá para puxar um fio do objetivo até a avaliação. Veja o fio do plano nota 100.</p>
+<table class="fio stack"><thead><tr><th>Objetivo</th><th>Conteúdo</th><th>Na aula</th><th>Como confere</th></tr></thead><tbody>
+<tr><td><b>1</b> Analisar os tipos de variação</td><td>Variação regional, histórica, social e situacional</td><td>4ª parte: conceito, tipos e contribuições de Labov</td><td>Resposta à pergunta 1</td></tr>
+<tr><td><b>2</b> Discutir o papel da norma-padrão</td><td>Norma-padrão</td><td>4ª parte: a “superioridade” da norma-padrão</td><td>Resposta à pergunta 2</td></tr>
+<tr><td><b>3</b> Refletir sobre preconceito e reeducação</td><td>Preconceito e reeducação linguística</td><td>4ª parte: contribuições de Bagno e reeducação na escola</td><td>Resposta à pergunta 3 e exercício domiciliar</td></tr></tbody></table>
+<p class="rot sep">Faça o mesmo com o seu</p><table class="fio vazio"><thead><tr><th>Objetivo</th><th>Conteúdo</th><th>Na aula</th><th>Como confere</th></tr></thead><tbody><tr><td><b>1</b></td><td></td><td></td><td></td></tr><tr><td><b>2</b></td><td></td><td></td><td></td></tr><tr><td><b>3</b></td><td></td><td></td><td></td></tr></tbody></table><div class="nota"><b>Sobrou uma casa vazia?</b> Falta alguma coisa no plano. Objetivo sem avaliação, corte ou avalie. Conteúdo sem objetivo, provavelmente não cabe na aula.</div><img loading="lazy" class="gravp" src="img/metodologia.webp" alt="Gravura de uma sala de aula com um esquema projetado"><div class="rod"><span>Plano de aula para a prova didática</span><span>13</span></div></section>
+<section class="pagina  densa"><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>O plano real, completo · 1 de 2</span></div><h2>O plano que tirou <em>nota 100</em></h2><div class="doc"><div class="cen"><b>INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PARÁ</b>Concurso Público de Provas e Títulos para o provimento do cargo de Professor Efetivo de Ensino Básico, Técnico e Tecnológico<br>Edital nº 01/2025–IFPA, de 25 de junho de 2025</div><div class="m1"><b>Nome do candidato</b>[nome preservado]</div><div class="m1"><b>Área</b>Letras/Português</div><div class=""><b>Tema</b>Variação e diversidade linguística e o ensino de Língua Portuguesa: desafios e abordagens pedagógicas<br>Discutir a importância de reconhecer a diversidade linguística no ensino, respeitando variações regionais e sociais.</div><div class=""><b>Conteúdos abordados na aula</b><ul><li>Variação linguística (regional, histórica, social e situacional)</li><li>Norma-padrão e o preconceito linguístico</li><li>Reeducação linguística na escola</li></ul></div><div class="m1"><b>Data</b>24/10/2025</div><div class="m1"><b>Duração da aula</b>40 minutos</div><div class=""><b>Público-alvo</b>Alunos do curso de Licenciatura em Letras, 4º semestre</div><div class=""><b>Pré-requisitos</b><ul><li>Compreender os conceitos de língua, linguagem e fala</li><li>Noções básicas de sociolinguística</li><li>Conhecimento, ainda que superficial, de alguns teóricos de referência (Labov, Bagno ou Mollica)</li><li>Compreender os conceitos introdutórios de variação linguística e norma-padrão</li></ul></div><div class=""><b>Objetivo geral</b>Compreender a língua como um fenômeno social, heterogêneo e dinâmico, analisando os conceitos de variação linguística, norma-padrão, preconceito linguístico e reeducação linguística, de modo a refletir sobre o papel do professor de Língua Portuguesa na valorização da diversidade e na promoção de práticas pedagógicas inclusivas e conscientes.</div><div class=""><b>Objetivos específicos</b><ol><li>Analisar os diferentes tipos de variação linguística (regionais, históricas, sociais e situacionais) e suas implicações na constituição da identidade e do pertencimento dos falantes.</li><li>Discutir criticamente o papel da norma-padrão como variedade de prestígio social, compreendendo-a como um instrumento de inserção e prestígio, sem hierarquizá-la em relação às demais variedades.</li><li>Refletir sobre o preconceito e a reeducação linguística, reconhecendo o dever ético e pedagógico do professor de combater práticas discriminatórias e promover o respeito à diversidade linguística em sala de aula.</li></ol></div></div><div class="rod"><span>Plano de aula para a prova didática</span><span>14</span></div></section>
+<section class="pagina branca densa"><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>O plano real, completo · 2 de 2</span></div><h2>O plano que tirou <em>nota 100</em></h2><div class="doc"><div class=""><b>Metodologia: aula expositiva dialogada</b>A aula será conduzida de forma interativa, mesclando momentos de exposição teórica com trocas de ideias e questionamentos orientados. O objetivo é promover a compreensão gradual dos conteúdos e o engajamento dos estudantes na construção coletiva do conhecimento.<ul><li><b>1ª parte:</b> apresentação do assunto, objetivos e mapa da aula.</li><li><b>2ª parte:</b> problematização, com três perguntas norteadoras: Por que diferentes formas de falar existem dentro de uma mesma língua? Ensinar língua portuguesa é ensinar um único modo de falar? Qual é o papel do professor diante das diferenças linguísticas do aluno?</li><li><b>3ª parte:</b> breve retomada do conceito de sociolinguística.</li><li><b>4ª parte:</b> explanação teórica: o que é variação linguística; tipos de variação; algumas contribuições de Labov; desmistificando a “superioridade” da norma-padrão; o preconceito linguístico à luz de algumas contribuições de Marcos Bagno; a reeducação linguística na escola.</li><li><b>5ª parte:</b> sistematização das ideias e resposta coletiva das perguntas norteadoras.</li><li><b>6ª parte:</b> exercício domiciliar.</li></ul></div><div class=""><b>Recursos didáticos</b>Quadro branco, pincel e apagador, projetor multimídia, notebook e material impresso.</div><div class=""><b>Verificação da aprendizagem (avaliação)</b><b class="in">1º momento:</b> durante a aula, por meio da observação da participação dos acadêmicos, considerando seus questionamentos, contribuições na exposição dialogada e a coerência das respostas às perguntas norteadoras.<br><b class="in">2º momento:</b> após a aula, por intermédio da análise da clareza, pertinência teórica e aplicabilidade da proposta didática elaborada e entregue como exercício domiciliar.</div><div class=""><b>Referências</b><div class="rf"><p>ANTUNES, Irandé. <b class="in">Aula de português</b>: encontro e interação. São Paulo: Parábola, 2003.</p><p>BAGNO, Marcos. <b class="in">Nada na língua é por acaso</b>: por uma pedagogia da variação linguística. São Paulo: Parábola, 2007.</p><p>BAGNO, Marcos. <b class="in">Preconceito linguístico</b>: o que é, como se faz. São Paulo: Loyola, 1999.</p><p>BORTONI-RICARDO, Stella Maris. <b class="in">Educação em língua materna</b>: a sociolinguística na sala de aula. São Paulo: Parábola, 2004.</p><p>BORTONI-RICARDO, Stella Maris. <b class="in">Manual de sociolinguística</b>. São Paulo: Contexto, 2014.</p><p>CALVET, Louis-Jean. <b class="in">Sociolinguística</b>: uma introdução crítica. São Paulo: Parábola, 2002.</p><p>LABOV, William. <b class="in">Padrões sociolinguísticos</b>. São Paulo: Parábola, 2008.</p><p>MOLLICA, Maria Cecilia; BRAGA, Maria Luiza (org.). <b class="in">Introdução à sociolinguística</b>: o tratamento da variação. São Paulo: Contexto, 2003.</p></div></div><div class="cen">Belém, 24 de outubro de 2025.<br><br>_______________________________<br>Assinatura do candidato</div></div><p class="peq">Revisamos a grafia e corrigimos as referências para este guia. O restante está como foi escrito.</p><div class="rod"><span>Plano de aula para a prova didática</span><span>15</span></div></section>
+<section class="pagina  "><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Antes de entregar</span></div><h2>A última <em>conferência</em></h2><p class="lead">Imprima esta página e marque uma por uma, de preferência no dia seguinte ao que você escreveu.</p><div class="check"><div class="card"><h3>Edital</h3><ul><li>O modelo é o que a banca pede, se ela tiver um</li><li>Nome e assinatura seguem a regra de identificação</li><li>Número, ano e data do edital conferidos</li><li>Número de vias e momento da entrega anotados</li></ul></div><div class="card"><h3>Conteúdo</h3><ul><li>O tema está copiado palavra por palavra</li><li>O recorte cabe no tempo da aula</li><li>O público-alvo tem curso, nível e período</li><li>Nenhum pré-requisito é assunto da própria aula</li></ul></div><div class="card"><h3>Objetivos e aula</h3><ul><li>Os objetivos falam do aluno, não do professor</li><li>Cada objetivo específico pode ser conferido</li><li>As partes da aula somam o tempo do edital</li><li>A pergunta do começo é respondida no fim</li></ul></div><div class="card"><h3>Fechamento</h3><ul><li>Todo recurso listado aparece na aula</li><li>A avaliação confere todos os objetivos</li><li>Todo autor citado está nas referências</li><li>Alguém de fora leu e entendeu a aula</li></ul></div></div><p class="rot sep">Ensaie com o plano na mão</p><p>Dê a aula em voz alta, com o relógio ligado. Se passar do tempo, corte conteúdo, não velocidade. Depois volte ao plano e ajuste os minutos.</p>
+<table class="ens"><thead><tr><th>Ensaio</th><th>Data</th><th>Tempo total</th><th>O que cortar ou ajustar</th></tr></thead><tbody><tr><td>1º</td><td></td><td></td><td></td></tr><tr><td>2º</td><td></td><td></td><td></td></tr><tr><td>3º</td><td></td><td></td><td></td></tr></tbody></table><div class="rod"><span>Plano de aula para a prova didática</span><span>16</span></div></section>
+<section class="pagina branca densa"><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Modelo em branco · 1 de 2</span></div><h2>Agora é <em>o seu</em></h2><div class="doc branco"><div class="" style="min-height:25mm"><b>Instituição, concurso e edital</b><span class="dica">Copie do edital: nome completo, cargo, número e data.</span></div><div class="m1" style="min-height:15mm"><b>Nome do candidato</b><span class="dica">Se o edital permitir.</span></div><div class="m1" style="min-height:15mm"><b>Área</b><span class="dica">Como no quadro de vagas.</span></div><div class="" style="min-height:20mm"><b>Tema</b><span class="dica">Palavra por palavra.</span></div><div class="" style="min-height:30mm"><b>Conteúdos abordados na aula</b><span class="dica">De dois a quatro, em ordem.</span></div><div class="m1" style="min-height:14mm"><b>Data</b><span class="dica"></span></div><div class="m1" style="min-height:14mm"><b>Duração da aula</b><span class="dica">Confira quem preenche.</span></div><div class="" style="min-height:15mm"><b>Público-alvo</b><span class="dica">Curso, nível e período.</span></div><div class="" style="min-height:26mm"><b>Pré-requisitos</b><span class="dica">O que a turma já sabe.</span></div><div class="" style="min-height:29mm"><b>Objetivo geral</b><span class="dica">Verbo no infinitivo. O sujeito é o aluno.</span></div><div class="" style="min-height:44mm"><b>Objetivos específicos</b><span class="dica">Três ou quatro. Cada um pode ser conferido?</span></div></div><div class="rod"><span>Plano de aula para a prova didática</span><span>17</span></div></section>
+<section class="pagina  densa"><div class="cab"><span class="marca"><img src="img/simbolo-if-verde.svg" alt="">Dissecando Questões</span><span>Modelo em branco · 2 de 2</span></div><h2>Agora é <em>o seu</em></h2><div class="doc branco"><div class="" style="min-height:22mm"><b>Metodologia</b><span class="dica">Tipo de aula, em uma ou duas frases.</span></div><div class="tab"><table><thead><tr><th>Parte</th><th>O que acontece</th><th>Minutos</th></tr></thead><tbody><tr><td>1ª</td><td></td><td></td></tr><tr><td>2ª</td><td></td><td></td></tr><tr><td>3ª</td><td></td><td></td></tr><tr><td>4ª</td><td></td><td></td></tr><tr><td>5ª</td><td></td><td></td></tr><tr><td>6ª</td><td></td><td></td></tr><tr><td colspan="2"><b>Total (igual ao tempo do edital)</b></td><td></td></tr></tbody></table></div><div class="" style="min-height:21mm"><b>Recursos didáticos</b><span class="dica">Só o que aparece na aula.</span></div><div class="" style="min-height:35mm"><b>Verificação da aprendizagem (avaliação)</b><span class="dica">Quando, com o quê e o que você observa.</span></div><div class="" style="min-height:42mm"><b>Referências</b><span class="dica">NBR 6023, em ordem alfabética.</span></div><div class="cen">____________________, ____ de ________________ de ________<br><br>_______________________________<br>Assinatura do candidato (se o edital permitir)</div></div><div class="rod"><span>Plano de aula para a prova didática</span><span>18</span></div></section>
+<section class="pagina capa fim"><img loading="lazy" class="grav topo" src="img/mentoria-didatica.webp" alt="Gravura de uma aula sendo observada por um avaliador"><div class="miolo"><p class="tagc">O próximo passo</p><h1>O plano está pronto. Agora é <em>dar a aula</em>.</h1>
+<p class="sub">A banca lê o plano e avalia você ensinando. Treinar essa aula, com alguém que aponte o que ajustar, é a outra metade da preparação.</p>
+<div class="oferta"><h3>Mentoria Dissecando a Didática</h3><p>Curso, materiais de apoio, plano de aula nota 10, encontro em grupo e agente corretor. Ela faz parte da Mentoria Dossiê IF.</p><p>Converse com a nossa Consultora de Carreira e conte qual é a sua área e o seu edital.</p><a class="bot" href="https://wa.link/dq-consultor">Falar com a consultora</a><p class="url">wa.link/dq-consultor</p></div></div>
+<div class="ass"><img src="img/lockup-if-cinza.svg" alt="Dissecando Questões · Institutos Federais"><span>Prof. Manoel Machado</span></div></section>
+</div>
+
+<!-- NÃO REMOVER (contrato CRM): o motor da captação. -->
+<script src="../../assets/js/lead-capture.js"></script>
+
+<!-- NÃO REMOVER (contrato CRM): revela o #dataZone no unlock. Também abre o plano para quem volta. -->
+<script>
+(function () {
+  "use strict";
+  // O PDF é montado no servidor do CRM, com o e-mail do cadastro em todas as páginas. O endereço leva
+  // só o código de download; o e-mail nunca passa por aqui nem fica guardado no navegador.
+  var PDF = "https://kqvwmmiguoqfuseabmtt.supabase.co/functions/v1/api-plano-aula-pdf?c=";
+  var CHAVE = "dq_plano_aula_download";
+  var FORMATO = /^[A-Za-z0-9_-]{43}$/;
+
+  function guardado() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CHAVE) || "null");
+      if (v && FORMATO.test(v.c) && Date.parse(v.e) > Date.now()) return v;
+      localStorage.removeItem(CHAVE);
+    } catch (e) { /* sem armazenamento: a pessoa só refaz o cadastro quando voltar */ }
+    return null;
+  }
+  function guardar(d) {
+    try { localStorage.setItem(CHAVE, JSON.stringify({ c: d.codigo, e: d.expira_em })); } catch (e) { /* no-op */ }
+  }
+  function esquecer() {
+    try { localStorage.removeItem(CHAVE); } catch (e) { /* no-op */ }
+  }
+
+  function abrirPlano(codigo, aviso) {
+    var zone = document.getElementById("dataZone");
+    if (!zone) return;
+    document.getElementById("baixar-pdf").href = PDF + encodeURIComponent(codigo);
+    document.getElementById("aviso-download").textContent = aviso || "";
+    document.body.classList.add("plano-aberto");
+    zone.style.display = "block";
+    window.scrollTo(0, 0);
+    var titulo = document.getElementById("titulo-do-plano");
+    if (titulo) titulo.focus({ preventScroll: true });
+  }
+
+  function avisarNaCaptacao(texto) {
+    var el = document.getElementById("aviso-captacao");
+    el.textContent = texto;
+    el.classList.add("visivel");
+  }
+
+  document.addEventListener("dq:unlock", function (ev) {
+    var d = ev.detail && ev.detail.download;
+    if (!d || !FORMATO.test(d.codigo)) {
+      avisarNaCaptacao("Seu cadastro foi feito, mas não conseguimos preparar o PDF agora. Envie o formulário de novo em alguns instantes.");
+      return;
+    }
+    guardar(d);
+    abrirPlano(d.codigo);
+  });
+
+  // Volta do servidor quando o PDF não saiu: ?download=expirado (código vencido ou alterado) ou
+  // ?download=indisponivel (falha momentânea). O parâmetro sai do endereço; as UTMs ficam.
+  var params = new URLSearchParams(window.location.search);
+  var motivo = params.get("download");
+  if (motivo) {
+    params.delete("download");
+    var resto = params.toString();
+    try { history.replaceState(null, "", window.location.pathname + (resto ? "?" + resto : "")); } catch (e) { /* no-op */ }
+  }
+  if (motivo === "expirado") {
+    esquecer();
+    avisarNaCaptacao("O link do seu PDF venceu ou não vale mais. Faça o cadastro de novo para baixar o plano.");
+    return;
+  }
+  var volta = guardado();
+  if (volta) {
+    abrirPlano(volta.c, motivo === "indisponivel" ? "Não conseguimos gerar o seu PDF agora. Tente de novo em alguns minutos." : "");
+  } else if (motivo === "indisponivel") {
+    avisarNaCaptacao("Não conseguimos gerar o seu PDF agora. Tente de novo em alguns minutos.");
+  }
+})();
+</script>
+</body>
+</html>
