@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-31T20:43:18.484Z",
- "commit": "fe4fdd2",
+ "gerado_em": "2026-12-31T23:07:04.284Z",
+ "commit": "e39b9d9",
  "paginas": [
   {
    "endereco": "aula",
@@ -143,7 +143,7 @@
   {
    "endereco": "brinde/calculadora",
    "tipo": "ativa",
-   "titulo": "Raio-X do salário IF · Manoel Machado",
+   "titulo": "Calculadora de Salários · Manoel Machado",
    "formulario": false,
    "checkout": []
   },
@@ -157,7 +157,7 @@
   {
    "endereco": "brinde/ifs-por-disciplina",
    "tipo": "ativa",
-   "titulo": "IFs por Disciplina | Dissecando Questões",
+   "titulo": "IFs por Área | Dissecando Questões",
    "formulario": true,
    "checkout": []
   },
