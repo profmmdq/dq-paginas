@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-31T15:35:37.861Z",
- "commit": "71c71f2",
+ "gerado_em": "2026-12-31T15:47:05.450Z",
+ "commit": "30505d6",
  "paginas": [
   {
    "endereco": "aula",
@@ -312,7 +312,7 @@
   {
    "endereco": "grupo/noticias-dqif",
    "tipo": "ativa",
-   "titulo": "Aula do Plano de 3 Passos para professores que querem o IF · Dissecando Questões",
+   "titulo": "2027: a maior oportunidade da década para os IFs · Aula ao vivo · Dissecando Questões",
    "formulario": true,
    "checkout": []
   },
