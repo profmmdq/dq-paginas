@@ -1,6 +1,6 @@
 {
- "gerado_em": "2026-12-31T23:18:47.161Z",
- "commit": "ec40279",
+ "gerado_em": "2027-01-01T03:00:15.139Z",
+ "commit": "4a9d9c1",
  "paginas": [
   {
    "endereco": "aula",
@@ -141,9 +141,23 @@
    "desde": "22/12/2026"
   },
   {
+   "endereco": "brinde/bau-de-provas",
+   "tipo": "ativa",
+   "titulo": "Libere seu Baú de Provas — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
    "endereco": "brinde/calculadora",
    "tipo": "ativa",
    "titulo": "Calculadora de Salários · Manoel Machado",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/conhecimentos-pedagogicos",
+   "tipo": "ativa",
+   "titulo": "PDF de Conhecimentos Pedagógicos — Dissecando Questões",
    "formulario": false,
    "checkout": []
   },
@@ -176,6 +190,13 @@
    "checkout": []
   },
   {
+   "endereco": "brinde/materiais-gratuitos",
+   "tipo": "ativa",
+   "titulo": "Peça o material da sua área — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
    "endereco": "brinde/Newsletter",
    "tipo": "ativa",
    "titulo": "Newsletter DQ: edital novo no IFG e provas marcadas nos IFs",
@@ -200,6 +221,13 @@
    "endereco": "brinde/radar",
    "tipo": "ativa",
    "titulo": "Libere seu Radar de Editais — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "brinde/salarios",
+   "tipo": "ativa",
+   "titulo": "Calculadora de Salários do IF — Dissecando Questões",
    "formulario": false,
    "checkout": []
   },
@@ -545,9 +573,23 @@
    "checkout": []
   },
   {
+   "endereco": "obrigado/bau-de-provas",
+   "tipo": "ativa",
+   "titulo": "Baú liberado — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
    "endereco": "obrigado/dissertativa-ifg",
    "tipo": "ativa",
    "titulo": "Teste liberado — Dissecando Questões",
+   "formulario": false,
+   "checkout": []
+  },
+  {
+   "endereco": "obrigado/materiais-gratuitos",
+   "tipo": "ativa",
+   "titulo": "Cadastro feito — Dissecando Questões",
    "formulario": false,
    "checkout": []
   },
